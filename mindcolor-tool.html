@@ -5,6 +5,8 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="10개 상황 질문에 답하면 지금 내 마음과 닮은 색깔을 알려주는 재미용 심리테스트입니다.">
+<link rel="canonical" href="https://itblogtools.github.io/mindcolor-tool.html">
 <title>나의 마음 색깔 심리테스트</title>
 <style>
   :root{
@@ -12,7 +14,7 @@
     --accent:#39ff88; --accent-dim:#1e7a4c; --bad:#ff5c5c; --amber:#ffb454; --dark:#04140b;
   }
   *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'JetBrains Mono','Courier New',monospace;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
   body{display:flex;flex-direction:column;align-items:center;}
   .wrap{width:100%;max-width:560px;padding:16px;display:flex;flex-direction:column;gap:14px;}
 
@@ -25,19 +27,19 @@
 
   .titlebar{display:flex;align-items:baseline;gap:8px;color:var(--sub);font-size:12px;}
   .titlebar .prompt{color:var(--accent);}
-  h1{font-size:18px;font-weight:700;margin:2px 0 4px;color:var(--text);}
-  .desc{color:var(--sub);font-size:12px;line-height:1.6;margin:0 0 6px;}
+  h1{font-size:22px;font-weight:700;margin:2px 0 4px;color:var(--text);}
+  .desc{color:var(--sub);font-size:14px;line-height:1.6;margin:0 0 6px;}
 
   .guide{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
-  .guide summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--accent);list-style:none;display:flex;align-items:center;justify-content:space-between;}
+  .guide summary{cursor:pointer;font-size:15px;font-weight:700;color:var(--accent);list-style:none;display:flex;align-items:center;justify-content:space-between;}
   .guide summary::-webkit-details-marker{display:none;}
   .guide summary .arrow{transition:transform .2s ease;color:var(--sub);}
   .guide[open] summary .arrow{transform:rotate(90deg);}
   .guide .body{margin-top:14px;display:flex;flex-direction:column;gap:10px;}
-  .guide .step{display:flex;gap:10px;font-size:13px;color:var(--sub);line-height:1.6;}
+  .guide .step{display:flex;gap:10px;font-size:14px;color:var(--sub);line-height:1.6;}
   .guide .step .num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
   .guide .step b{color:var(--text);}
-  .guide .tip{margin-top:6px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);line-height:1.6;}
+  .guide .tip{margin-top:6px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub);line-height:1.6;}
 
   .progresswrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;height:10px;overflow:hidden;}
   .progressfill{height:100%;background:var(--accent);width:0%;transition:width .25s ease;}
@@ -81,19 +83,21 @@
     border-radius:8px;padding:12px;font-size:13px;font-family:inherit;cursor:pointer;text-align:center;
   }
 
-  .disclaimer{font-size:11px;color:var(--sub);line-height:1.6;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px;}
+  .disclaimer{font-size:12.5px;color:var(--sub);line-height:1.6;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px;}
 
   .infosection{margin-top:8px;}
-  .infosection h2{font-size:15px;color:var(--accent);margin:22px 0 8px;padding-bottom:6px;border-bottom:1px dashed var(--line);}
+  .infosection h2{font-size:17px;color:var(--accent);margin:22px 0 8px;padding-bottom:6px;border-bottom:1px dashed var(--line);}
   .infosection h2:first-child{margin-top:0;}
-  .infosection p{font-size:13px;line-height:1.85;color:var(--text);margin:0 0 10px;}
+  .infosection p{font-size:15px;line-height:1.85;color:var(--text);margin:0 0 10px;}
   .infosection ul{padding-left:20px;margin:0 0 10px;}
-  .infosection li{font-size:13px;line-height:1.85;color:var(--text);margin-bottom:6px;}
+  .infosection li{font-size:15px;line-height:1.85;color:var(--text);margin-bottom:6px;}
   .faqitem{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;}
-  .faqitem .q{font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px;}
-  .faqitem .a{font-size:12px;color:var(--sub);line-height:1.75;}
+  .faqitem .q{font-size:15px;font-weight:700;color:var(--amber);margin-bottom:6px;}
+  .faqitem .a{font-size:14px;color:var(--sub);line-height:1.75;}
   .hidden{display:none !important;}
-</style>
+
+  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+<style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 </head>
 <body>
 <nav class="sitenav">
@@ -172,7 +176,15 @@
     <h2>재미용 테스트라는 점을 기억해주세요</h2>
     <p>이 테스트는 색채 심리학이라는 대중적으로 잘 알려진 개념에서 아이디어를 얻어 제작한 재미용 콘텐츠이며, 학술적으로 검증된 심리 진단 도구가 아닙니다. 결과는 응답 당시의 기분이나 최근 경험에 따라 쉽게 달라질 수 있고, 같은 사람이 다른 날 테스트하면 다른 색깔이 나오는 것이 자연스러운 현상입니다. 이 결과를 본인이나 타인의 성격을 판단하는 근거로 사용하시거나, 중요한 의사결결정에 참고하시는 것은 적절하지 않습니다. 만약 마음이 힘들거나 심리적으로 어려움을 겪고 계신 상황이라면, 이런 가벼운 테스트보다는 정신건강의학과 전문의나 상담 전문가와 이야기를 나눠보시길 권장드립니다.</p>
 
-    <h2>마음 색깔 테스트 FAQ</h2>
+    <h2>다섯 가지 색깔 결과</h2>
+<div class="tblwrap"><table><tr><th>결과 색</th><th>어울리는 분위기</th></tr><tr><td>차분한 블루</td><td>차분하고 안정적인 상태, 한 걸음 물러나 생각하는 시기</td></tr><tr><td>열정적인 레드</td><td>하고 싶은 일에 온 힘을 다해 몰입하고 싶은 에너지가 큰 상태</td></tr><tr><td>활기찬 옐로우</td><td>밝고 경쾌한 기분, 즐거움을 나누고 새로운 걸 시도하고 싶은 상태</td></tr><tr><td>평온한 그린</td><td>편안하고 조화로운 상태, 주변과 잘 어우러지고 싶은 마음</td></tr><tr><td>창의적인 퍼플</td><td>상상력이 많고 새로운 아이디어가 떠오르는 상태</td></tr></table></div>
+<p>이 결과는 "나는 이런 사람"이 아니라 <b>지금 이 순간의 기분과 분위기</b>를 색으로 비유한 것입니다. 그래서 어제와 오늘 결과가 달라도 자연스러워요.</p>
+<h2>직감으로 고르는 요령</h2>
+<p>10개 질문에는 오래 고민하지 말고 처음 떠오른 답을 고르세요. 생각을 많이 할수록 "이렇게 답해야 좋아 보일 것 같다"는 쪽으로 끌려서 지금 상태와 멀어집니다. 같은 테스트를 하루 중 시간대를 바꿔 해보면 기분에 따른 변화를 비교해 볼 수도 있어요.</p>
+<h2>색깔 심리, 어디까지 믿을까</h2>
+<p>색에서 느끼는 이미지는 문화와 개인 경험에 따라 달라서, 특정 색이 특정 성격을 의미한다는 대응이 과학적으로 확립된 것은 아닙니다. 이 테스트는 심리 진단이 아니라 재미와 가벼운 자기 점검을 위한 것이에요. 기분이 오랫동안 가라앉거나 힘든 상태가 이어진다면 테스트 결과에 의존하지 말고 주변 사람이나 전문가의 도움을 받아 보세요.</p>
+<p>함께 즐기면 좋은 도구: <a href="mbti-tool.html" style="color:var(--accent);">MBTI 성격유형 테스트</a> · <a href="menu-tool.html" style="color:var(--accent);">오늘 뭐 먹지?</a> · <a href="mini-games-20.html" style="color:var(--accent);">20종 미니게임</a></p>
+<h2>마음 색깔 테스트 FAQ</h2>
     <div class="faqitem">
       <div class="q">Q. 이 테스트가 실제 성격을 정확히 알려주나요?</div>
       <div class="a">아니요. 이 테스트는 재미를 위한 콘텐츠로, 검증된 심리 진단 도구가 아닙니다. 지금 이 순간의 기분을 가볍게 살펴보는 놀이로 즐겨주세요.</div>
@@ -356,7 +368,7 @@
 })();
 </script>
 
-<footer style="width:100%;max-width:600px;margin:30px auto 0;padding:18px 16px 40px;border-top:1px dashed #2b3440;text-align:center;color:#7d8590;font-size:12px;line-height:1.9;font-family:'JetBrains Mono','Courier New',monospace;">
+<footer style="width:100%;max-width:600px;margin:30px auto 0;padding:18px 16px 40px;border-top:1px dashed #2b3440;text-align:center;color:#7d8590;font-size:13px;line-height:1.9;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
   <div>IT 도구모음 · 모든 도구는 무료이며 입력값은 브라우저 안에서만 처리됩니다</div>
   <div style="margin-top:6px;">
     <a href="index.html" style="color:#7d8590;margin:0 8px;">전체 도구</a>

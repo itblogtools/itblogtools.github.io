@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
-     crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="description" content="UUID v4를 한 번에 최대 50개까지 생성하고 복사할 수 있습니다. 대문자 옵션을 지원하며 브라우저 안에서만 생성됩니다.">
@@ -89,12 +87,14 @@
   .faqitem .a{font-size:14px;color:var(--sub);line-height:1.75;}
 
   .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+<style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
     <div class="navlinks">
+      <a href="index.html#cat-fun">심심할 때</a>
       <a href="index.html#cat-pc">PC&amp;게임</a>
       <a href="index.html#cat-security">보안</a>
       <a href="index.html#cat-dev">개발도구</a>
@@ -230,7 +230,20 @@
     <h2>UUID 버전별 차이와 충돌 가능성</h2>
     <p>UUID v4는 무작위성에 기반하기 때문에 이론적으로 충돌 확률이 매우 낮지만(사실상 0에 가까움), 절대적으로 0이라고 보장하지는 않습니다. 극도로 높은 보안이 요구되는 용도(예: 결제 시스템의 유일 거래 ID)라면 데이터베이스 차원의 고유성 제약 조건(UNIQUE 제약)을 함께 적용하는 것이 안전합니다. 또한 UUID는 문자열 형태라 순수 숫자 ID보다 저장 공간을 더 차지하고, 인덱스 성능이 상대적으로 낮을 수 있다는 점도 대규모 시스템 설계 시 고려해야 합니다.</p>
 
-    <h2>UUID 관련 질문</h2>
+    <h2>UUID v4는 어떻게 생겼나요</h2>
+<p>UUID는 <code>8-4-4-4-12</code> 자리의 16진수를 하이픈으로 이은 36글자 문자열입니다. 예를 들면 <code>123e4567-e89b-42d3-a456-426614174000</code> 같은 모양이에요(예시 형식이며 실제 발급된 값이 아닙니다). 세 번째 묶음의 첫 글자는 버전을 나타내서 v4는 항상 <code>4</code>이고, 네 번째 묶음의 첫 글자는 <code>8, 9, a, b</code> 중 하나입니다. 128비트 중 6비트가 버전과 규격 표시로 쓰이고 나머지 <b>122비트가 무작위</b> 값이에요.</p>
+<h2>정말 겹치지 않을까요?</h2>
+<p>122비트로 만들 수 있는 경우의 수는 약 5.3×10<sup>36</sup>가지입니다. 확률 계산(생일 문제)으로 보면 UUID를 약 1조(10<sup>12</sup>)개 만들어도 서로 겹칠 확률은 약 9.4×10<sup>-14</sup>(10조분의 1 수준)입니다. 그래서 현실적으로는 중복을 걱정할 필요가 거의 없지만, 결제 번호처럼 절대 겹치면 안 되는 값은 데이터베이스의 UNIQUE 제약을 함께 걸어 두는 것이 안전해요.</p>
+<h2>버전별 차이</h2>
+<div class="tblwrap"><table><tr><th>버전</th><th>생성 방식</th><th>특징</th></tr><tr><td>v1</td><td>시간 + 장치 정보</td><td>시간순 정렬은 되지만 장치 정보가 노출될 수 있음</td></tr><tr><td>v4</td><td>완전한 무작위</td><td>가장 널리 쓰임. 이 도구가 만드는 방식</td></tr><tr><td>v5</td><td>이름 기반(SHA-1)</td><td>같은 이름이면 항상 같은 UUID가 나옴</td></tr><tr><td>v7</td><td>시간순 + 무작위</td><td>최근 표준(RFC 9562)에 추가된 시간 정렬형. 기본키에 유리</td></tr></table></div>
+<h2>데이터베이스 기본키로 쓸 때 알아둘 점</h2>
+<ul>
+<li><b>정렬 순서가 없어요</b>: v4는 무작위라 새 데이터가 인덱스 중간중간에 끼어들어 대용량 테이블에서 쓰기 성능이 떨어질 수 있습니다. 시간순이 필요하면 v7 같은 방식을 검토하세요.</li>
+<li><b>저장 공간</b>: 36글자 문자열로 저장하면 16바이트 이진값보다 두 배 이상 커요. 지원하는 DB라면 UUID 전용 타입이나 BINARY(16)을 쓰면 공간을 줄일 수 있습니다.</li>
+<li><b>예측하기 어렵다고 안전한 건 아니에요</b>: 주소에 UUID가 노출돼도 권한 확인은 별도로 해야 합니다. 추측하기 어려울 뿐, 접근 권한을 대신하지 않아요.</li>
+</ul>
+<p>함께 쓰면 좋은 도구: <a href="hash-tool.html" style="color:var(--accent);">해시 생성기</a> · <a href="password-tool.html" style="color:var(--accent);">비밀번호 생성기</a> · <a href="timestamp-tool.html" style="color:var(--accent);">타임스탬프 변환기</a></p>
+<h2>UUID 관련 질문</h2>
     <div class="faqitem">
       <div class="q">Q. UUID가 겹칠 가능성은 없나요?</div>
       <div class="a">UUID v4는 122비트의 무작위 값을 사용하여, 실제로 충돌할 확률은 사실상 무시해도 될 만큼 낮습니다. 매초 10억 개씩 생성해도 충돌 가능성은 극히 희박합니다.</div>

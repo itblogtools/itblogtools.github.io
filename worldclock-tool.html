@@ -91,12 +91,14 @@
   .faqitem .a{font-size:14px;color:var(--sub);line-height:1.75;}
 
   .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+<style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
     <div class="navlinks">
+      <a href="index.html#cat-fun">심심할 때</a>
       <a href="index.html#cat-pc">PC&amp;게임</a>
       <a href="index.html#cat-security">보안</a>
       <a href="index.html#cat-dev">개발도구</a>
@@ -170,7 +172,19 @@
     <h2>서머타임 반영과 정확도 안내</h2>
     <p>이 도구는 브라우저에 내장된 IANA 시간대 데이터베이스를 기준으로 서머타임(DST) 적용 여부를 자동으로 계산합니다. 다만 일부 국가는 서머타임 시행 여부나 시행 기간을 정치적 결정에 따라 변경하는 경우가 있어, 아주 최신의 정책 변경이 브라우저 데이터에 즉시 반영되지 않을 수도 있습니다. 특히 항공편 예약이나 국제 계약처럼 정확한 시각이 중요한 경우에는, 이 도구의 결과를 참고용으로 활용하시고 항공사나 관련 기관의 공식 시각 정보로 다시 한번 확인하시길 권장합니다. 또한 도시 목록과 카드에 추가한 정보는 브라우저를 새로고침하면 초기화되므로, 자주 확인하는 도시가 있다면 매번 다시 추가해야 한다는 점도 참고해주세요.</p>
 
-    <h2>세계시간 관련 질문</h2>
+    <h2>서머타임 때문에 시차가 바뀌어요</h2>
+<p>한국은 서머타임이 없어 일 년 내내 UTC+9입니다. 반면 미국, 유럽, 호주 등은 서머타임이 있어서 같은 도시라도 한국과의 시차가 계절에 따라 한 시간씩 달라져요. 미국은 3월 둘째 일요일부터 11월 첫째 일요일까지, 유럽은 3월 마지막 일요일부터 10월 마지막 일요일까지가 서머타임입니다. 남반구의 시드니는 반대로 10월 첫째 일요일부터 이듬해 4월 첫째 일요일까지예요. 이 도구는 브라우저의 시간대 정보를 써서 서머타임을 자동으로 반영합니다.</p>
+<h2>한국 시각에서 얼마를 더하거나 빼면 될까 (표준시 기준)</h2>
+<div class="tblwrap"><table><tr><th>도시</th><th>한국 시각 기준 시차</th><th>서머타임 적용 시</th></tr><tr><td>도쿄</td><td>0시간</td><td>없음</td></tr><tr><td>베이징·홍콩·싱가포르</td><td>−1시간</td><td>없음</td></tr><tr><td>방콕</td><td>−2시간</td><td>없음</td></tr><tr><td>델리</td><td>−3시간 30분</td><td>없음</td></tr><tr><td>두바이</td><td>−5시간</td><td>없음</td></tr><tr><td>모스크바</td><td>−6시간</td><td>없음</td></tr><tr><td>런던</td><td>−9시간</td><td>−8시간</td></tr><tr><td>파리·베를린</td><td>−8시간</td><td>−7시간</td></tr><tr><td>뉴욕·토론토</td><td>−14시간</td><td>−13시간</td></tr><tr><td>시카고</td><td>−15시간</td><td>−14시간</td></tr><tr><td>로스앤젤레스</td><td>−17시간</td><td>−16시간</td></tr><tr><td>상파울루</td><td>−12시간</td><td>없음</td></tr><tr><td>시드니</td><td>+1시간</td><td>+2시간 (남반구 여름)</td></tr><tr><td>오클랜드</td><td>+3시간</td><td>+4시간 (남반구 여름)</td></tr><tr><td>하와이</td><td>−19시간</td><td>없음</td></tr></table></div>
+<p>예를 들어 한국 시각 오후 10시는 표준시 기간의 뉴욕이 오전 8시, 서머타임 기간의 뉴욕이 오전 9시입니다. 런던은 한국 오후 5시가 표준시에 오전 8시예요. 위 표는 일반적인 기준이므로 중요한 일정은 이 도구에서 실제 날짜를 넣어 확인하세요.</p>
+<h2>해외 회의 시간을 잡을 때</h2>
+<ul>
+<li><b>양쪽 날짜를 함께 확인하세요</b>: 한국이 새벽이면 미국은 전날 오후입니다. 날짜가 달라지는 시간대는 헷갈리기 쉬워요.</li>
+<li><b>시간대를 같이 적으세요</b>: "10시"만 쓰지 말고 "한국 시간 오전 10시(KST)"처럼 기준을 적으면 오해가 줄어요.</li>
+<li><b>겹치는 시간대는 좁습니다</b>: 한국과 미국 동부는 한쪽의 저녁과 다른 쪽의 아침이 겹치는 정도라 양쪽이 무리 없는 시간대를 찾아 제안하세요.</li>
+</ul>
+<p>함께 쓰면 좋은 도구: <a href="dday-tool.html" style="color:var(--accent);">D-Day 계산기</a> · <a href="timestamp-tool.html" style="color:var(--accent);">타임스탬프 변환기</a> · <a href="age-tool.html" style="color:var(--accent);">만나이 계산기</a></p>
+<h2>세계시간 관련 질문</h2>
     <div class="faqitem">
       <div class="q">Q. 서머타임도 자동으로 반영되나요?</div>
       <div class="a">네, 이 도구는 각 도시의 IANA 표준 시간대 데이터를 사용하기 때문에, 서머타임을 시행하는 지역이라면 계절에 따른 시각 변화가 자동으로 반영됩니다.</div>

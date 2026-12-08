@@ -87,12 +87,14 @@
   .guide .tip{margin-top:6px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--sub);line-height:1.6;}
 
   .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+<style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
     <div class="navlinks">
+      <a href="index.html#cat-fun">심심할 때</a>
       <a href="index.html#cat-pc">PC&amp;게임</a>
       <a href="index.html#cat-security">보안</a>
       <a href="index.html#cat-dev">개발도구</a>
@@ -188,7 +190,28 @@
     <h2>진단 결과와 실제 성능이 다를 수 있는 이유</h2>
     <p>이 도구는 하드웨어 성능을 단순화한 점수 모델을 사용하는 추정 도구이며, 실제 프레임 수치를 정밀하게 예측하지는 않습니다. 같은 GPU라도 드라이버 버전, VRAM 용량, 쿨링 성능에 따라 실제 성능 편차가 발생할 수 있고, 노트북용 그래픽카드는 동일 모델명이라도 데스크탑용보다 성능이 낮게 설정된 경우가 많습니다(TGP 제한). 구매를 확정하기 전에는 반드시 게임 공식 홈페이지나 스팀 페이지의 정확한 최소/권장 사양표를 함께 확인하시길 권장합니다.</p>
 
-    <h2>게임 사양 진단 관련 질문</h2>
+    <h2>결과를 읽는 법</h2>
+<div class="tblwrap"><table><tr><th>결과</th><th>의미</th></tr><tr><td>가능</td><td>권장 사양 이상이라 높은 옵션으로도 즐길 수 있는 수준</td></tr><tr><td>무난</td><td>실행은 되지만 옵션을 낮춰야 쾌적한 수준</td></tr><tr><td>불가능</td><td>최소 사양에 못 미쳐 실행이 어렵거나 매우 불편한 수준</td></tr></table></div>
+<p>결과 아래의 막대 그래프는 내 GPU·CPU 점수와 그 게임이 요구하는 기준선을 비교한 것입니다. 기준선보다 얼마나 위에 있는지 보면 여유를 가늠할 수 있어요. 이 진단은 대략적인 참고용이라 실제 쾌적함은 해상도, 옵션, 드라이버 상태에 따라 달라집니다.</p>
+<h2>어떤 부품이 가장 중요할까요</h2>
+<ul>
+<li><b>그래픽카드(GPU)</b>: 대부분의 게임에서 화면 프레임을 가장 크게 좌우합니다. 해상도를 높일수록 더 중요해져요.</li>
+<li><b>CPU</b>: 많은 유닛이 나오는 전략·시뮬레이션 게임이나 대규모 전투에서 병목이 되기 쉽습니다.</li>
+<li><b>RAM</b>: 부족하면 끊김과 튕김이 생겨요. 최근 게임은 16GB를 권장하는 경우가 많습니다.</li>
+<li><b>저장장치</b>: SSD는 로딩 시간을 크게 줄이고, 일부 게임은 SSD를 요구하기도 합니다.</li>
+</ul>
+<h2>내 PC 사양을 확인하는 방법 (윈도우)</h2>
+<div class="tblwrap"><table><tr><th>확인할 것</th><th>방법</th></tr><tr><td>그래픽카드</td><td>작업 관리자 → 성능 탭 → GPU, 또는 장치 관리자 → 디스플레이 어댑터</td></tr><tr><td>CPU·RAM</td><td>설정 → 시스템 → 정보</td></tr><tr><td>한 번에 보기</td><td>윈도우 키 + R → <code>dxdiag</code> 입력</td></tr></table></div>
+<h2>권장 사양인데도 끊긴다면</h2>
+<ul>
+<li><b>그래픽 드라이버</b>가 오래되지 않았는지 확인하세요.</li>
+<li><b>노트북</b>은 게임이 내장 그래픽이 아니라 외장 그래픽으로 실행되도록 설정해야 하는 경우가 있어요.</li>
+<li><b>발열</b>로 성능이 떨어질 수 있으니 통풍과 온도를 확인하세요.</li>
+<li>백그라운드에서 돌아가는 프로그램을 끄고, 해상도와 그림자 옵션부터 낮춰 보세요.</li>
+</ul>
+<p>구매나 업그레이드 전에는 게임 공식 페이지의 최소·권장 사양을 꼭 함께 확인하세요. 설치 용량이 큰 게임은 <a href="filesize-tool.html" style="color:var(--accent);">파일 용량 계산기</a>로 다운로드 시간도 가늠해 볼 수 있어요.</p>
+<p>함께 쓰면 좋은 도구: <a href="filesize-tool.html" style="color:var(--accent);">파일 용량 계산기</a> · <a href="mini-games-20.html" style="color:var(--accent);">20종 미니게임</a> · <a href="typing-tool.html" style="color:var(--accent);">타자연습기</a></p>
+<h2>게임 사양 진단 관련 질문</h2>
     <div class="faqitem">
       <div class="q">Q. "무난" 판정이 나왔는데 실제로는 버벅여요.</div>
       <div class="a">CPU 점수가 최소 사양에 가까운 경우 병목 현상이 발생할 수 있습니다. 백그라운드 프로그램을 종료하거나 그래픽 옵션 중 그림자 품질, 안티앨리어싱을 낮추면 체감 성능이 개선됩니다.</div>
