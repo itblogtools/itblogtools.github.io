@@ -127,7 +127,8 @@
   <h1>실업급여(구직급여) 모의계산기</h1>
   <p class="desc">퇴사일과 퇴직 전 3개월 급여, 나이, 고용보험 가입기간을 입력하면 1일 지급액, 지급일수, 총 예상 수령액과 수급 요건 충족 여부를 확인할 수 있어요.</p>
   <p class="meta">최종 업데이트 2026-10-22 · 고용보험법 기준 · 작성/관리: IT 도구모음 운영자</p>
-  <div class="baseline-note" data-baseline-year="2026" data-checked="2026년 10월" data-next-change="2027-01-01" data-next-note="2027년에는 최저임금 인상에 따라 구직급여 상·하한액이 바뀌고, 지급 방식 개편안도 발표돼 있습니다(법령 개정 확정 전)." data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">구직급여 1일 상한 68,100원 · 하한 66,048원(2026년) / 소정급여일수 120~270일 / 수급요건: 이직 전 18개월 중 피보험단위기간 180일 이상·비자발적 이직 / 신청기한: 이직일 다음 날부터 12개월.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+  <p style="font-size:12px;color:var(--amber);margin:8px 0;">이직일이 2027년 1월 1일 이후면 하한액 68,480원으로 계산해요. 상한액 개정은 확정 전이에요. 아래 설명과 표는 2026년 기준이에요.</p>
+  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="2027년 상한액 시행령 개정과 주 6일 지급 개편은 확정 전입니다." style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">구직급여 1일 상한 68,100원 · 하한 66,048원(2026년) / 소정급여일수 120~270일 / 수급요건: 이직 전 18개월 중 피보험단위기간 180일 이상·비자발적 이직 / 신청기한: 이직일 다음 날부터 12개월.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -291,6 +292,7 @@ function unempCalc(o){
   var total3 = o.wage3mo + (o.bonusYear||0)*3/12 + (o.leavePay||0)*3/12;
   var avg = total3 / periodDays;
   var base = Math.floor(avg * 0.6), daily = base, note = '';
+  var y27 = o.lastDay.getFullYear() >= 2027, LOWER_DAILY = y27 ? 68480 : 66048, UPPER_DAILY = y27 ? Math.max(68100, LOWER_DAILY) : 68100;
   if (base > UPPER_DAILY){ daily = UPPER_DAILY; note = '상한액 적용'; }
   else if (base < LOWER_DAILY){ daily = LOWER_DAILY; note = '하한액 적용'; }
   var days = benefitDays(o.age, o.months, o.disabled);

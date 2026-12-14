@@ -131,7 +131,8 @@
   <h1>주휴수당 계산기</h1>
   <p class="desc">시급과 주 소정근로시간으로 주휴수당과 월 환산 급여를 계산해드려요. "주휴수당 포함 시급"으로 적힌 공고를 실제 시급으로 바꿔보는 기능도 있어요.</p>
   <p class="meta">최종 업데이트 2026-10-22 · 근로기준법·최저임금법 기준 · 작성/관리: IT 도구모음 운영자</p>
-  <div class="baseline-note" data-baseline-year="2026" data-checked="2026년 10월" data-next-change="2027-01-01" data-next-note="2027년 최저시급 10,700원(월 환산 2,236,300원)이 2027년 1월 1일부터 적용됩니다." data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">기본 시급은 2026년 최저시급 10,320원(월 209시간 2,156,880원)입니다. 주휴수당은 4주 평균 1주 소정근로시간 15시간 이상, 소정근로일 개근 기준(근로기준법 제55조·제18조).</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+  <p style="font-size:12px;color:var(--amber);margin:8px 0;">2027년 최저시급 10,700원은 2027년 1월 1일부터 자동 적용돼요. 그 전까지는 2026년 10,320원으로 계산해요.</p>
+  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">기본 시급은 2026년 최저시급 10,320원(월 209시간 2,156,880원)입니다. 주휴수당은 4주 평균 1주 소정근로시간 15시간 이상, 소정근로일 개근 기준(근로기준법 제55조·제18조).</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -248,7 +249,9 @@
 </div>
 
 <script>
-var MIN_WAGE = 10320;
+var Y27 = new Date() >= new Date('2027-01-01T00:00:00');
+var MIN_WAGE = Y27 ? 10700 : 10320;
+if (Y27) document.getElementById('hourlyInput').value = MIN_WAGE;
 var WEEKS_PER_MONTH = 365/7/12;
 function holidayHours(avg){ return avg>=15 ? Math.min(avg,40)/40*8 : 0; }
 function weeklyCalc(o){
