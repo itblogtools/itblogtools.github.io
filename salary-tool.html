@@ -105,6 +105,87 @@
   .margline b{color:var(--accent);}
 
   .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+
+<style id="ittools-unified-theme">
+/* IT 도구모음 공통 디자인: index.html / tools.html 기준 */
+:root{
+  --bg:#f6f8fc !important;
+  --panel:#ffffff !important;
+  --line:#dde3f0 !important;
+  --text:#14213d !important;
+  --ink:#14213d !important;
+  --sub:#5b6680 !important;
+  --accent:#2747e8 !important;
+  --accent-dim:#e8edff !important;
+  --blue:#2747e8 !important;
+  --sun:#ffd43b !important;
+  --amber:#b77900 !important;
+  --bad:#d92d3a !important;
+  color-scheme:light !important;
+}
+html,body{background:var(--bg) !important;color:var(--text) !important;}
+body{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif !important;line-height:1.6;}
+a{color:var(--blue);}
+.sitenav{
+  background:rgba(255,255,255,.94) !important;
+  border-bottom:1px solid var(--line) !important;
+  box-shadow:0 2px 12px rgba(20,33,61,.04);
+  backdrop-filter:blur(10px) !important;
+}
+.sitenav-inner{max-width:960px !important;padding:12px 16px !important;gap:18px !important;}
+.sitenav .brand{color:var(--ink) !important;font-size:16px !important;font-weight:800 !important;}
+.sitenav .navlinks a{color:var(--sub) !important;font-size:14px !important;padding:5px 2px !important;}
+.sitenav .navlinks a:hover,.back:hover{color:var(--blue) !important;}
+.wrap{color:var(--text);}
+h1,h2,h3,h4,strong,b{color:var(--text);}
+.titlebar,.titlebar .prompt{color:var(--sub) !important;}
+.titlebar .prompt{color:var(--blue) !important;}
+.desc,.meta,.disclaimer{color:var(--sub) !important;}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,
+.qcard,.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a,.adslot{
+  background:var(--panel) !important;
+  border-color:var(--line) !important;
+  color:var(--text) !important;
+  box-shadow:0 5px 18px rgba(20,33,61,.045);
+}
+.guide summary,.infosection h2,.article h2,.back{color:var(--blue) !important;}
+.guide .step,.guide .tip,.faqitem .a,.principle p,.cat,.infosection p,.infosection li{color:var(--sub);}
+.guide .step .num,.principle .badge{
+  background:#e8edff !important;color:var(--blue) !important;border-color:#cbd5ff !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input{
+  background:#fff !important;color:var(--ink) !important;border:1px solid #cbd4e5 !important;
+}
+input::placeholder,textarea::placeholder{color:#8792a8 !important;}
+input:focus,select:focus,textarea:focus{
+  outline:3px solid rgba(39,71,232,.14) !important;border-color:var(--blue) !important;
+}
+button,.primary,.copyallbtn,.addbtn,.copybtn,button.primary{
+  cursor:pointer;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,.actionrow button.submit{
+  background:var(--blue) !important;color:#fff !important;border:1px solid var(--blue) !important;
+  border-radius:12px !important;box-shadow:0 4px 10px rgba(39,71,232,.14);
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover{filter:brightness(1.08);}
+.tabs{border-color:var(--line) !important;}
+.tab{background:#eef1f8 !important;color:var(--sub) !important;border-color:var(--line) !important;}
+.tab.active{background:var(--blue) !important;color:#fff !important;border-color:var(--blue) !important;}
+.bigresult,.resultcard.main,.drow.total{background:#eef2ff !important;color:var(--ink) !important;border-color:#cbd5ff !important;}
+.bigresult .val,.resultcard.main .v,.drow.total .v{color:var(--blue) !important;}
+table{color:var(--text) !important;border-color:var(--line) !important;}
+th{background:#eef2f8 !important;color:var(--ink) !important;}
+td{border-color:var(--line) !important;}
+code,pre,.hashrow .val{background:#eef1f7 !important;color:#24334f !important;border-color:var(--line) !important;}
+footer{color:var(--sub) !important;border-color:var(--line) !important;}
+.back{font-weight:700;text-decoration:none;}
+:focus-visible{outline:3px solid var(--sun) !important;outline-offset:2px;}
+@media(max-width:600px){
+ .sitenav-inner{gap:14px !important;}
+ .sitenav .navlinks{gap:12px !important;}
+}
+</style>
+
 </head>
 <body>
 <nav class="sitenav">
