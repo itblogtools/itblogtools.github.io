@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IT 도구모음 | 생활 계산기부터 개발자 도구까지</title>
-<meta name="description" content="세금·연금 계산기부터 개발자 도구, 미니게임까지 35종의 무료 웹 도구 모음. 회원가입 없이 브라우저에서 바로 사용하세요.">
+<meta name="description" content="세금·연금 계산기부터 개발자 도구, 미니게임까지 54종의 무료 웹 도구 모음. 회원가입 없이 브라우저에서 바로 사용하세요.">
 <link rel="canonical" href="https://itblogtools.github.io/">
 <style>
 :root{--bg:#f6f8fc;--card:#fff;--ink:#14213d;--sub:#5b6680;--line:#dde3f0;--blue:#2747e8;--sun:#ffd43b;color-scheme:light}
@@ -32,10 +32,78 @@ form{margin-top:16px}form button{border:0;border-radius:12px;background:var(--in
 .about{color:var(--sub);font-size:15px}details{border-bottom:1px solid var(--line);padding:13px 0}summary{cursor:pointer;font-weight:700}
 @media(max-width:640px){.top{grid-template-columns:1fr 1fr}.top a{padding:14px}}
 </style>
+<style>
+
+/* 가독성 보완 */
+main{line-height:1.7}
+main p{color:#46536B;line-height:1.75}
+main h1,main h2,main h3{line-height:1.35;letter-spacing:-.025em}
+main a:focus-visible{outline:3px solid #F2B544;outline-offset:3px;border-radius:6px}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+</style>
 </head>
 <body>
 <nav aria-label="주 메뉴"><div><a href="index.html"><b>IT 도구모음</b></a><a href="index.html" aria-current="page">홈</a><a href="tools.html">전체 도구</a><a href="about.html">소개</a><a href="contact.html">문의</a></div></nav>
-<main><section class="hero"><h1>지금 <span id="word" aria-live="polite">월급 실수령액이</span><br>궁금하세요?</h1><div class="pick"><button type="button" data-u="salary-tool.html" aria-pressed="true" data-w="월급 실수령액이">월급 실수령액</button><button type="button" data-u="severance-tool.html" aria-pressed="false" data-w="퇴직금이">퇴직금</button><button type="button" data-u="pension-tool.html" aria-pressed="false" data-w="국민연금이">국민연금</button><button type="button" data-u="loan-tool.html" aria-pressed="false" data-w="대출 상환액이">대출 상환액</button><button type="button" data-u="menu-tool.html" aria-pressed="false" data-w="오늘 점심 메뉴가">오늘 점심 메뉴</button><button type="button" data-u="pc-game-check.html" aria-pressed="false" data-w="내 PC 게임 사양이">내 PC 게임 사양</button></div><a id="go" href="salary-tool.html">바로 확인하기</a></section><form action="tools.html" role="search"><input type="search" name="q" placeholder="도구 검색 (예: 연금, JSON)" aria-label="도구 검색"><button>찾기</button></form><h2>자주 찾는 도구</h2><div class="top"><a href="salary-tool.html"><i>₩</i><b>연봉 실수령액</b><span>4대보험·세금을 뺀 월급</span></a><a href="severance-tool.html"><i>🏦</i><b>퇴직금</b><span>예상 퇴직금 계산</span></a><a href="char-counter.html"><i>가</i><b>글자 수 세기</b><span>자소서 분량 확인</span></a><a href="pc-game-check.html"><i>🎯</i><b>PC 게임 사양</b><span>내 컴퓨터로 될까?</span></a><a href="password-tool.html"><i>🔑</i><b>비밀번호 생성</b><span>만들고 강도 확인</span></a><a href="mbti-tool.html"><i>🧩</i><b>MBTI 테스트</b><span>24개 질문</span></a></div><a class="all" href="tools.html">전체 35개 도구 보기</a><h2>IT 도구모음은</h2><div class="about"><p>일상에서 마주치는 “이거 계산 좀 해줬으면”, “이거 변환 좀 됐으면” 하는 순간을 모아 바로 해결할 수 있게 만든 무료 웹 도구 모음입니다. 퇴직금·국민연금 같은 생활 계산기부터 개발 도구, 가벼운 미니게임까지 35종을 갖추고 있습니다.</p>
+<main><section class="hero"><h1>지금 <span id="word" aria-live="polite">월급 실수령액이</span><br>궁금하세요?</h1><div class="pick"><button type="button" data-u="salary-tool.html" aria-pressed="true" data-w="월급 실수령액이">월급 실수령액</button><button type="button" data-u="severance-tool.html" aria-pressed="false" data-w="퇴직금이">퇴직금</button><button type="button" data-u="pension-tool.html" aria-pressed="false" data-w="국민연금이">국민연금</button><button type="button" data-u="loan-tool.html" aria-pressed="false" data-w="대출 상환액이">대출 상환액</button><button type="button" data-u="menu-tool.html" aria-pressed="false" data-w="오늘 점심 메뉴가">오늘 점심 메뉴</button><button type="button" data-u="pc-game-check.html" aria-pressed="false" data-w="내 PC 게임 사양이">내 PC 게임 사양</button></div><a id="go" href="salary-tool.html">바로 확인하기</a></section><form action="tools.html" role="search"><input type="search" name="q" placeholder="도구 검색 (예: 연금, JSON)" aria-label="도구 검색"><button>찾기</button></form><h2>자주 찾는 도구</h2><div class="top"><a href="salary-tool.html"><i>₩</i><b>연봉 실수령액</b><span>4대보험·세금을 뺀 월급</span></a><a href="severance-tool.html"><i>🏦</i><b>퇴직금</b><span>예상 퇴직금 계산</span></a><a href="char-counter.html"><i>가</i><b>글자 수 세기</b><span>자소서 분량 확인</span></a><a href="pc-game-check.html"><i>🎯</i><b>PC 게임 사양</b><span>내 컴퓨터로 될까?</span></a><a href="password-tool.html"><i>🔑</i><b>비밀번호 생성</b><span>만들고 강도 확인</span></a><a href="mbti-tool.html"><i>🧩</i><b>MBTI 테스트</b><span>24개 질문</span></a></div><a class="all" href="tools.html">전체 54개 도구 보기</a><h2>IT 도구모음은</h2><div class="about"><p>일상에서 마주치는 “이거 계산 좀 해줬으면”, “이거 변환 좀 됐으면” 하는 순간을 모아 바로 해결할 수 있게 만든 무료 웹 도구 모음입니다. 퇴직금·국민연금 같은 생활 계산기부터 개발 도구, 가벼운 미니게임까지 54종을 갖추고 있습니다.</p>
 <p>회원가입 없이 쓸 수 있어야 하고, 결과만 보여주기보다 계산 원리와 주의사항까지 함께 설명하는 것을 원칙으로 합니다.</p></div>
 <h2>자주 묻는 질문</h2>
 <details><summary>전부 무료인가요?</summary><p class="about">네. 회원가입이나 이용료 없이 바로 사용할 수 있고, 운영비는 페이지 내 광고로 충당합니다.</p></details>

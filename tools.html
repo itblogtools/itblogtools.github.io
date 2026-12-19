@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
-     crossorigin="anonymous"></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815" crossorigin="anonymous"></script>
+      <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815" crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>전체 도구 (사이트맵) | IT 도구모음</title>
@@ -25,17 +23,93 @@ h1{margin:8px 0 14px}.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.
 section{scroll-margin-top:60px}h2{border-bottom:3px solid var(--ink);padding-bottom:6px;margin-top:32px}h2 small{color:var(--sub);font-weight:400;font-size:14px}
 ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));column-gap:20px;margin:0}li a{display:block;padding:11px 2px;border-bottom:1px solid var(--line)}li a:hover{background:var(--sun);color:#14213d}[hidden]{display:none}
 </style>
+<style>
+
+/* 카테고리별 가독성 포인트 */
+:root{--cat-money:#176B55;--cat-daily:#1769AA;--cat-dev:#5B4BC4;--cat-security:#A34A19;--cat-pc:#087E8B;--cat-fun:#A23B72;}
+main>h1{letter-spacing:-.035em;line-height:1.3}
+main>p{color:#46536B;line-height:1.75}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px}
+.jump a{display:inline-block;padding:8px 12px;border:1px solid #D5DDEA;border-radius:999px;background:#fff;color:#263650;font-weight:700}
+main section{margin:18px 0;padding:18px;border:1px solid #DCE4F0;border-radius:16px;background:#fff;box-shadow:0 5px 18px rgba(20,33,61,.04)}
+main section h2{margin:0 0 14px;padding-left:11px;border-left:4px solid var(--cat-daily);color:#14213D}
+main section:nth-of-type(1) h2{border-color:var(--cat-money)}
+main section:nth-of-type(2) h2{border-color:var(--cat-money)}
+main section:nth-of-type(3) h2{border-color:var(--cat-daily)}
+main section:nth-of-type(4) h2{border-color:var(--cat-dev)}
+main section:nth-of-type(5) h2{border-color:var(--cat-security)}
+main section:nth-of-type(6) h2{border-color:var(--cat-pc)}
+main section:nth-of-type(7) h2{border-color:var(--cat-fun)}
+main section ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding-left:20px}
+main section li{line-height:1.55}
+main section a{color:#244A83;text-decoration:underline;text-decoration-color:#B9CBE5;text-underline-offset:3px;font-weight:600}
+main section a:hover{color:#123A70}
+@media(max-width:560px){main section{padding:14px}main section ul{grid-template-columns:1fr}}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+</style>
 </head>
 <body>
 <nav aria-label="주 메뉴"><div><a href="index.html"><b>IT 도구모음</b></a><a href="index.html">홈</a><a href="tools.html" aria-current="page">전체 도구</a><a href="about.html">소개</a><a href="contact.html">문의</a></div></nav>
-<main><h1>전체 도구 35개</h1><input type="search" id="q" style="width:100%" placeholder="이름으로 찾기" aria-label="도구 검색"><div class="jump"><a href="#cat-life">돈·직장</a><a href="#cat-house">부동산</a><a href="#cat-daily">생활·건강·학습</a><a href="#cat-dev">개발</a><a href="#cat-security">보안</a><a href="#cat-pc">PC·게임</a><a href="#cat-fun">심심할 때</a></div>
-<section id="cat-life"><h2>돈·직장 <small>10개</small></h2><ul><li><a href="salary-tool.html">연봉 실수령액</a></li><li><a href="wage-convert-tool.html">시급·월급·연봉 변환</a></li><li><a href="weekly-holiday-tool.html">주휴수당</a></li><li><a href="severance-tool.html">퇴직금</a></li><li><a href="retirement-tax-tool.html">퇴직소득세</a></li><li><a href="unemployment-tool.html">실업급여</a></li><li><a href="pension-tool.html">국민연금 예상수령액</a></li><li><a href="loan-tool.html">대출이자·상환금</a></li><li><a href="cartax-tool.html">자동차 취득세</a></li><li><a href="inheritance-tax-tool.html">상속세·증여세</a></li></ul></section>
-<section id="cat-house"><h2>부동산 <small>2개</small></h2><ul><li><a href="broker-fee-tool.html">중개수수료</a></li><li><a href="pyeong-price-tool.html">평당가 비교</a></li></ul></section>
-<section id="cat-daily"><h2>생활·건강·학습 <small>8개</small></h2><ul><li><a href="char-counter.html">글자 수 세기</a></li><li><a href="qr-generator.html">QR코드 생성</a></li><li><a href="age-tool.html">만나이</a></li><li><a href="dday-tool.html">D-Day</a></li><li><a href="worldclock-tool.html">세계시간 변환</a></li><li><a href="filesize-tool.html">파일 용량·다운로드 시간</a></li><li><a href="alcohol-caffeine-tool.html">음주·카페인</a></li><li><a href="vocab-tool.html">영어단어 암기장</a></li></ul></section>
-<section id="cat-dev"><h2>개발 <small>5개</small></h2><ul><li><a href="json-formatter.html">JSON 포맷터</a></li><li><a href="regex-tool.html">정규식 테스터</a></li><li><a href="timestamp-tool.html">Unix 타임스탬프</a></li><li><a href="uuid-tool.html">UUID 생성</a></li><li><a href="diff-tool.html">텍스트 비교(Diff)</a></li></ul></section>
-<section id="cat-security"><h2>보안 <small>3개</small></h2><ul><li><a href="password-tool.html">비밀번호 생성·강도</a></li><li><a href="hash-tool.html">해시 생성 SHA</a></li><li><a href="encode-tool.html">Base64·URL 인코더</a></li></ul></section>
-<section id="cat-pc"><h2>PC·게임 <small>1개</small></h2><ul><li><a href="pc-game-check.html">PC 게임 사양 체크</a></li></ul></section>
-<section id="cat-fun"><h2>심심할 때 <small>6개</small></h2><ul><li><a href="mini-games-20.html">랜덤 미니게임</a></li><li><a href="mbti-tool.html">MBTI 테스트</a></li><li><a href="mindcolor-tool.html">마음 색깔 테스트</a></li><li><a href="menu-tool.html">오늘의 메뉴 추천</a></li><li><a href="chosung-tool.html">초성퀴즈</a></li><li><a href="typing-tool.html">타자연습기</a></li></ul></section><p id="none" hidden>맞는 도구가 없어요. 더 짧은 단어로 검색해 보세요.</p></main>
+<main><h1>전체 도구 54개</h1><p>계산·변환·개발·보안·생활·게임 도구를 분야별로 찾아볼 수 있습니다. 도구 이름을 검색하거나 아래 분야를 선택하세요.</p><input type="search" id="q" style="width:100%" placeholder="도구 이름으로 찾기" aria-label="도구 검색"><div class="jump"><a href="#cat-life">돈·직장</a><a href="#cat-house">부동산</a><a href="#cat-daily">생활·건강·학습</a><a href="#cat-dev">개발·변환</a><a href="#cat-security">보안·네트워크</a><a href="#cat-pc">PC·게임</a><a href="#cat-fun">테스트·놀이</a></div><section id="cat-life"><h2>돈·직장 <small>10개</small></h2><ul><li><a href="salary-tool.html">연봉 실수령액 계산기</a></li><li><a href="wage-convert-tool.html">시급·월급·연봉 변환기</a></li><li><a href="weekly-holiday-tool.html">주휴수당 계산기</a></li><li><a href="severance-tool.html">퇴직금 계산기</a></li><li><a href="retirement-tax-tool.html">퇴직소득세 계산기</a></li><li><a href="unemployment-tool.html">실업급여 모의계산기</a></li><li><a href="pension-tool.html">국민연금 예상수령액</a></li><li><a href="loan-tool.html">대출이자·상환금 계산기</a></li><li><a href="cartax-tool.html">자동차 취득세 계산기</a></li><li><a href="inheritance-tax-tool.html">상속세·증여세 계산기</a></li></ul></section><section id="cat-house"><h2>부동산 <small>2개</small></h2><ul><li><a href="broker-fee-tool.html">부동산 중개수수료</a></li><li><a href="pyeong-price-tool.html">평당가 비교 계산기</a></li></ul></section><section id="cat-daily"><h2>생활·건강·학습 <small>13개</small></h2><ul><li><a href="char-counter.html">글자 수 세기</a></li><li><a href="qr-generator.html">QR코드 생성기</a></li><li><a href="age-tool.html">만나이 계산기</a></li><li><a href="dday-tool.html">D-Day 계산기</a></li><li><a href="worldclock-tool.html">세계시간 변환기</a></li><li><a href="filesize-tool.html">파일 용량·다운로드 시간</a></li><li><a href="alcohol-caffeine-tool.html">음주·카페인 계산기</a></li><li><a href="vocab-tool.html">영어단어 암기장</a></li><li><a href="sleep-cycle.html">수면 주기 계산기</a></li><li><a href="notepad-tool.html">메모장</a></li><li><a href="menu-tool.html">오늘의 메뉴 추천</a></li><li><a href="healing-message.html">힐링 위로 메시지</a></li><li><a href="digital-detox.html">디지털 디톡스 타이머</a></li></ul></section><section id="cat-dev"><h2>개발·변환 <small>8개</small></h2><ul><li><a href="json-formatter.html">JSON 포맷터</a></li><li><a href="regex-tool.html">정규식 테스터</a></li><li><a href="timestamp-tool.html">Unix 타임스탬프 변환기</a></li><li><a href="uuid-tool.html">UUID 생성기</a></li><li><a href="diff-tool.html">텍스트 비교기</a></li><li><a href="case-tool.html">텍스트 대소문자 변환기</a></li><li><a href="convert-tool.html">환율·단위 변환기</a></li><li><a href="color-tool.html">컬러 코드 변환기</a></li></ul></section><section id="cat-security"><h2>보안·네트워크 <small>4개</small></h2><ul><li><a href="password-tool.html">비밀번호 생성·강도 확인</a></li><li><a href="hash-tool.html">해시 생성기</a></li><li><a href="encode-tool.html">Base64·URL 인코더</a></li><li><a href="ip-info-tool.html">IP·브라우저 정보 확인</a></li></ul></section><section id="cat-pc"><h2>PC·게임 <small>2개</small></h2><ul><li><a href="pc-game-check.html">PC 게임 사양 체크</a></li><li><a href="aim-trainer.html">에임·반사신경 테스트</a></li></ul></section><section id="cat-fun"><h2>테스트·놀이 <small>15개</small></h2><ul><li><a href="mini-games-20.html">랜덤 미니게임 20종</a></li><li><a href="mbti-tool.html">MBTI 테스트</a></li><li><a href="mindcolor-tool.html">마음 색깔 테스트</a></li><li><a href="chosung-tool.html">초성퀴즈</a></li><li><a href="typing-tool.html">타자연습기</a></li><li><a href="color-sense-test.html">색 차이 구분 테스트</a></li><li><a href="color-vision-test.html">색각 퀴즈</a></li><li><a href="kiosk-tool-v2.html">키오스크 예행연습</a></li><li><a href="memory-challenge.html">숫자 암기 테스트</a></li><li><a href="mind-blank-timer.html">멍때리기 챌린지</a></li><li><a href="moving-eye-test.html">동체시력·클릭 민첩성 테스트</a></li><li><a href="tap-master.html">연타 횟수 측정기</a></li><li><a href="team-tool.html">팀 나누기·랜덤 추첨</a></li><li><a href="typing-game.html">세계 이름 타이핑 게임</a></li><li><a href="zero-timer.html">0.00초 타이머</a></li></ul></section><p id="none" hidden>맞는 도구가 없어요. 더 짧은 단어로 검색해 보세요.</p></main>
 <script>
 var q=document.getElementById('q');
 function f(){var k=q.value.toLowerCase().replace(/\s/g,''),any=false;document.querySelectorAll('section').forEach(function(s){var n=0;s.querySelectorAll('li').forEach(function(li){var ok=li.textContent.toLowerCase().replace(/\s/g,'').indexOf(k)>-1;li.hidden=!ok;if(ok)n++});s.hidden=!n;if(n)any=true});document.getElementById('none').hidden=any}
