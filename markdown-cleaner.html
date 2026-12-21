@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 마크다운 정리 변환기 – 수식·표·텍스트 변환</title>
+<meta name="description" content="AI 답변의 Markdown 기호와 간단한 수식을 정리해 일반 텍스트, 블로그용 텍스트, 기본 HTML로 변환합니다.">
+<link rel="canonical" href="https://itblogtools.github.io/markdown-cleaner.html">
+<meta property="og:title" content="AI 마크다운 정리 변환기 – 수식·표·텍스트 변환">
+<meta property="og:description" content="AI 답변의 Markdown 기호와 간단한 수식을 정리해 일반 텍스트, 블로그용 텍스트, 기본 HTML로 변환합니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/markdown-cleaner.html">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}
+body{min-height:100vh}
+a{color:var(--accent)}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sitenav-inner{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.brand{color:var(--accent);font-weight:800;text-decoration:none}
+.navlinks{display:flex;gap:14px}.navlinks a{font-size:13px;color:var(--sub);text-decoration:none}
+.wrap{width:min(100%,820px);margin:0 auto;padding:18px 16px 42px;display:flex;flex-direction:column;gap:14px}
+.titlebar{font:12px ui-monospace,monospace;color:var(--sub)}.titlebar span{color:var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0;color:var(--text);letter-spacing:-.03em}
+.desc{margin:0;color:var(--sub);font-size:15px;line-height:1.75}
+.meta{font-size:12px;color:var(--sub);margin:0}
+.panel,.guide,.info,.faqitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.lbl{display:block;color:var(--sub);font-size:13px;font-weight:650;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid #3b4654;border-radius:9px;padding:12px;font:inherit;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+textarea{min-height:140px;resize:vertical}
+button,.btn{border:1px solid var(--accent);background:var(--accent);color:var(--dark);border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bigresult{border:1px solid var(--accent);border-radius:12px;padding:18px;text-align:center;background:#0c1b14}
+.bigresult .k{color:var(--sub);font-size:13px}.bigresult .v{font-size:clamp(25px,5vw,36px);font-weight:850;color:var(--accent);overflow-wrap:anywhere}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resultcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.resultcard .k{font-size:12px;color:var(--sub)}.resultcard .v{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.note,.disclaimer{font-size:13px;line-height:1.8;color:var(--sub)}
+.guide summary{cursor:pointer;color:var(--accent);font-weight:800}
+.guide ol,.guide ul,.article ol,.article ul{padding-left:22px}
+.guide li,.article li{margin:6px 0;line-height:1.8}
+.article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
+.article p{color:var(--text);line-height:1.9;margin:8px 0}
+.formula{padding:12px 14px;background:#0b1a13;border:1px solid var(--accent-dim);border-radius:9px;color:var(--accent);font-size:14px;overflow-wrap:anywhere}
+.faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
+.progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task label{margin:0;color:var(--text);font-size:14px;font-weight:500}.task small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 4px;text-align:center;color:var(--sub);font-size:12px}
+footer a{color:var(--sub);margin:0 6px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.panel,.guide,.info{padding:15px}.fieldgrid,.resultgrid{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:12px}button{width:auto;min-height:46px}.actions button{flex:1 1 130px}}
+</style>
+<style id="ittools-char-counter-unified">
+
+:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#dde3f0!important;--text:#14213d!important;--sub:#5b6680!important;--accent:#2747e8!important;--accent-dim:#e9edff!important;--bad:#d9485f!important;--amber:#9a6a00!important;--dark:#fff!important;color-scheme:light}
+html,body{background:#f6f8fc!important;color:#14213d!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+body{min-height:100vh}
+.sitenav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)}
+.sitenav-inner{max-width:1100px!important}.sitenav .brand{color:#2747e8!important}.sitenav .navlinks a{color:#5b6680!important}
+.sitenav .navlinks a:hover,.back:hover,footer a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important}
+.titlebar,.meta,.desc,.updated{color:#5b6680!important}.titlebar .prompt{color:#2747e8!important}
+h1,h2,h3,h4,strong,b{color:#14213d}h2,.infosection h2{color:#2747e8!important}
+.guide,.panel,.startscreen,.endscreen,.qcard,.faqitem,.flashcard,.hud,.targetbox,.resultbox,.box,.card,.section-card,.tool-card,.content-card,.info-card,.stat-card,.output-card{background:#fff!important;color:#14213d!important;border-color:#dde3f0!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(20,33,61,.045)}
+.guide summary,.guide summary b{color:#2747e8!important}.guide .step,.guide .tip,.faqitem .a,.sub{color:#5b6680!important}
+.guide .step .num{background:#e9edff!important;color:#2747e8!important}
+label,.catlabel,.progresslabel,.hud .stat{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+button,.btn,button.primary,.primary,.action-btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:700;box-shadow:none}
+button:hover,.btn:hover,button.primary:hover,.primary:hover,.action-btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.chip,.setbtn,.tab{background:#fff!important;color:#5b6680!important;border:1px solid #dde3f0!important;border-radius:999px!important}
+.chip.active,.setbtn.active,.tab.active{background:#e9edff!important;color:#2747e8!important;border-color:#2747e8!important}
+.progresswrap{background:#e9edff!important;border-color:#dde3f0!important}.progressfill{background:#2747e8!important}
+.hud .val,.result,.result-value{color:#2747e8!important}
+table{border-color:#dde3f0!important}th{background:#f0f3fa!important;color:#34415f!important}
+td,th{border-color:#dde3f0!important;color:#34415f}.faqitem .q{color:#2747e8!important}
+.back{color:#5b6680!important}footer{color:#5b6680!important;border-color:#dde3f0!important}
+@media(max-width:600px){.wrap{padding:14px!important}.panel,.guide,.box{padding:16px!important}h1{font-size:21px!important;line-height:1.35}}
+
+
+
+/* 가독성 개선 v3 — 카테고리별 포인트 색상 */
+:root {
+  --read-accent:#1769AA;
+  --read-soft:#EAF3FC;
+  --read-border:#C9DDF4;
+}
+html { scroll-behavior:smooth; }
+body { line-height:1.68 !important; }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.025em; }
+p,li,label,.desc,.meta,.disclaimer,.infosection p,.infosection li {
+  line-height:1.72;
+}
+.desc,.meta,.disclaimer,.titlebar,.prompt,.infosection .muted {
+  color:#46536B !important;
+}
+.sitenav .brand,.sitenav .navlinks a:hover,.back,
+.guide summary,.infosection h2,.article h2 {
+  color:var(--read-accent) !important;
+}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,
+.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,.qcard,
+.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a {
+  border-color:var(--read-border) !important;
+}
+.guide summary,.infosection h2,.article h2 {
+  border-left:4px solid var(--read-accent);
+  padding-left:10px;
+}
+.guide .step .num,.principle .badge,.tab:not(.active) {
+  background:var(--read-soft) !important;
+  color:var(--read-accent) !important;
+  border-color:var(--read-border) !important;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,
+.actionrow button.submit {
+  background:var(--read-accent) !important;
+  border-color:var(--read-accent) !important;
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover {
+  filter:brightness(.94);
+}
+.bigresult,.resultcard.main,.drow.total {
+  background:var(--read-soft) !important;
+  border-color:var(--read-border) !important;
+}
+.bigresult .val,.resultcard.main .v,.drow.total .v {
+  color:var(--read-accent) !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input {
+  border-color:#AAB6C8 !important;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid color-mix(in srgb,var(--read-accent) 18%,transparent) !important;
+  border-color:var(--read-accent) !important;
+}
+th { background:var(--read-soft) !important; }
+code,.hashrow .val {
+  background:var(--read-soft) !important;
+  color:#26354D !important;
+}
+@media(max-width:600px) {
+  .wrap { padding-left:14px !important; padding-right:14px !important; }
+  p,li,.desc,.meta,.disclaimer { overflow-wrap:anywhere; }
+}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+
+
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+
+
+/* IT 도구모음 공통 레이아웃 — char-counter.html 기준 */
+html,body{background:#f6f8fc!important;color:#14213d!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+.sitenav{width:100%!important;position:sticky!important;top:0!important;z-index:50!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)!important}
+.sitenav-inner{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+.sitenav .brand{color:#2747e8!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+.sitenav .navlinks{display:flex!important;gap:14px!important;white-space:nowrap!important}
+.sitenav .navlinks a{color:#5b6680!important;font-size:12px!important;text-decoration:none!important;padding:4px 2px!important}
+.sitenav .navlinks a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:18px 16px 30px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+.titlebar{color:#5b6680!important;font-family:'JetBrains Mono','Courier New',monospace!important;font-size:12px!important}
+.titlebar span{color:#2747e8!important}
+h1{color:#14213d!important;font-size:22px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.03em!important;margin:2px 0 4px!important}
+.desc{color:#46536b!important;font-size:14px!important;line-height:1.75!important;margin:0 0 4px!important}
+.meta{color:#5b6680!important;font-size:12px!important;line-height:1.65!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula,.task,.note{box-shadow:0 5px 18px rgba(20,33,61,.045)!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula{border-radius:14px!important}
+.guide,.panel,.info,.faqitem{background:#fff!important;border:1px solid #dde3f0!important;color:#14213d!important}
+.guide summary{color:#2747e8!important;font-weight:750!important}
+.guide li,.guide ol,.guide ul{color:#34415f!important;line-height:1.8!important}
+label,.lbl{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+button,.btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:750!important;box-shadow:none!important}
+button:hover,.btn:hover{filter:brightness(.96)!important}
+button.secondary{background:#fff!important;color:#5b6680!important;border:1px solid #cfd7e8!important}
+.resultcard{background:#fff!important;border-color:#dde3f0!important;color:#14213d!important}
+.resultcard .k,.bigresult .k{color:#5b6680!important}
+.resultcard .v{color:#14213d!important}
+.bigresult{background:#eaf0ff!important;border:1px solid #cbd6ff!important}
+.bigresult .v{color:#2747e8!important}
+.progress{background:#e9edff!important}
+.progress>i{background:#2747e8!important}
+.note{color:#46536b!important;background:#f0f5ff!important;border:1px solid #d7e2f5!important;border-radius:10px!important;padding:11px 14px!important}
+.disclaimer{color:#63330d!important;background:#fff4e8!important;border:1px solid #f0c99f!important;border-left:5px solid #c66a18!important;border-radius:12px!important;padding:14px 16px!important;line-height:1.75!important}
+.article{color:#26364d!important}
+.article h2{color:#142b4a!important;background:#eaf3fc!important;border-left:5px solid #1769aa!important;border-radius:0 10px 10px 0!important;padding:10px 13px!important;border-bottom:0!important;font-size:clamp(18px,2.1vw,21px)!important;font-weight:850!important;line-height:1.45!important;margin:30px 0 12px!important}
+.article h3{color:#1769aa!important;font-size:16px!important}
+.article p,.article li{color:#26364d!important;font-size:15.5px!important;line-height:1.85!important}
+.article a{color:#075fa8!important}
+.faqitem .q{color:#2747e8!important}.faqitem .a{color:#5b6680!important}
+footer{width:100%!important;max-width:900px!important;margin:12px auto 0!important;padding:18px 16px 34px!important;border-top:1px dashed #dde3f0!important;text-align:center!important;color:#5b6680!important;font-size:13px!important;line-height:1.9!important;background:transparent!important}
+footer a{color:#5b6680!important;margin:0 8px!important}
+@media(max-width:760px){.wrap{width:100%!important;padding:14px 14px 26px!important}.sitenav-inner{flex-wrap:wrap!important;gap:8px!important}.sitenav .navlinks{flex-wrap:wrap!important;gap:6px 10px!important;white-space:normal!important}.sitenav .navlinks a{font-size:13px!important;line-height:1.5!important}.panel,.guide,.info{padding:16px!important}.fieldgrid,.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}.actions button{flex:1 1 130px!important}}
+@media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
+
+</style>
+</head><body>
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html" class="brand">$ IT 도구모음</a>
+    <div class="navlinks">
+      <a href="tools.html#cat-pc">PC&amp;게임</a>
+      <a href="tools.html#cat-security">보안</a>
+      <a href="tools.html#cat-dev">개발도구</a>
+      <a href="tools.html#cat-life">생활도구</a>
+    </div>
+  </div>
+</nav>
+<main class="wrap">
+<div class="titlebar"><span>$</span> tool / markdown-cleaner.html</div>
+<h1>AI 마크다운·수식 정리 변환기</h1><p class="desc">복사한 AI 답변의 제목·목록·표·수식 표기를 원하는 문서 형식으로 정리하세요.</p>
+<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 기본적으로 현재 브라우저에서 처리됩니다.</p>
+<details class="guide"><summary>사용 방법과 계산 기준 보기</summary><ol><li>AI 답변이나 Markdown 텍스트를 입력창에 붙여넣습니다.</li><li>일반 텍스트·블로그용 텍스트·기본 HTML 중 출력 형식을 선택합니다.</li><li>수식의 위첨자·아래첨자 변환 여부를 선택합니다.</li><li>정리하기를 누른 뒤 결과를 확인하고 복사합니다.</li></ol><p class="note">변환기는 입력 내용을 외부 AI 서비스에 보내지 않습니다. 수식 변환은 자주 쓰는 숫자·기호 중심의 간단한 치환이며 복잡한 LaTeX 수식 전체를 완벽히 렌더링하는 기능은 아닙니다.</p></details>
+<section class="panel">
+<div><label for="mdInput">변환할 Markdown 또는 AI 답변 붙여넣기</label><textarea id="mdInput" placeholder="# 제목&#10;**굵은 글씨**와 $x^2$ 수식을 입력해 보세요.&#10;&#10;| 항목 | 값 |&#10;|---|---|&#10;| 예시 | 10 |"></textarea></div>
+<div class="fieldgrid"><div><label for="mdMode">변환 결과 형식</label><select id="mdMode"><option value="plain">일반 텍스트 (한글·워드)</option><option value="naver">블로그용 읽기 쉬운 텍스트</option><option value="html">기본 HTML</option></select></div><div><label for="mathMode">수식 처리</label><select id="mathMode"><option value="unicode">가능한 수식은 위첨자·아래첨자로</option><option value="keep">원본 LaTeX 표기 유지</option></select></div></div>
+<div class="actions"><button id="mdConvert">정리하기</button><button id="mdCopy" class="secondary">결과 복사</button><button id="mdClear" class="secondary">초기화</button></div>
+<div><label for="mdOutput">변환 결과</label><textarea id="mdOutput" readonly placeholder="변환 결과가 여기에 표시됩니다."></textarea><p id="mdStatus" class="note" aria-live="polite"></p></div>
+</section>
+<section class="article"><h2>Markdown 정리 기능</h2><p>Markdown은 제목, 목록, 굵은 글씨, 코드, 표 등을 간단한 기호로 표현하는 문서 형식입니다. AI 답변을 블로그나 문서 편집기에 옮길 때 기호가 그대로 남거나 줄바꿈이 어색하면 이 도구로 기본 서식을 정리할 수 있습니다.</p><h2>수식 변환의 한계</h2><p><code>x^{2}</code>와 같은 단순한 위첨자, <code>H_{2}O</code>와 같은 아래첨자는 일부 유니코드 문자로 바꿉니다. 분수, 행렬, 적분, 복잡한 그리스 문자 조합은 원래 표기를 유지하는 편이 안전합니다. 변환 후 수식이 의미를 바꾸지 않았는지 반드시 확인하세요.</p><h2>HTML 출력 주의사항</h2><p>HTML 형식은 기본 제목·문단·굵은 글씨·코드·표 구조만 변환합니다. 붙여넣는 서비스에 따라 허용 태그가 다르므로 실제 게시 전 미리보기를 확인하세요.</p></section>
+<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 수식이 모두 자동으로 바뀌나요?</div><div class="a">아닙니다. 숫자와 일부 기호로 된 단순 위첨자·아래첨자만 변환합니다. 복잡한 수식은 원문을 유지하도록 설계했습니다.</div></div><div class="faqitem"><div class="q">Q. 입력한 글이 저장되나요?</div><div class="a">이 페이지는 입력값을 서버로 전송하거나 브라우저 저장소에 저장하지 않습니다. 페이지를 닫으면 입력 내용은 사라집니다.</div></div><div class="faqitem"><div class="q">Q. HTML 결과를 그대로 게시해도 되나요?</div><div class="a">게시 플랫폼이 허용하는 태그가 다를 수 있습니다. 게시 전 미리보기와 서식 결과를 확인하세요.</div></div></section>
+<p class="disclaimer">안내: 이 도구의 결과는 입력값과 안내된 계산 기준에 따른 참고용입니다. 실제 계약·행정·보험·의료·세무 판단은 관계 기관 또는 전문가의 최신 안내를 확인하세요.</p>
+</main>
+<footer>
+  <div>IT 도구모음 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
+  <div style="margin-top:6px;">
+    <a href="index.html">전체 도구</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="contact.html">문의하기</a>
+  </div>
+</footer><script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mathFix(s){const sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾','n':'ⁿ','i':'ⁱ'};const sub={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎','a':'ₐ','e':'ₑ','i':'ᵢ','o':'ₒ','u':'ᵤ','x':'ₓ'};return s.replace(/\^\{([^{}]+)\}|\^([0-9+\-=()ni])/g,(m,a,b)=>[...(a||b)].map(c=>sup[c]||c).join('')).replace(/_\{([^{}]+)\}|_([0-9+=()aeioux])/g,(m,a,b)=>[...(a||b)].map(c=>sub[c]||c).join(''));}
+function convert(src,mode,math){let s=src.replace(/\r\n?/g,'\n');if(math==='unicode')s=mathFix(s);
+const lines=s.split('\n'),out=[];let inCode=false,inTable=false,tableRows=[];
+const flushTable=()=>{if(!tableRows.length)return;if(mode==='html'){out.push('<table>');tableRows.forEach((r,i)=>out.push('<tr>'+r.split('|').slice(1,-1).map(c=>`<${i===0?'th':'td'}>${esc(c.trim())}</${i===0?'th':'td'}>`).join('')+'</tr>'));out.push('</table>');}else{tableRows.forEach((r,i)=>{if(/^\s*\|?[\s:|-]+\|?\s*$/.test(r))return;out.push(r.split('|').slice(1,-1).map(c=>c.trim()).join('  |  '));});}tableRows=[];inTable=false;};
+for(let line of lines){if(/^```/.test(line)){if(inTable)flushTable();inCode=!inCode;continue;}if(inCode){out.push(mode==='html'?`<pre><code>${esc(line)}</code></pre>`:line);continue;}
+if(/^\s*\|.*\|\s*$/.test(line)){inTable=true;tableRows.push(line);continue;}if(inTable)flushTable();
+let t=line;
+if(mode==='html'){t=esc(t).replace(/^###\s+(.*)$/,'<h3>$1</h3>').replace(/^##\s+(.*)$/,'<h2>$1</h2>').replace(/^#\s+(.*)$/,'<h1>$1</h1>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^\s*[-*]\s+/,'• ').replace(/^\s*\d+\.\s+/,'• ');if(t.trim()&&!/^<h[123]>/.test(t))t='<p>'+t+'</p>';}
+else{t=t.replace(/^#{1,6}\s+/,'').replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1').replace(/~~(.+?)~~/g,'$1').replace(/`([^`]+)`/g,'$1').replace(/^\s*[-*]\s+/,'• ').replace(/^\s*\d+\.\s+/,'• ').replace(/^\s*>\s?/,'');if(mode==='naver')t=t.replace(/^\s*---+\s*$/,'────────────');}
+out.push(t);}
+if(inTable)flushTable();return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();}
+$('mdConvert').addEventListener('click',()=>{$('mdOutput').value=convert($('mdInput').value,$('mdMode').value,$('mathMode').value);$('mdStatus').textContent=`변환 완료 · ${$('mdOutput').value.length.toLocaleString()}자`});
+$('mdCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mdOutput').value);$('mdStatus').textContent='결과를 복사했습니다.';}catch(e){$('mdOutput').select();$('mdStatus').textContent='텍스트를 선택했습니다. Ctrl+C 또는 길게 눌러 복사하세요.';}});
+$('mdClear').addEventListener('click',()=>{$('mdInput').value='';$('mdOutput').value='';$('mdStatus').textContent='입력과 결과를 지웠습니다.';});
+</script></body></html>

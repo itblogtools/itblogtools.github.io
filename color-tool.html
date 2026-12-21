@@ -239,6 +239,47 @@ code,.hashrow .val {
  .infosection h2{margin-top:24px !important;padding:9px 11px !important}
 }
 </style>
+
+<style id="responsive-pc-mobile-v1">
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+</style>
 </head>
 <body>
 <nav class="sitenav">

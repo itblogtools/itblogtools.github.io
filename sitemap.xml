@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://itblogtools.github.io/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://itblogtools.github.io/tools.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://itblogtools.github.io/</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://itblogtools.github.io/tools.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://itblogtools.github.io/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://itblogtools.github.io/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://itblogtools.github.io/privacy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://itblogtools.github.io/privacy.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://itblogtools.github.io/age-tool.html</loc><changefreq>monthly</changefreq><priority>0.64</priority></url>
   <url><loc>https://itblogtools.github.io/aim-trainer.html</loc><changefreq>monthly</changefreq><priority>0.64</priority></url>
   <url><loc>https://itblogtools.github.io/alcohol-caffeine-tool.html</loc><changefreq>monthly</changefreq><priority>0.64</priority></url>
@@ -59,4 +59,13 @@
   <url><loc>https://itblogtools.github.io/weekly-holiday-tool.html</loc><changefreq>monthly</changefreq><priority>0.64</priority></url>
   <url><loc>https://itblogtools.github.io/worldclock-tool.html</loc><changefreq>monthly</changefreq><priority>0.64</priority></url>
   <url><loc>https://itblogtools.github.io/zero-timer.html</loc><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/photo-compress.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/markdown-cleaner.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/wedding-budget.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/wedding-checklist.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/accident-checklist.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/focus-rpg-timer.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/senior-memory-game.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/funeral-checklist.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
+  <url><loc>https://itblogtools.github.io/funeral-cost.html</loc><lastmod>2026-12-21</lastmod><changefreq>monthly</changefreq><priority>0.64</priority></url>
 </urlset>
