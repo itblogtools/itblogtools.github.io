@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이사 일정표 – 전입신고·임대차 신고·계약 통지 기한 계산</title>
+<meta name="description" content="이사 날짜를 넣으면 만료 2개월 전 통지, 전입신고 14일, 임대차 신고 30일, 취득세 60일 기한과 이사 준비를 날짜순으로 정리하고 휴대폰 달력에 저장합니다.">
+<link rel="canonical" href="https://itblogtools.github.io/move-schedule.html">
+<meta property="og:title" content="이사 일정표 – 전입신고·임대차 신고·계약 통지 기한 계산">
+<meta property="og:description" content="이사 날짜를 넣으면 만료 2개월 전 통지, 전입신고 14일, 임대차 신고 30일, 취득세 60일 기한과 이사 준비를 날짜순으로 정리하고 휴대폰 달력에 저장합니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/move-schedule.html">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}
+body{min-height:100vh}
+a{color:var(--accent)}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sitenav-inner{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.brand{color:var(--accent);font-weight:800;text-decoration:none}
+.navlinks{display:flex;gap:14px}.navlinks a{font-size:13px;color:var(--sub);text-decoration:none}
+.wrap{width:min(100%,820px);margin:0 auto;padding:18px 16px 42px;display:flex;flex-direction:column;gap:14px}
+.titlebar{font:12px ui-monospace,monospace;color:var(--sub)}.titlebar span{color:var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0;color:var(--text);letter-spacing:-.03em}
+.desc{margin:0;color:var(--sub);font-size:15px;line-height:1.75}
+.meta{font-size:12px;color:var(--sub);margin:0}
+.panel,.guide,.info,.faqitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.lbl{display:block;color:var(--sub);font-size:13px;font-weight:650;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid #3b4654;border-radius:9px;padding:12px;font:inherit;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+textarea{min-height:140px;resize:vertical}
+button,.btn{border:1px solid var(--accent);background:var(--accent);color:var(--dark);border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bigresult{border:1px solid var(--accent);border-radius:12px;padding:18px;text-align:center;background:#0c1b14}
+.bigresult .k{color:var(--sub);font-size:13px}.bigresult .v{font-size:clamp(25px,5vw,36px);font-weight:850;color:var(--accent);overflow-wrap:anywhere}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resultcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.resultcard .k{font-size:12px;color:var(--sub)}.resultcard .v{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.note,.disclaimer{font-size:13px;line-height:1.8;color:var(--sub)}
+.guide summary{cursor:pointer;color:var(--accent);font-weight:800}
+.guide ol,.guide ul,.article ol,.article ul{padding-left:22px}
+.guide li,.article li{margin:6px 0;line-height:1.8}
+.article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
+.article p{color:var(--text);line-height:1.9;margin:8px 0}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
+.progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task label{margin:0;color:var(--text);font-size:14px;font-weight:500}.task small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 4px;text-align:center;color:var(--sub);font-size:12px}
+footer a{color:var(--sub);margin:0 6px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.panel,.guide,.info{padding:15px}.fieldgrid,.resultgrid{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:12px}button{width:auto;min-height:46px}.actions button{flex:1 1 130px}}
+</style>
+<style id="ittools-char-counter-unified">
+
+:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#dde3f0!important;--text:#14213d!important;--sub:#5b6680!important;--accent:#2747e8!important;--accent-dim:#e9edff!important;--bad:#d9485f!important;--amber:#9a6a00!important;--dark:#fff!important;color-scheme:light}
+html,body{background:#f6f8fc!important;color:#14213d!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+body{min-height:100vh}
+.sitenav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)}
+.sitenav-inner{max-width:1100px!important}.sitenav .brand{color:#2747e8!important}.sitenav .navlinks a{color:#5b6680!important}
+.sitenav .navlinks a:hover,.back:hover,footer a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important}
+.titlebar,.meta,.desc,.updated{color:#5b6680!important}.titlebar .prompt{color:#2747e8!important}
+h1,h2,h3,h4,strong,b{color:#14213d}h2,.infosection h2{color:#2747e8!important}
+.guide,.panel,.startscreen,.endscreen,.qcard,.faqitem,.flashcard,.hud,.targetbox,.resultbox,.box,.card,.section-card,.tool-card,.content-card,.info-card,.stat-card,.output-card{background:#fff!important;color:#14213d!important;border-color:#dde3f0!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(20,33,61,.045)}
+.guide summary,.guide summary b{color:#2747e8!important}.guide .step,.guide .tip,.faqitem .a,.sub{color:#5b6680!important}
+.guide .step .num{background:#e9edff!important;color:#2747e8!important}
+label,.catlabel,.progresslabel,.hud .stat{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+button,.btn,button.primary,.primary,.action-btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:700;box-shadow:none}
+button:hover,.btn:hover,button.primary:hover,.primary:hover,.action-btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.chip,.setbtn,.tab{background:#fff!important;color:#5b6680!important;border:1px solid #dde3f0!important;border-radius:999px!important}
+.chip.active,.setbtn.active,.tab.active{background:#e9edff!important;color:#2747e8!important;border-color:#2747e8!important}
+.progresswrap{background:#e9edff!important;border-color:#dde3f0!important}.progressfill{background:#2747e8!important}
+.hud .val,.result,.result-value{color:#2747e8!important}
+table{border-color:#dde3f0!important}th{background:#f0f3fa!important;color:#34415f!important}
+td,th{border-color:#dde3f0!important;color:#34415f}.faqitem .q{color:#2747e8!important}
+.back{color:#5b6680!important}footer{color:#5b6680!important;border-color:#dde3f0!important}
+@media(max-width:600px){.wrap{padding:14px!important}.panel,.guide,.box{padding:16px!important}h1{font-size:21px!important;line-height:1.35}}
+
+
+
+/* 가독성 개선 v3 — 카테고리별 포인트 색상 */
+:root {
+  --read-accent:#1769AA;
+  --read-soft:#EAF3FC;
+  --read-border:#C9DDF4;
+}
+html { scroll-behavior:smooth; }
+body { line-height:1.68 !important; }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.025em; }
+p,li,label,.desc,.meta,.disclaimer,.infosection p,.infosection li {
+  line-height:1.72;
+}
+.desc,.meta,.disclaimer,.titlebar,.prompt,.infosection .muted {
+  color:#46536B !important;
+}
+.sitenav .brand,.sitenav .navlinks a:hover,.back,
+.guide summary,.infosection h2,.article h2 {
+  color:var(--read-accent) !important;
+}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,
+.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,.qcard,
+.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a {
+  border-color:var(--read-border) !important;
+}
+.guide summary,.infosection h2,.article h2 {
+  border-left:4px solid var(--read-accent);
+  padding-left:10px;
+}
+.guide .step .num,.principle .badge,.tab:not(.active) {
+  background:var(--read-soft) !important;
+  color:var(--read-accent) !important;
+  border-color:var(--read-border) !important;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,
+.actionrow button.submit {
+  background:var(--read-accent) !important;
+  border-color:var(--read-accent) !important;
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover {
+  filter:brightness(.94);
+}
+.bigresult,.resultcard.main,.drow.total {
+  background:var(--read-soft) !important;
+  border-color:var(--read-border) !important;
+}
+.bigresult .val,.resultcard.main .v,.drow.total .v {
+  color:var(--read-accent) !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input {
+  border-color:#AAB6C8 !important;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid color-mix(in srgb,var(--read-accent) 18%,transparent) !important;
+  border-color:var(--read-accent) !important;
+}
+th { background:var(--read-soft) !important; }
+code,.hashrow .val {
+  background:var(--read-soft) !important;
+  color:#26354D !important;
+}
+@media(max-width:600px) {
+  .wrap { padding-left:14px !important; padding-right:14px !important; }
+  p,li,.desc,.meta,.disclaimer { overflow-wrap:anywhere; }
+}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+
+
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+
+
+/* IT 도구모음 공통 레이아웃 — char-counter.html 기준 */
+html,body{background:#f6f8fc!important;color:#14213d!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+.sitenav{width:100%!important;position:sticky!important;top:0!important;z-index:50!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)!important}
+.sitenav-inner{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+.sitenav .brand{color:#2747e8!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+.sitenav .navlinks{display:flex!important;gap:14px!important;white-space:nowrap!important}
+.sitenav .navlinks a{color:#5b6680!important;font-size:12px!important;text-decoration:none!important;padding:4px 2px!important}
+.sitenav .navlinks a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:18px 16px 30px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+.titlebar{color:#5b6680!important;font-family:'JetBrains Mono','Courier New',monospace!important;font-size:12px!important}
+.titlebar span{color:#2747e8!important}
+h1{color:#14213d!important;font-size:22px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.03em!important;margin:2px 0 4px!important}
+.desc{color:#46536b!important;font-size:14px!important;line-height:1.75!important;margin:0 0 4px!important}
+.meta{color:#5b6680!important;font-size:12px!important;line-height:1.65!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula,.task,.note{box-shadow:0 5px 18px rgba(20,33,61,.045)!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula{border-radius:14px!important}
+.guide,.panel,.info,.faqitem{background:#fff!important;border:1px solid #dde3f0!important;color:#14213d!important}
+.guide summary{color:#2747e8!important;font-weight:750!important}
+.guide li,.guide ol,.guide ul{color:#34415f!important;line-height:1.8!important}
+label,.lbl{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+button,.btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:750!important;box-shadow:none!important}
+button:hover,.btn:hover{filter:brightness(.96)!important}
+button.secondary{background:#fff!important;color:#5b6680!important;border:1px solid #cfd7e8!important}
+.resultcard{background:#fff!important;border-color:#dde3f0!important;color:#14213d!important}
+.resultcard .k,.bigresult .k{color:#5b6680!important}
+.resultcard .v{color:#14213d!important}
+.bigresult{background:#eaf0ff!important;border:1px solid #cbd6ff!important}
+.bigresult .v{color:#2747e8!important}
+.progress{background:#e9edff!important}
+.progress>i{background:#2747e8!important}
+.note{color:#46536b!important;background:#f0f5ff!important;border:1px solid #d7e2f5!important;border-radius:10px!important;padding:11px 14px!important}
+.disclaimer{color:#63330d!important;background:#fff4e8!important;border:1px solid #f0c99f!important;border-left:5px solid #c66a18!important;border-radius:12px!important;padding:14px 16px!important;line-height:1.75!important}
+.article{color:#26364d!important}
+.article h2{color:#142b4a!important;background:#eaf3fc!important;border-left:5px solid #1769aa!important;border-radius:0 10px 10px 0!important;padding:10px 13px!important;border-bottom:0!important;font-size:clamp(18px,2.1vw,21px)!important;font-weight:850!important;line-height:1.45!important;margin:30px 0 12px!important}
+.article h3{color:#1769aa!important;font-size:16px!important}
+.article p,.article li{color:#26364d!important;font-size:15.5px!important;line-height:1.85!important}
+.article a{color:#075fa8!important}
+.faqitem .q{color:#2747e8!important}.faqitem .a{color:#5b6680!important}
+footer{width:100%!important;max-width:900px!important;margin:12px auto 0!important;padding:18px 16px 34px!important;border-top:1px dashed #dde3f0!important;text-align:center!important;color:#5b6680!important;font-size:13px!important;line-height:1.9!important;background:transparent!important}
+footer a{color:#5b6680!important;margin:0 8px!important}
+@media(max-width:760px){.wrap{width:100%!important;padding:14px 14px 26px!important}.sitenav-inner{flex-wrap:wrap!important;gap:8px!important}.sitenav .navlinks{flex-wrap:wrap!important;gap:6px 10px!important;white-space:normal!important}.sitenav .navlinks a{font-size:13px!important;line-height:1.5!important}.panel,.guide,.info{padding:16px!important}.fieldgrid,.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}.actions button{flex:1 1 130px!important}}
+@media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
+
+</style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<style>[hidden]{display:none!important}
+.chips{border:0;padding:0;margin:16px 0 14px;display:flex;flex-wrap:wrap;gap:8px}.chips legend{color:#5b6680;font-size:13px;margin-bottom:8px;padding:0}.chips label{display:inline-flex;align-items:center;gap:7px;border:1px solid #cfd7e8;border-radius:10px;padding:10px 12px;color:#14213d!important;font-size:14px;cursor:pointer;margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.acts button{min-height:46px;padding:11px 15px;font-size:14.5px;cursor:pointer;flex:1 1 150px}
+.tl{list-style:none;margin:14px 0;padding:0 0 0 16px;border-left:2px solid #cbd6ff}.tl li{position:relative;background:#fff;border:1px solid #dde3f0;border-radius:12px;padding:13px 14px;margin:0 0 12px;break-inside:avoid}.tl li::before{content:"";position:absolute;left:-23px;top:18px;width:12px;height:12px;border-radius:50%;background:#9db0e8}.tl li.law::before{background:#2747e8}.tl li.law{border-left:4px solid #2747e8}.tl li.past{border-left-color:#c0392b}.tl li.past .left{color:#b3261e}.tl li.done{opacity:.6}
+.when{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:#14213d}.tag{font-size:12px;background:#eef1f8;color:#46536b;border-radius:6px;padding:2px 7px}.law .tag{background:#2747e8;color:#fff}.left{margin-left:auto;font-weight:700;font-size:13px;color:#2747e8}
+.ttl{display:flex!important;gap:9px;align-items:flex-start;font-size:16.5px!important;font-weight:750;color:#14213d!important;margin:9px 0 6px!important;line-height:1.45;cursor:pointer}.tl input[type=checkbox],.chips input,.keep input{width:18px;height:18px;flex:none;margin:2px 0 0;accent-color:#2747e8}
+.tl dl{display:grid;grid-template-columns:44px 1fr;gap:3px 8px;margin:6px 0;font-size:14px;line-height:1.6}.tl dt{color:#5b6680}.tl dd{margin:0;color:#26364d}.tl .memo{font-size:14px;color:#46536b;margin:6px 0 8px;line-height:1.65}.tl .wk{font-size:14px;font-weight:700;color:#a3460c;margin:4px 0}
+.who{display:flex!important;align-items:center;gap:8px;font-size:13px}.who input{width:130px!important;padding:7px 9px!important}.keep{display:flex!important;gap:8px;align-items:flex-start;font-size:14px;line-height:1.55;color:#34415f!important;cursor:pointer}
+@media print{.tl li{padding:7px 10px;margin:0 0 6px;box-shadow:none}.tl li::before{display:none}.tl{border:0;padding:0}.tl dl,.tl .memo{font-size:12px;margin:2px 0;line-height:1.45}.ttl{font-size:14px!important;margin:3px 0!important}.law .tag{background:none!important;color:#14213d!important;border:1px solid #14213d}.who:has(input:placeholder-shown){display:none!important}.who input{border:0!important;padding:0!important}.bigresult{padding:8px!important}.sitenav,footer,.guide,.article,.article~section,.acts,.keep,.chips,.fieldgrid,.titlebar,.meta,#sMsg,ins{display:none!important}.panel{border:0!important;box-shadow:none!important;padding:0!important}}</style>
+<link rel="stylesheet" href="readability.css">
+</head><body>
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html" class="brand">$ IT 도구모음</a>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
+  </div>
+</nav>
+<main class="wrap">
+<div class="titlebar"><span>$</span> tool / move-schedule.html</div>
+<h1>이사 일정표</h1><p class="desc">이사 날짜를 넣으면 집주인에게 알리는 날부터 보증금, 전입신고, 임대차 신고, 취득세까지 할 일과 기한을 날짜순으로 정리합니다. 휴대폰 달력에도 저장할 수 있습니다.</p>
+<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 외부로 전송하지 않음 · 최종 업데이트 2026-12-27</p>
+<details class="guide"><summary>사용 방법 보기</summary><ol><li>이사 날짜를 고릅니다. 아직 정하지 않았다면 예정일을 넣어 보세요.</li><li>지금 집과 새 집의 상황을 고르면 필요한 일만 남습니다.</li><li>계약 만료일과 새 집 계약일을 넣으면 법정 기한도 계산합니다.</li><li>끝낸 일은 체크하고, 남은 일은 달력에 저장합니다.</li></ol></details>
+<section class="panel">
+<div class="fieldgrid"><div><label for="mDay">이사 날짜</label><input type="date" id="mDay"></div><div><label for="mOut">지금 집</label><select id="mOut"><option value="l">전세·월세</option><option value="o">내 집</option><option value="f">가족 집·기숙사 등</option></select></div><div id="wEnd"><label for="mEnd">지금 집 계약 만료일 (선택)</label><input type="date" id="mEnd"></div><div><label for="mIn">새 집</label><select id="mIn"><option value="l">전세·월세</option><option value="o">매매</option><option value="f">가족 집·기숙사 등</option></select></div><div id="wSign"><label for="mSign">새 집 계약한 날 (선택)</label><input type="date" id="mSign"></div><div id="wPay"><label for="mPay">잔금 치르는 날 (이사일과 다르면)</label><input type="date" id="mPay"></div></div>
+<fieldset class="chips"><legend>해당하는 것을 모두 고르세요</legend>
+<label><input type="checkbox" id="cApt"> 지금 집이 아파트·오피스텔</label><label><input type="checkbox" id="cGas"> 도시가스레인지 사용</label><label id="wLoan"><input type="checkbox" id="cLoan"> 새 집 대출 필요</label><label><input type="checkbox" id="cKid"> 전학할 자녀가 있음</label></fieldset>
+<div id="sMsg" class="note" role="status"></div>
+<div id="sOut" hidden>
+<div class="bigresult"><div class="k">가장 가까운 법정 기한</div><div class="v" id="sNext"></div><p class="note" id="sNextSub"></p></div>
+<div id="sWarn" class="disclaimer" style="margin:12px 0"></div>
+<div class="acts"><button type="button" id="bIcs">휴대폰 달력에 저장</button><button type="button" id="bCopy" class="secondary">할 일 복사</button><button type="button" id="bPrint" class="secondary">인쇄</button></div>
+<p class="meta" id="sDone" role="status"></p>
+<ol id="sList" class="tl"></ol>
+<label class="keep"><input type="checkbox" id="sKeep"> 이 기기에 저장하고 다음에 이어서 보기 (회사 컴퓨터나 공용 컴퓨터에서는 켜지 마세요)</label>
+</div>
+</section>
+<section class="article"><h2>기한은 이렇게 계산합니다</h2><p>2027년 1월 25일에 새 집을 계약하고, 지금 집 계약이 끝나는 3월 20일에 이사하는 경우로 비교했습니다.</p><div class="tablewrap"><table><thead><tr><th>할 일</th><th>세는 방법</th><th>계산한 날짜</th></tr></thead><tbody>
+<tr><td>계약을 끝낸다고 알리기</td><td>만료 2개월 전까지 집주인에게 도착. 하루 이르게 표시</td><td>1월 19일(화)</td></tr>
+<tr><td>주택 임대차 신고</td><td>새 집 계약일부터 30일. 이사일이 아님</td><td>2월 24일(수)</td></tr>
+<tr><td>전입신고</td><td>이사한 날부터 14일</td><td>4월 3일(토)</td></tr>
+<tr><td>취득세 (집을 산 경우)</td><td>잔금을 치른 날부터 60일</td><td>5월 19일(수)</td></tr></tbody></table></div>
+<p>기한이 주말이면 직전 평일까지 끝내도록 안내합니다. 공휴일은 반영하지 않으므로 연휴가 끼어 있으면 더 일찍 처리하세요.</p>
+<h2>전입신고는 14일을 기다리지 마세요</h2><p>세입자의 보증금 보호는 집을 넘겨받고 전입신고를 마친 <b>다음 날</b>부터 생깁니다. 신고가 늦어진 사이 집에 근저당이 잡히면 보증금 순위가 밀릴 수 있습니다. 14일은 과태료를 피하는 기한일 뿐이니 <b>이사 당일</b>에 신고하세요.</p>
+<p>반대로 살던 집의 보증금을 아직 받지 못했다면 주소를 옮기기 전에 멈추세요. 먼저 옮기면 살던 집에서 받던 보호가 사라질 수 있습니다. 계약이 끝났는데도 돌려받지 못하면 법원에 임차권등기명령을 신청할 수 있고, <b>등기가 된 것을 확인한 뒤</b> 옮기는 것이 안전합니다.</p>
+<h2>임대차 신고 기한은 계약일부터 셉니다</h2><p>보증금이 6천만 원을 넘거나 월세가 30만 원을 넘으면 신고 대상입니다. 도에 속한 군 지역은 빠지지만 경기도의 군은 포함됩니다. 집주인과 세입자가 함께 신고해야 하며, 하지 않으면 100만 원 이하의 과태료 대상이 됩니다.</p>
+<p>30일 안에 이사한다면 전입신고로 임대차 신고도 한 것으로 봅니다. 이사가 계약일부터 30일 뒤라면 <b>이사 전에 따로 신고</b>해야 합니다. 계약서를 함께 내면 확정일자도 받은 것으로 처리됩니다.</p>
+<h2>이사하는 날 돌려받을 돈</h2><ul><li><b>장기수선충당금:</b> 아파트 관리비에 섞여 나온 돈으로, 원래 집주인이 낼 몫입니다. 관리사무소에서 납부 확인서를 받아 집주인에게 청구하세요.</li><li><b>미리 낸 요금:</b> 자동이체로 이미 빠져나간 관리비와 가스요금이 있는지 확인하고 정산하세요.</li></ul>
+<h2>근거와 더 읽을 글</h2><ul><li>계약 종료 통지와 자동 연장: <a href="https://www.law.go.kr/법령/주택임대차보호법/제6조" target="_blank" rel="noopener">주택임대차보호법 제6조</a>, <a href="https://www.law.go.kr/법령/주택임대차보호법/제6조의2" target="_blank" rel="noopener">제6조의2</a></li><li>보증금 보호와 임차권등기: <a href="https://www.law.go.kr/법령/주택임대차보호법/제3조" target="_blank" rel="noopener">주택임대차보호법 제3조</a>, <a href="https://www.law.go.kr/법령/주택임대차보호법/제3조의3" target="_blank" rel="noopener">제3조의3</a></li><li>전입신고 14일: <a href="https://www.law.go.kr/법령/주민등록법/제16조" target="_blank" rel="noopener">주민등록법 제16조</a></li><li>임대차 신고 30일: <a href="https://www.law.go.kr/법령/부동산거래신고등에관한법률/제6조의2" target="_blank" rel="noopener">부동산 거래신고 등에 관한 법률 제6조의2</a></li><li>취득세 60일: <a href="https://www.law.go.kr/법령/지방세법/제20조" target="_blank" rel="noopener">지방세법 제20조</a></li><li>장기수선충당금: <a href="https://www.law.go.kr/법령/공동주택관리법시행령/제31조" target="_blank" rel="noopener">공동주택관리법 시행령 제31조</a></li></ul><p>만료 전에 이사한다면 <a href="guide-broker-fee.html">중개수수료를 누가 내는지</a> 먼저 확인하세요. 집을 산다면 <a href="guide-home-cost.html">집값 말고 더 드는 돈</a>을, 대출을 받는다면 <a href="loan-tool.html">대출 상환금 계산기</a>를 이용해 보세요.</p></section>
+<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2>
+<div class="faqitem"><div class="q">Q. 계약이 자동으로 연장된 상태입니다. 언제 이사할 수 있나요?</div><div class="a">자동 연장된 뒤에는 세입자가 언제든 해지를 알릴 수 있고, 집주인이 알림을 받은 날부터 3개월이 지나면 계약이 끝납니다. 이사할 날보다 3개월 넘게 앞서 알리세요.</div></div>
+<div class="faqitem"><div class="q">Q. 자동차 주소도 따로 바꿔야 하나요?</div><div class="a">주민등록지를 사용본거지로 등록한 개인 차라면 전입신고를 할 때 변경등록도 신청한 것으로 봅니다. 사업장 주소로 등록한 차나 법인 차는 다를 수 있으니 차량등록 부서에 확인하세요.</div></div>
+<div class="faqitem"><div class="q">Q. 입력한 내용이 어디로 전송되나요?</div><div class="a">날짜는 브라우저 안에서만 계산합니다. 저장을 켰을 때만 이 기기에 남고, 저장을 끄면 바로 지워집니다.</div></div>
+<div class="faqitem"><div class="q">Q. 휴대폰 달력에는 어떻게 저장되나요?</div><div class="a">달력 파일(.ics)을 내려받습니다. 파일을 열면 달력 앱에 일정을 추가할 수 있습니다. 법정 기한은 14일 전과 3일 전에 알림이 가도록 넣었으며, 실제로 울리는지는 달력 앱 설정에 따라 다릅니다.</div></div></section>
+<p class="disclaimer">안내: 일반적인 기준으로 계산한 참고용 일정이며 법률·세무 자문이 아닙니다. 계약 내용에 따라 달라질 수 있으니 보증금이 걸린 문제는 대한법률구조공단(132)에, 신고 기한은 주민센터나 구청에 확인하세요. 틀린 내용을 발견하면 <a href="contact.html">문의하기</a>로 알려 주세요.</p>
+</main>
+<footer>
+  <div>IT 도구모음 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
+  <div style="margin-top:6px;">
+    <a href="index.html">전체 도구</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="contact.html">문의하기</a>
+  </div>
+</footer><script>
+const $=id=>document.getElementById(id),DAY=864e5,WD='일월화수목금토';
+let done={},items=[];
+const parse=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);return m?Date.UTC(+m[1],m[2]-1,+m[3]):null};
+const iso=t=>new Date(t).toISOString().slice(0,10);
+const today=()=>{const n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
+const addM=(t,n)=>{const d=new Date(t),y=d.getUTCFullYear(),m=d.getUTCMonth()+n;return Math.min(Date.UTC(y,m,d.getUTCDate()),Date.UTC(y,m+1,0))};
+const endM=(t,n)=>{const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+n+1,0)};
+const fmt=t=>{const d=new Date(t);return `${d.getUTCFullYear()}년 ${d.getUTCMonth()+1}월 ${d.getUTCDate()}일(${WD[d.getUTCDay()]})`};
+const weekday=t=>{const w=new Date(t).getUTCDay();return t-(w===6?1:w===0?2:0)*DAY};
+const nextWk=t=>{const w=new Date(t).getUTCDay();return t+(w===6?2:w===0?1:0)*DAY};
+// k: 2 법정 기한, 0 권장
+const val=()=>{const o=$('mOut').value,n=$('mIn').value;return{day:parse($('mDay').value),o,n,end:o==='l'?parse($('mEnd').value):null,sign:n!=='f'?parse($('mSign').value):null,pay:n==='o'?parse($('mPay').value):null}};
+function build(v){
+ const L=[],on=id=>$(id).checked,M=v.day,past=M<today(),rent=v.n==='l',buy=v.n==='o',out=v.o==='l',pay=v.pay||M;
+ const add=(id,k,date,title,where,docs,tip,late)=>L.push({id,k,date,title,where,docs,tip,late});
+ if(out&&v.end&&(!past||v.end>=today()))add('notice',2,addM(v.end,-2)-DAY,'집주인에게 계약을 끝낸다고 알리기 마감','집주인','통지한 문자나 녹음','만료 2개월 전까지 집주인에게 도착해야 합니다. 답장을 받아 두세요. 이날까지 알리지 않으면 같은 조건으로 자동 연장될 수 있습니다.','아직 알리지 않았다면 자동 연장됐을 수 있습니다. 바로 알리세요. 연장된 뒤에는 집주인이 받은 날부터 3개월이 지나야 끝납니다.');
+ if(!past){
+  if(out&&!v.end)add('check',0,M-90*DAY,'계약 만료일 확인하고 집주인에게 알리기','집주인','지금 집 계약서','만료 2개월 전까지 알려야 자동 연장을 막습니다. 만료일을 위에 입력하면 마감일을 계산합니다.');
+  if(v.n!=='f'&&on('cLoan'))add('loan',0,(buy?pay:M)-45*DAY,'대출 상담하고 신청하기','은행','새 집 계약서, 소득 자료','심사에 걸리는 기간과 잔금일에 맞춰 돈이 나오는지 먼저 물어보세요.');
+  add('mover',0,M-30*DAY,'이사업체 견적을 비교하고 예약하기','이사업체 두세 곳','짐 사진, 이사할 두 집의 층수','추가 요금 조건과 파손 보상 내용을 계약서에 적어 달라고 하세요.');
+  add('net',0,M-14*DAY,'인터넷·TV 이전 신청하기','가입한 통신사','새 주소','새 집에 설치할 수 있는지도 확인하세요. 안 된다면 위약금 없이 해지할 수 있는지 물어보세요.');
+  if(on('cKid'))add('school',0,M-14*DAY,'학교에 전학 알리기','지금 학교, 새 주소의 교육지원청','','초등학교와 중·고등학교는 절차가 다릅니다. 필요한 서류와 배정 방법을 먼저 물어보세요.');
+  add('waste',0,M-7*DAY,'버릴 가구와 가전 내놓기 신청하기','구청 또는 주민센터','버릴 물건 목록','대형폐기물은 신청한 날짜에 내놓아야 합니다. 큰 가전은 무상 수거가 되는지 확인하세요.');
+  if(on('cGas'))add('gas',0,M-7*DAY,'가스레인지 철거와 연결 예약하기','두 집의 도시가스 회사','새 주소, 이사 시간','직접 떼지 마세요. 이사가 몰리는 날에는 예약이 빨리 찹니다.');
+  if(on('cApt'))add('office',0,M-7*DAY,'관리사무소에 이사 날짜 알리기','지금 집과 새 집 관리사무소','','승강기 사용 예약과 요금, 이사 가능한 시간, 관리비 정산 방법을 물어보세요.');
+ }
+ if(v.n!=='f'){
+  if(!past||pay>=today())add('deed',0,buy?pay:M,'잔금을 보내기 전에 등기부 다시 확인하기','인터넷등기소','새 집 계약서','계약한 뒤 새로 생긴 근저당이나 압류가 없는지 확인하고, 등기부에 적힌 소유자 계좌로 보내세요.');
+  if(v.sign){
+   if(rent)add('report',2,v.sign+30*DAY,'주택 임대차 신고 마감','주민센터 또는 부동산거래관리시스템','새 집 계약서','보증금 6천만 원 또는 월세 30만 원을 넘으면 대상입니다. '+(M<=v.sign+30*DAY?'이날 전에 전입신고를 하면 임대차 신고도 한 것으로 봅니다. 계약서를 함께 내세요.':'이사가 이날보다 늦으므로 전입신고와 따로 신고해야 합니다.'),'아직 하지 않았다면 바로 신고하세요. 대상인지는 주민센터에 물어보세요.');
+   if(buy)add('report',2,v.sign+30*DAY,'부동산 거래 신고 마감','중개사무소 또는 구청','매매 계약서','중개사가 계약서를 썼다면 중개사가 신고합니다. 신고필증을 받았는지 확인하세요. 직접 거래했다면 파는 사람과 함께 신고합니다.','신고가 됐는지 중개사무소나 구청에 바로 확인하세요.');
+  }else add('report0',0,M,rent?'주택 임대차 신고했는지 확인하기':'부동산 거래 신고했는지 확인하기',rent?'주민센터 또는 부동산거래관리시스템':'중개사무소','새 집 계약서','기한은 이사일이 아니라 계약한 날부터 30일입니다. 계약한 날을 위에 입력하면 날짜를 계산합니다.');
+ }
+ add('bill',0,M,'전기·수도·가스요금 정산하기','한국전력 123, 수도사업소, 도시가스 회사','계량기 숫자 사진','떠나는 집과 새 집의 계량기를 모두 찍어 두세요. 관리비에 포함된 요금은 관리사무소에서 정산합니다.');
+ if(out&&on('cApt'))add('fund',0,M,'장기수선충당금 돌려받기','관리사무소, 집주인','납부 확인서','관리비로 대신 낸 돈입니다. 관리사무소에서 확인서를 받아 집주인에게 청구하세요.');
+ if(out)add('dep',0,M,'보증금 받고 열쇠 넘기기','집주인','계약서, 집 상태 사진','보증금을 받지 못했다면 주소를 옮기기 전에 대한법률구조공단(132)에 상담하세요. 주소를 먼저 옮기면 보증금 보호가 사라질 수 있습니다.');
+ add('addr',0,M,rent?'전입신고하고 확정일자 받기':'전입신고하기','정부24 또는 새 주소 주민센터',rent?'신분증, 새 집 계약서':'신분증',(rent?'보증금 보호는 전입신고 다음 날부터 생기므로 당일에 하세요. 임대차 신고 때 확정일자를 받았다면 전입신고만 하면 됩니다.':'이사한 뒤에 할 수 있습니다.')+' 병역·건강보험 주소도 함께 옮겨집니다.');
+ add('addrend',2,M+14*DAY,'전입신고 마감','정부24 또는 새 주소 주민센터','신분증','정당한 이유 없이 넘기면 5만 원 이하의 과태료 대상이 됩니다.','늦었어도 바로 신고하세요.');
+ if(on('cKid'))add('kid',0,nextWk(M+DAY),'새 학교에 전학 신청하기','주민센터, 새 학교 또는 교육지원청','전입신고를 확인할 서류','초등학교는 새 주소로 학교가 정해집니다. 중·고등학교는 교육지원청 안내를 따르세요.');
+ add('mail',0,nextWk(M+DAY),'우편물을 새 주소로 돌리기','우체국 또는 전입신고 창구','신분증','석 달 동안 옛 주소로 온 우편물을 새 주소로 보내 줍니다. 멀리 이사하면 요금이 있으니 신청 화면에서 확인하세요.');
+ add('card',0,nextWk(M+7*DAY),'은행·카드·보험·회사 주소 바꾸기','각 회사 앱이나 고객센터','','전입신고를 해도 자동으로 바뀌지 않는 곳입니다. 택배 앱의 기본 배송지도 확인하세요.');
+ if(rent)add('guar',0,nextWk(M+14*DAY),'전세보증금 반환보증 가입 알아보기','주택도시보증공사 등 보증기관, 은행','계약서, 전입을 확인할 서류','보증금이 크다면 알아보세요. 집값과 보증금, 신청 시기에 따라 가입하지 못할 수 있습니다.');
+ if(buy)add('tax',2,pay+60*DAY,'취득세 신고와 소유권이전등기 마감','구청, 등기소 또는 법무사','매매 계약서, 거래신고필증, 잔금 영수증',(v.pay?'':'이사일을 잔금일로 보고 계산했습니다. ')+'보통 잔금을 치르는 날 법무사가 함께 처리합니다. 접수증을 받아 두세요.','가산세나 과태료가 붙을 수 있으니 바로 구청과 등기소에 확인하세요.');
+ return L.map((x,i)=>({...x,i})).sort((a,b)=>a.date-b.date||a.i-b.i);
+}
+const TAG=['권장','','법정 기한'];
+const left=t=>{const n=Math.round((t-today())/DAY);return n>0?`${n}일 남음`:n===0?'오늘':`${-n}일 지남`};
+function warn(v){
+ if(!v.end||v.day<today())return '';const n=Math.round((v.end-v.day)/DAY);
+ if(n>0)return `<b>계약 만료일보다 ${n}일 먼저 이사합니다.</b> 남은 월세와 중개수수료를 누가 낼지, 보증금은 언제 받을지 집주인과 정하고 문자로 남기세요. <a href="guide-broker-fee.html">중개수수료는 누가 내나</a>`;
+ if(n<0)return `<b>계약 만료일보다 ${-n}일 늦게 이사합니다.</b> 그동안 더 살 수 있는지, 월세와 보증금은 어떻게 할지 집주인과 미리 정하세요.`;
+ return '';
+}
+function render(){
+ const v=val(),now=today();
+ $('wEnd').hidden=v.o!=='l';$('wSign').hidden=$('wLoan').hidden=v.n==='f';$('wPay').hidden=v.n!=='o';
+ const err=!v.day?'이사 날짜를 고르면 일정표가 나타납니다.':v.day<addM(now,-12)?'1년 안에 이사한 경우만 계산할 수 있습니다.':v.day>addM(now,24)?'이사 날짜는 2년 안의 날짜로 골라 주세요.':v.sign&&v.sign>v.day?'새 집 계약한 날은 이사 날짜보다 늦을 수 없습니다.':v.sign&&v.pay&&v.sign>v.pay?'잔금 치르는 날은 계약한 날보다 빠를 수 없습니다.':v.end&&Math.abs(v.end-v.day)>1100*DAY?'지금 집 계약 만료일의 연도를 확인해 주세요.':'';
+ $('sMsg').hidden=!err;$('sMsg').textContent=err;$('sOut').hidden=!!err;if(err){items=[];return}
+ items=build(v);const w=warn(v);$('sWarn').hidden=!w;$('sWarn').innerHTML=w;
+ $('sList').innerHTML=items.map(x=>{const past=x.date<now&&!done[x.id],mine=x.k===2,wk=mine&&!past&&weekday(x.date)!==x.date&&weekday(x.date)>=now;
+  return `<li class="${mine?'law':'rec'}${past&&x.k?' past':''}${done[x.id]?' done':''}"><div class="when"><b>${fmt(x.date)}</b><span class="tag">${TAG[x.k]}</span><span class="left">${done[x.id]?'완료':x.k||!past?left(x.date):'지금 하세요'}</span></div>
+<label class="ttl"><input type="checkbox" data-d="${x.id}" ${done[x.id]?'checked':''}> ${x.title}</label>
+${wk?`<p class="wk">주말이므로 ${fmt(weekday(x.date))}까지 끝내세요.</p>`:''}${past&&x.k?`<p class="wk">${x.late}</p>`:''}
+<dl><dt>갈 곳</dt><dd>${x.where}</dd>${x.docs?`<dt>준비</dt><dd>${x.docs}</dd>`:''}</dl><p class="memo">${x.tip}</p></li>`}).join('');
+ $('sList').querySelectorAll('[data-d]').forEach(c=>c.onchange=()=>{const id=c.dataset.d;done[id]=c.checked;if(id==='addr'&&c.checked)done.addrend=true;save();render();const n=$('sList').querySelector(`[data-d="${id}"]`);if(n)n.focus({preventScroll:true})});
+ const nx=items.find(x=>x.k===2&&!done[x.id]&&x.date>=now);
+ $('sNext').textContent=nx?left(nx.date):'남은 기한 없음';
+ $('sNextSub').textContent=nx?`${nx.title} · ${fmt(nx.date)}`:'지난 기한이나 완료하지 않은 항목이 있는지 아래에서 확인하세요.';
+}
+const F=['mDay','mOut','mEnd','mIn','mSign','mPay'],B=['cApt','cGas','cLoan','cKid'],KEY='moveSchedule';
+function save(){try{if(!$('sKeep').checked){localStorage.removeItem(KEY);return}
+ localStorage.setItem(KEY,JSON.stringify({f:F.map(i=>$(i).value),c:B.map(i=>$(i).checked),done}))}catch(e){}}
+[...F,...B].forEach(i=>$(i).onchange=()=>{$('sDone').textContent='';save();render()});
+$('sKeep').onchange=()=>{save();$('sDone').textContent=$('sKeep').checked?'이 기기에 저장했습니다.':'저장한 내용을 지웠습니다.'};
+const icsEsc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function fold(l){const e=new TextEncoder();let out='',n=0;for(const ch of l){const b=e.encode(ch).length;if(n+b>73){out+='\r\n ';n=1}out+=ch;n+=b}return out}
+function ics(){const now=today(),st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),c=t=>iso(t).replace(/-/g,'');
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IT Tools//Move Schedule//KO','CALSCALE:GREGORIAN'];
+ items.filter(x=>!done[x.id]&&x.date>=now).forEach(x=>{const law=x.k===2,d=law&&weekday(x.date)>=now?weekday(x.date):x.date;
+  L.push('BEGIN:VEVENT',`UID:move-${x.id}-${c(x.date)}@itblogtools.github.io`,'DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+c(d),'DTEND;VALUE=DATE:'+c(d+DAY),'SUMMARY:'+icsEsc((law?'[기한] ':'[할 일] ')+x.title),'DESCRIPTION:'+icsEsc(`${law?'기한: '+fmt(x.date)+'\n':''}갈 곳: ${x.where}${x.docs?'\n준비: '+x.docs:''}\n${x.tip}`));
+  (law?[14,3]:[0]).forEach(n=>L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.title),n?`TRIGGER:-P${n}D`:'TRIGGER:PT9H','END:VALARM'));
+  L.push('END:VEVENT')});
+ L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
+$('bIcs').onclick=()=>{const n=items.filter(x=>!done[x.id]&&x.date>=today()).length;if(!n){$('sDone').textContent='저장할 남은 일정이 없습니다.';return}
+ const u=URL.createObjectURL(new Blob([ics()],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='move-schedule.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);
+ $('sDone').textContent=`일정 ${n}개를 담은 달력 파일을 내려받았습니다. 파일을 열어 달력에 추가하세요. 이미 지난 일은 담지 않았습니다.`};
+const text=()=>'[이사 일정표]\n'+items.map(x=>`${done[x.id]?'✅':'⬜'} ${fmt(x.date)} ${x.k?`[${TAG[x.k]}] `:''}${x.title}\n   ${x.where}`).join('\n')+'\n\n참고용 일정입니다. 중요한 기한은 해당 기관에 확인하세요.';
+$('bCopy').onclick=async()=>{const t=text();let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
+ $('sDone').textContent=ok?'복사했습니다. 메모장이나 대화방에 붙여 넣으세요.':'복사하지 못했습니다. 인쇄를 이용해 주세요.'};
+$('bPrint').onclick=()=>window.print();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){F.forEach((i,n)=>$(i).value=s.f[n]);B.forEach((i,n)=>$(i).checked=s.c[n]);done=s.done||{};$('sKeep').checked=true}}catch(e){}
+render();
+</script></body></html>

@@ -30,7 +30,7 @@ window.SITE = {
   "topics": [
     {"id": "resign", "short": "퇴사", "title": "퇴사를 앞두고 있다면", "steps": [["resign-schedule", "할 일과 기한 정리"], ["guide-resign-date", "퇴사일 정하기"], ["severance-tool", "퇴직금 계산"], ["unemployment-tool", "실업급여 알아보기"]]},
     {"id": "job", "short": "취업·알바", "title": "알바나 새 직장을 구한다면", "steps": [["wage-convert-tool", "시급을 월급으로 바꿔 보기"], ["weekly-holiday-tool", "주휴수당 확인"], ["salary-tool", "실수령액 계산"], ["guide-job-offer", "연봉 제안 비교하기"]]},
-    {"id": "home", "short": "집", "title": "집을 알아보고 있다면", "steps": [["pyeong-price-tool", "평당가 비교"], ["loan-tool", "대출 상환금 계산"], ["broker-fee-tool", "중개수수료 확인"], ["guide-home-cost", "추가로 드는 돈 보기"]]},
+    {"id": "home", "short": "집", "title": "집을 알아보고 있다면", "steps": [["pyeong-price-tool", "평당가 비교"], ["loan-tool", "대출 상환금 계산"], ["broker-fee-tool", "중개수수료 확인"], ["guide-home-cost", "추가로 드는 돈 보기"], ["move-schedule", "이사 일정 정리"]]},
     {"id": "wedding", "short": "결혼", "title": "결혼을 준비한다면", "steps": [["wedding-checklist", "준비 일정 세우기"], ["wedding-budget", "예산 계산"], ["dday-tool", "기념일 날짜 확인"]]},
     {"id": "car", "short": "자동차", "title": "차를 사거나 사고가 났다면", "steps": [["cartax-tool", "취득세 계산"], ["guide-car-cost", "차를 살 때 드는 돈 보기"], ["accident-checklist", "사고 현장 대응"]]},
     {"id": "funeral", "short": "장례", "title": "가족이 돌아가셨다면", "steps": [["funeral-schedule", "할 일과 기한 정리"], ["funeral-checklist", "준비서류 확인"], ["funeral-cost", "장례 비용 계산"], ["inheritance-tax-tool", "상속세 계산"]]},
@@ -48,6 +48,7 @@ window.SITE = {
     {"id": "loan-tool", "name": "대출이자·상환금 계산기", "cat": "cat-life", "words": "주담대 원리금 이자 은행 신용대출", "rec": 1},
     {"id": "cartax-tool", "name": "자동차 취득세 계산기", "cat": "cat-life", "words": "차 등록세 전기차 중고차"},
     {"id": "inheritance-tax-tool", "name": "상속세·증여세 계산기", "cat": "cat-life", "words": "상속 증여 세금 유산 자녀"},
+    {"id": "move-schedule", "name": "이사 일정표", "cat": "cat-house", "words": "이사 할일 체크리스트 전입신고 확정일자 임대차신고 보증금 달력", "date": "2026-12-27"},
     {"id": "broker-fee-tool", "name": "부동산 중개수수료", "cat": "cat-house", "words": "복비 전세 월세 이사 집"},
     {"id": "pyeong-price-tool", "name": "평당가 비교 계산기", "cat": "cat-house", "words": "아파트 평수 제곱미터 집"},
     {"id": "wedding-checklist", "name": "결혼 준비 D-Day 체크리스트", "cat": "cat-event", "words": "결혼 혼인신고"},
