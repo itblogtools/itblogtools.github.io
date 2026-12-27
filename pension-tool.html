@@ -304,25 +304,21 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> pension-calc --run</div>
   <h1>국민연금 예상수령액 계산기</h1>
   <p class="desc">출생연도, 가입 기간, 평균 월소득을 입력하면 국민연금 노령연금의 예상 월 수령액을 계산해드려요. 가입 시기별 비례상수와 전체 가입자 평균소득(A값)을 반영합니다.</p>
-  <p class="meta">최종 업데이트 2026-10-22 · 국민연금법 기준 · 작성/관리: IT 도구모음 운영자</p>
-  <div class="baseline-note" data-baseline-year="2026" data-checked="2026년 10월" data-next-change="2027-01-01" data-next-note="2027년 1월에 A값이 갱신되고 보험료율이 10%로 오릅니다." data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">2026년 A값 3,193,511원 · 소득대체율 43%(2026.1.1 이후 가입기간에만 적용, 이전 기간은 당시 비례상수) · 기준소득월액 상한 659만원·하한 41만원(2026.7~). 현재가치 기준 간이 추정이며 물가·A값 변동은 반영하지 않습니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+  <p class="meta">최종 업데이트 2026-12-26 · 국민연금법 기준 · 작성/관리: IT 도구모음 운영자</p>
+  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="2027-07-01" data-next-note="국민연금 기준소득월액 상·하한이 7월에 조정됩니다." data-watch="2027년 A값은 아직 고시 전이라 2026년 A값(3,193,511원)으로 계산합니다." style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">2026년 A값 3,193,511원 · 소득대체율 43%(2026.1.1 이후 가입기간에만 적용, 이전 기간은 당시 비례상수) · 기준소득월액 상한 659만원·하한 41만원(2026.7~). 현재가치 기준 간이 추정이며 물가·A값 변동은 반영하지 않습니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -338,7 +334,7 @@ code,.hashrow .val {
   <div class="panel">
     <div class="fieldgrid">
       <div><label>출생연도</label><div class="inputrow"><input type="number" id="birthInput" value="1985" min="1940" max="2010"><span class="unit">년생</span></div></div>
-      <div><label>평균 월소득 (세전, 현재 가치)</label><div class="inputrow"><input type="number" id="incomeInput" value="3500000" step="100000" min="0"><span class="unit">원</span></div></div>
+      <div><label>평균 월소득 (세전, 현재 가치)</label><div class="inputrow"><input type="number" id="incomeInput" data-amt="won" value="3500000" step="100000" min="0"><span class="unit">원</span></div></div>
     </div>
     <div class="fieldgrid">
       <div><label>가입 시작 연도</label><div class="inputrow"><input type="number" id="startInput" value="2010" min="1988" max="2060"><span class="unit">년</span></div></div>
@@ -437,7 +433,7 @@ code,.hashrow .val {
       <tr><td>69세</td><td>+28.8%</td><td>1,660,667</td><td>82.9세</td></tr>
       <tr><td>70세</td><td>+36.0%</td><td>1,753,499</td><td>83.9세</td></tr>
     </table></div>
-    <p>손익분기는 물가 연동과 기대수명을 단순화한 계산이라 참고용입니다. 또 노령연금을 받는 동안(정상·조기 모두) 소득 있는 업무를 하면 월평균 소득이 일정 기준을 넘을 때 연금이 감액될 수 있어요. 2026년 안내 기준으로는 A값에 200만 원을 더한 약 519만 원을 넘을 때 대상이 되고, 최대 50%까지 개시 연령부터 5년간 적용됩니다. 조기·연기 선택은 평생 월 수령액이 바뀌는 결정이라 신중해야 합니다.</p>
+    <p>손익분기는 물가 연동과 기대수명을 단순화한 계산이라 참고용입니다. 또 연금을 받으면서 일을 하면 소득 기준을 확인해야 하는데, 두 연금의 기준이 달라요. 정상 나이에 받는 노령연금은 월평균 소득이 A값에 200만 원을 더한 금액(2026년 약 519만 원)을 넘을 때 최대 5년간, 최대 50%까지 감액될 수 있습니다. 조기노령연금은 A값(2026년 약 319만 원)을 넘는 소득이 있으면 지급이 정지될 수 있어요. 조기·연기 선택은 평생 월 수령액이 바뀌는 결정이라 신중해야 합니다.</p>
 
     <div class="callout"><b>내 가입 기록은 어디서 보나요?</b><br>이 계산기는 간이 추정이라 실제 금액과 다를 수 있어요. 국민연금공단의 "내 곁에 국민연금" 노후준비서비스에서 내 가입 이력과 소득을 기준으로 한 예상 연금을 확인할 수 있습니다. 계산 결과와 함께 비교해 보면 어디서 차이가 나는지 감이 잡혀요.</div>
 
@@ -458,7 +454,8 @@ code,.hashrow .val {
     </ul>
 
     <h2>같이 보면 좋은 계산기</h2>
-    <div class="related">
+    <p>관련 해설: <a href="guide-pension-timing.html">국민연금 60세·65세·70세, 언제 받아야 유리할까</a></p>
+<div class="related">
       <a href="salary-tool.html">연봉 실수령액 계산기<span>국민연금 4.75% 등 4대보험 공제 확인</span></a>
       <a href="retirement-tax-tool.html">퇴직소득세 계산기<span>퇴직금을 받을 때 내는 세금</span></a>
       <a href="severance-tool.html">퇴직금 계산기<span>평균임금 기준 예상 퇴직금</span></a>
@@ -610,5 +607,6 @@ function pensionCalc(o){
   });
 })();
 </script>
+<script src="amount-hint.js"></script>
 </body>
 </html>

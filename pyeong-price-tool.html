@@ -316,17 +316,13 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
@@ -409,7 +405,8 @@ code,.hashrow .val {
     <div class="faqitem"><div class="q">Q. 입력한 정보가 저장되나요?</div><div class="a">아니요. 모든 계산은 브라우저 안에서만 이루어지며 어디로도 전송되지 않습니다.</div></div>
 
     <h2>함께 쓰면 좋은 계산기</h2>
-    <div class="related">
+    <p>관련 해설: <a href="guide-home-cost.html">집 살 때 매매가 말고 더 필요한 돈: 6억·7억 5천·9억 비교</a></p>
+<div class="related">
       <a href="broker-fee-tool.html">중개수수료 계산기<span>부동산 거래 시 중개보수</span></a>
       <a href="loan-tool.html">대출이자 및 상환금 계산기<span>상환 방식별 월 상환액</span></a>
       <a href="inheritance-tax-tool.html">상속·증여세 계산기<span>부동산 상속·증여 세금</span></a>
@@ -457,7 +454,7 @@ function compareProps(props, refPy){
       c.innerHTML='<div class="toprow"><input type="text" placeholder="매물 이름 (선택)" value="'+p.name.replace(/"/g,'&quot;')+'" data-f="name" data-id="'+p.id+'"><button class="removebtn" data-rm="'+p.id+'">삭제</button></div>'+
         '<div class="unitToggle"><div class="unitbtn '+(p.unit==='pyeong'?'active':'')+'" data-u="pyeong" data-id="'+p.id+'">평</div><div class="unitbtn '+(p.unit==='m2'?'active':'')+'" data-u="m2" data-id="'+p.id+'">㎡</div></div>'+
         '<div class="fieldrow3"><div class="fieldcol"><label>면적 ('+(p.unit==='pyeong'?'평':'㎡')+')</label><input type="number" step="0.1" value="'+p.area+'" data-f="area" data-id="'+p.id+'"></div>'+
-        '<div class="fieldcol"><label>가격 (만원)</label><input type="number" step="100" value="'+p.price+'" data-f="price" data-id="'+p.id+'"></div>'+
+        '<div class="fieldcol"><label>가격 (만원)</label><input type="number" step="100" value="'+p.price+'" data-f="price" data-amt="man" data-id="'+p.id+'"></div>'+
         '<div class="fieldcol"><label>면적 기준</label><select data-f="basis" data-id="'+p.id+'"><option value="supply"'+(p.basis==='supply'?' selected':'')+'>공급</option><option value="exclusive"'+(p.basis==='exclusive'?' selected':'')+'>전용</option><option value="contract"'+(p.basis==='contract'?' selected':'')+'>계약</option></select></div></div>'+
         (p.basis!=='exclusive'?'<div class="fieldcol"><label>전용률 (%, 선택 — 전용 기준 평당가 계산)</label><input type="number" step="1" min="1" max="100" value="'+p.rate+'" data-f="rate" data-id="'+p.id+'"></div>':'');
       L.appendChild(c);
@@ -521,5 +518,6 @@ function compareProps(props, refPy){
   });
 })();
 </script>
+<script src="amount-hint.js"></script>
 </body>
 </html>

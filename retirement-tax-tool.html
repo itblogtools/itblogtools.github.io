@@ -304,25 +304,21 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> retirement-tax-calc --run</div>
   <h1>퇴직소득세 계산기</h1>
   <p class="desc">퇴직금과 근속기간을 입력하면 근속연수공제, 환산급여공제를 거쳐 예상 퇴직소득세를 계산해드려요. IRP로 연금 수령할 때 얼마나 아낄 수 있는지도 비교할 수 있어요.</p>
-  <p class="meta">최종 업데이트 2026-10-22 · 소득세법 기준 · 작성/관리: IT 도구모음 운영자</p>
-  <div class="baseline-note" data-baseline-year="2026" data-checked="2026년 10월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">현행 소득세법의 근속연수공제·환산급여공제·기본세율표 기준입니다. IRP 연금 수령 시 퇴직소득세 감면율은 1~10년차 70%, 11~20년차 60%, 21년차부터 50%(2026.1.1 시행 안내 기준)로 계산합니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+  <p class="meta">최종 업데이트 2026-12-26 · 소득세법 기준 · 작성/관리: IT 도구모음 운영자</p>
+  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">현행 소득세법의 근속연수공제·환산급여공제·기본세율표 기준입니다. IRP 연금 수령 시 퇴직소득세 감면율은 1~10년차 70%, 11~20년차 60%, 21년차부터 50%(2026.1.1 시행 안내 기준)로 계산합니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -337,7 +333,7 @@ code,.hashrow .val {
 
   <div class="panel">
     <label>세전 퇴직금 (퇴직소득금액)</label>
-    <div class="inputrow"><input type="number" id="sevInput" value="100000000" step="1000000" min="0"><span class="unit">원</span></div>
+    <div class="inputrow"><input type="number" id="sevInput" data-amt="won" value="100000000" step="1000000" min="0"><span class="unit">원</span></div>
     <label>근속기간</label>
     <div class="fieldgrid">
       <div class="inputrow"><input type="number" id="yearsInput" value="10" min="0" max="50"><span class="unit">년</span></div>
@@ -446,7 +442,8 @@ code,.hashrow .val {
     <div class="faqitem"><div class="q">Q. 입력한 정보가 저장되나요?</div><div class="a">아니요. 모든 계산은 브라우저 안에서만 이루어지며 어디로도 전송되지 않습니다.</div></div>
 
     <h2>함께 쓰면 좋은 계산기</h2>
-    <div class="related">
+    <p>관련 해설: <a href="guide-severance-irp.html">퇴직금 세금, 근속 한 달 차이와 IRP 수령으로 얼마나 줄어들까</a></p>
+<div class="related">
       <a href="severance-tool.html">퇴직금 계산기<span>세전 예상 퇴직금 먼저 계산</span></a>
       <a href="pension-tool.html">국민연금 예상수령액<span>노후 연금 월 수령액 추정</span></a>
       <a href="salary-tool.html">연봉 실수령액 계산기<span>월급에서 4대보험·세금 제외</span></a>
@@ -566,5 +563,6 @@ function pensionFactor(n){
   });
 })();
 </script>
+<script src="amount-hint.js"></script>
 </body>
 </html>

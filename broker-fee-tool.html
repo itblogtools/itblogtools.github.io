@@ -313,25 +313,21 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> broker-fee-calc --run</div>
   <h1>부동산 중개수수료 계산기</h1>
   <p class="desc">매매·전세·월세 거래금액을 입력하면 법정 상한요율 기준 중개수수료(복비)를 계산해드려요. 월세 환산보증금과 오피스텔·상가, 부가세 포함 금액까지 확인합니다.</p>
-  <p class="meta">최종 업데이트 2026-10-22 · 공인중개사법 시행규칙 기준 · 작성/관리: IT 도구모음 운영자</p>
-  <div class="baseline-note" data-baseline-year="2026" data-checked="2026년 10월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">2021년 개정된 공인중개사법 시행규칙의 주택 상한요율표가 2026년 현재도 유지되고 있어요. 실제 상한은 시·도 조례에서 정하므로 지역 조례도 확인하세요. 오피스텔은 매매 0.5%·임대차 0.4%, 그 외(상가·토지 등)는 0.9% 이내 협의로 계산합니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+  <p class="meta">최종 업데이트 2026-12-26 · 공인중개사법 시행규칙 기준 · 작성/관리: IT 도구모음 운영자</p>
+  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">2021년 개정된 공인중개사법 시행규칙의 주택 상한요율표가 2026년 12월 현재도 유지되고 있어요. 실제 상한은 시·도 조례에서 정하므로 지역 조례도 확인하세요. 오피스텔은 매매 0.5%·임대차 0.4%, 그 외(상가·토지 등)는 0.9% 이내 협의로 계산합니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -358,16 +354,16 @@ code,.hashrow .val {
     </select>
     <div id="saleFields">
       <label>매매 거래금액</label>
-      <div class="inputrow"><input type="number" id="saleAmount" value="500000000" step="1000000" min="0"><span class="unit">원</span></div>
+      <div class="inputrow"><input type="number" id="saleAmount" data-amt="won" value="500000000" step="1000000" min="0"><span class="unit">원</span></div>
     </div>
     <div id="leaseFields" class="hidden">
       <label>보증금</label>
-      <div class="inputrow"><input type="number" id="deposit" value="300000000" step="1000000" min="0"><span class="unit">원</span></div>
+      <div class="inputrow"><input type="number" id="deposit" data-amt="won" value="300000000" step="1000000" min="0"><span class="unit">원</span></div>
       <label>월세 (전세라면 0)</label>
-      <div class="inputrow"><input type="number" id="monthlyRent" value="0" step="10000" min="0"><span class="unit">원</span></div>
+      <div class="inputrow"><input type="number" id="monthlyRent" data-amt="won" value="0" step="10000" min="0"><span class="unit">원</span></div>
     </div>
     <label>중개사 요구 금액 (선택, 부가세 제외 기준)</label>
-    <div class="inputrow"><input type="number" id="askInput" value="0" step="10000" min="0"><span class="unit">원</span></div>
+    <div class="inputrow"><input type="number" id="askInput" data-amt="won" value="0" step="10000" min="0"><span class="unit">원</span></div>
   </div>
 
   <div class="bigresult">
@@ -452,7 +448,8 @@ code,.hashrow .val {
     <div class="faqitem"><div class="q">Q. 입력한 정보가 저장되나요?</div><div class="a">아니요. 모든 계산은 브라우저 안에서만 이루어지며 어디로도 전송되지 않습니다.</div></div>
 
     <h2>함께 쓰면 좋은 계산기</h2>
-    <div class="related">
+    <p>관련 해설: <a href="guide-home-cost.html">집 살 때 매매가 말고 더 필요한 돈: 6억·7억 5천·9억 비교</a></p>
+<div class="related">
       <a href="loan-tool.html">대출이자 및 상환금 계산기<span>주택 구입·전세 대출 월 상환액</span></a>
       <a href="pyeong-price-tool.html">평당가 비교 계산기<span>부동산 평당 가격 비교</span></a>
       <a href="inheritance-tax-tool.html">상속·증여세 계산기<span>부동산 증여·상속 시 세금</span></a>
@@ -577,5 +574,6 @@ function brokerFee(o){
   });
 })();
 </script>
+<script src="amount-hint.js"></script>
 </body>
 </html>

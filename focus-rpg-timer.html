@@ -9,7 +9,6 @@
 <meta property="og:title" content="RPG 포모도로 집중 타이머 – 경험치·레벨업·휴식">
 <meta property="og:description" content="집중과 휴식 시간을 설정하고 세션 완료 경험치와 레벨을 쌓는 RPG 스타일 포모도로 타이머입니다.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/focus-rpg-timer.html">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
 *{box-sizing:border-box}
@@ -49,7 +48,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
 .article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
 .article p{color:var(--text);line-height:1.9;margin:8px 0}
-.formula{padding:12px 14px;background:#0b1a13;border:1px solid var(--accent-dim);border-radius:9px;color:var(--accent);font-size:14px;overflow-wrap:anywhere}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
 .progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
 .task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
@@ -304,22 +303,19 @@ footer a{color:#5b6680!important;margin:0 8px!important}
 @media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
 
 </style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
 </head><body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <main class="wrap">
 <div class="titlebar"><span>$</span> tool / focus-rpg-timer.html</div>
 <h1>RPG 레벨업 집중 타이머</h1><p class="desc">집중 시간을 완료해 XP를 모으고 레벨을 올리는 게임형 시간 관리 도구입니다.</p>
-<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 기본적으로 현재 브라우저에서 처리됩니다.</p>
+<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 브라우저에서 처리 · 최종 업데이트 2026-12-26</p>
 <details class="guide"><summary>사용 방법과 계산 기준 보기</summary><ol><li>집중 시간과 휴식 시간을 선택합니다.</li><li>시작 버튼을 눌러 집중 퀘스트를 진행합니다.</li><li>집중 시간이 끝나면 경험치를 받고 휴식 단계로 전환됩니다.</li><li>누적 경험치와 레벨, 완료 횟수를 확인합니다.</li></ol><p class="note">타이머는 현재 페이지 세션에서만 기록을 유지합니다. 페이지를 새로고침하거나 닫으면 경험치와 통계는 초기화됩니다. XP와 레벨은 게임 요소이며 생산성이나 학습 성과를 측정하는 공식 지표가 아닙니다.</p></details>
 <section class="panel">
 <div class="fieldgrid"><div><label for="focusMinutes">집중 시간</label><select id="focusMinutes"><option value="25">25분</option><option value="50">50분</option><option value="15">15분</option></select></div><div><label for="breakMinutes">휴식 시간</label><select id="breakMinutes"><option value="5">5분</option><option value="10">10분</option><option value="3">3분</option></select></div></div>
@@ -328,9 +324,9 @@ footer a{color:#5b6680!important;margin:0 8px!important}
 <div class="resultgrid"><div class="resultcard"><div class="k">누적 경험치</div><div class="v" id="focusXP">0 XP</div></div><div class="resultcard"><div class="k">현재 레벨</div><div class="v" id="focusLevel">Lv. 1</div></div><div class="resultcard"><div class="k">오늘 집중 완료</div><div class="v" id="focusDone">0회</div></div><div class="resultcard"><div class="k">집중 시간 합계</div><div class="v" id="focusTotal">0분</div></div></div>
 <div class="note">다음 레벨까지 <b id="focusNeed">100 XP</b><div class="progress"><i id="focusBar"></i></div><p>집중 세션을 완료하면 집중 1분당 10 XP를 얻습니다. 경험치는 현재 세션 동안만 유지됩니다.</p></div>
 </section>
-<section class="article"><h2>포모도로 방식으로 집중하기</h2><p>짧은 집중 구간과 휴식 구간을 번갈아 사용하는 시간 관리 방식입니다. 25분 집중과 5분 휴식이 널리 알려져 있지만, 업무 종류와 개인의 컨디션에 따라 15분 또는 50분 등으로 조절할 수 있습니다.</p><h2>경험치와 레벨 계산</h2><div class="formula">집중 완료 XP = 집중 시간(분) × 10<br>다음 레벨 필요 XP = 100 × 현재 레벨<sup>1.5</sup> (반올림)</div><p>한 세션을 끝까지 완료했을 때만 경험치를 지급합니다. 중간에 건너뛰거나 타이머를 초기화하면 완료 보상은 지급되지 않습니다.</p><h2>작은 목표를 정해 사용하기</h2><p>타이머를 시작하기 전에 이번 구간에서 끝낼 한 가지 작업을 정해 보세요. 알림을 끄고, 휴식 시간에는 화면에서 잠시 떨어져 몸을 움직이는 식으로 자신에게 맞는 규칙을 만들 수 있습니다.</p></section>
-<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 타이머를 멈추면 경험치가 사라지나요?</div><div class="a">일시정지는 남은 시간과 세션 통계를 유지합니다. 페이지를 새로고침하거나 닫으면 세션 데이터가 초기화됩니다.</div></div><div class="faqitem"><div class="q">Q. 경험치는 매 분마다 쌓이나요?</div><div class="a">아닙니다. 집중 세션을 끝까지 완료하면 설정한 집중 시간에 따라 한 번에 지급됩니다.</div></div><div class="faqitem"><div class="q">Q. 레벨이 실제 집중력을 의미하나요?</div><div class="a">아닙니다. 게임형 동기 부여를 위한 점수일 뿐이며 능력이나 성과를 진단하지 않습니다.</div></div></section>
-<p class="disclaimer">안내: 이 도구의 결과는 입력값과 안내된 계산 기준에 따른 참고용입니다. 실제 계약·행정·보험·의료·세무 판단은 관계 기관 또는 전문가의 최신 안내를 확인하세요.</p>
+<section class="article"><h2>레벨을 올리려면 몇 번 집중해야 할까</h2><p>초반에는 금방 오르고 뒤로 갈수록 느려지도록 만들었습니다. 25분을 완료하면 250XP, 50분을 완료하면 500XP를 받습니다.</p><div class="tablewrap"><table><thead><tr><th>목표 레벨</th><th>필요한 누적 XP</th><th>25분 집중</th><th>50분 집중</th></tr></thead><tbody><tr><td>Lv. 2</td><td>100</td><td>1회</td><td>1회</td></tr><tr><td>Lv. 3</td><td>383</td><td>2회</td><td>1회</td></tr><tr><td>Lv. 4</td><td>903</td><td>4회</td><td>2회</td></tr><tr><td>Lv. 5</td><td>1,703</td><td>7회</td><td>4회</td></tr><tr><td>Lv. 6</td><td>2,821</td><td>12회</td><td>6회</td></tr></tbody></table></div><div class="formula">집중 완료 XP = 집중 시간(분) × 10<br>다음 레벨에 필요한 XP = 100 × 현재 레벨<sup>1.5</sup> (반올림)</div><p>하루에 25분씩 7번이면 집중 시간만 약 3시간이고 Lv. 5가 됩니다. 처음에는 Lv. 3이나 Lv. 4를 하루 목표로 잡아 보세요. 기록은 페이지를 닫으면 사라지므로 하루 단위 목표에 어울립니다.</p><h2>포모도로 방식이란</h2><p>프란체스코 치릴로가 1980년대 후반에 고안한 시간 관리 방법으로, 토마토 모양 주방 타이머에서 이름을 땄습니다. 25분 집중과 5분 휴식을 한 묶음으로 반복하고, 네 번을 마치면 15~30분 정도 길게 쉽니다. 이 타이머에는 긴 휴식이 따로 없으므로 네 번째 집중 뒤에는 휴식을 10분으로 바꾸거나 타이머 없이 쉬세요.</p><h2>작업에 따라 시간 고르기</h2><div class="tablewrap"><table><thead><tr><th>설정</th><th>어울리는 작업</th><th>주의할 점</th></tr></thead><tbody><tr><td>15분 집중 + 3분 휴식</td><td>미뤄 둔 일 시작하기, 메일 정리</td><td>자주 끊기므로 깊은 작업에는 짧습니다.</td></tr><tr><td>25분 집중 + 5분 휴식</td><td>암기, 문제 풀이, 문서 작성</td><td>한 번에 끝낼 분량을 작게 나눕니다.</td></tr><tr><td>50분 집중 + 10분 휴식</td><td>글쓰기, 코딩, 긴 독해</td><td>중간에 흐트러지면 25분으로 돌아갑니다.</td></tr></tbody></table></div><h2>집중이 끊겼을 때 규칙</h2><ul><li>떠오른 다른 일은 메모만 하고 돌아옵니다. <a href="notepad-tool.html">메모장</a>을 옆 탭에 열어 두면 편합니다.</li><li>꼭 처리해야 할 일이 생기면 일시정지하고, 10분 넘게 자리를 비웠다면 초기화합니다.</li><li>휴식 때는 다른 화면을 보기보다 일어나서 움직이세요.</li></ul><h2>탭을 바꿔도 시간이 맞나요</h2><p>남은 시간을 끝나는 시각 기준으로 계산하므로 다른 탭을 보고 와도 시간이 밀리지 않습니다. 다만 소리 알림은 없습니다. 화면이 꺼진 휴대폰에서는 완료 표시가 화면을 다시 켰을 때 갱신될 수 있습니다.</p><p>화면에서 완전히 떨어지고 싶다면 <a href="digital-detox.html">디지털 디톡스 타이머</a>를 써 보세요.</p></section>
+<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 타이머를 멈추면 경험치가 사라지나요?</div><div class="a">일시정지는 남은 시간과 세션 통계를 유지합니다. 페이지를 새로고침하거나 닫으면 세션 데이터가 초기화됩니다.</div></div><div class="faqitem"><div class="q">Q. 경험치는 매 분마다 쌓이나요?</div><div class="a">아닙니다. 집중 세션을 끝까지 완료하면 설정한 집중 시간에 따라 한 번에 지급됩니다.</div></div><div class="faqitem"><div class="q">Q. 레벨이 실제 집중력을 의미하나요?</div><div class="a">아닙니다. 게임형 동기 부여를 위한 점수일 뿐이며 능력이나 성과를 진단하지 않습니다.</div></div><div class="faqitem"><div class="q">Q. 다음 단계 버튼을 누르면 경험치를 받나요?</div><div class="a">아닙니다. 집중 시간을 끝까지 채웠을 때만 받습니다.</div></div></section>
+<p class="disclaimer">안내: 경험치와 레벨은 재미를 위한 점수이며 집중력이나 성과를 평가하지 않습니다.</p>
 </main>
 <footer>
   <div>IT 도구모음 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
@@ -341,12 +337,12 @@ footer a{color:#5b6680!important;margin:0 8px!important}
     <a href="contact.html">문의하기</a>
   </div>
 </footer><script>
-const $=id=>document.getElementById(id);let mode='focus',remaining=1500,timer=null,xp=0,done=0,total=0,focusLen=25,breakLen=5;
+const $=id=>document.getElementById(id);let mode='focus',remaining=1500,timer=null,endAt=0,xp=0,done=0,total=0,focusLen=25,breakLen=5;
 const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function levelInfo(){let level=1,rest=xp,need=Math.round(100*Math.pow(level,1.5));while(rest>=need){rest-=need;level++;need=Math.round(100*Math.pow(level,1.5));}return{level,rest,need};}
 function draw(){$('focusClock').textContent=fmt(remaining);$('focusMode').textContent=mode==='focus'?'집중 퀘스트':'휴식 시간';$('focusXP').textContent=xp+' XP';const l=levelInfo();$('focusLevel').textContent='Lv. '+l.level;$('focusNeed').textContent=(l.need-l.rest)+' XP';$('focusBar').style.width=(l.rest/l.need*100)+'%';$('focusDone').textContent=done+'회';$('focusTotal').textContent=total+'분';}
 function setMode(m){mode=m;focusLen=Number($('focusMinutes').value);breakLen=Number($('breakMinutes').value);remaining=(m==='focus'?focusLen:breakLen)*60;$('focusState').textContent=m==='focus'?'집중할 한 가지 목표를 정하고 시작하세요.':'화면에서 눈을 떼고 가볍게 쉬어 보세요.';draw();}
 function stop(){if(timer){clearInterval(timer);timer=null;}}
-function tick(){if(remaining>0){remaining--;draw();return;}stop();if(mode==='focus'){done++;total+=focusLen;xp+=focusLen*10;$('focusState').textContent=`퀘스트 완료! ${focusLen*10} XP 획득. 잠시 쉬어가세요.`;setMode('break');}else{$('focusState').textContent='휴식 완료! 다음 집중 퀘스트를 시작할 수 있습니다.';setMode('focus');}}
-$('focusStart').onclick=()=>{if(timer)return;timer=setInterval(tick,1000);$('focusState').textContent='타이머가 실행 중입니다.';};$('focusPause').onclick=()=>{stop();$('focusState').textContent='일시정지했습니다. 이어서 진행할 수 있습니다.';};$('focusReset').onclick=()=>{stop();setMode('focus');$('focusState').textContent='현재 타이머를 초기화했습니다.';};$('focusSkip').onclick=()=>{stop();setMode(mode==='focus'?'break':'focus');};$('focusMinutes').onchange=()=>{if(mode==='focus'){stop();setMode('focus');}};$('breakMinutes').onchange=()=>{if(mode==='break'){stop();setMode('break');}};setMode('focus');
+function tick(){remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));if(remaining>0){draw();return;}stop();if(mode==='focus'){done++;total+=focusLen;const got=focusLen*10;xp+=got;setMode('break');$('focusState').textContent=`퀘스트 완료! ${got} XP 획득. 시작을 누르면 휴식 시간이 흐릅니다.`;}else{setMode('focus');$('focusState').textContent='휴식 완료! 다음 집중 퀘스트를 시작할 수 있습니다.';}}
+$('focusStart').onclick=()=>{if(timer)return;endAt=Date.now()+remaining*1000;timer=setInterval(tick,250);$('focusState').textContent='타이머가 실행 중입니다.';};$('focusPause').onclick=()=>{stop();$('focusState').textContent='일시정지했습니다. 이어서 진행할 수 있습니다.';};$('focusReset').onclick=()=>{stop();setMode('focus');$('focusState').textContent='현재 타이머를 초기화했습니다.';};$('focusSkip').onclick=()=>{stop();setMode(mode==='focus'?'break':'focus');};$('focusMinutes').onchange=()=>{if(mode==='focus'){stop();setMode('focus');}};$('breakMinutes').onchange=()=>{if(mode==='break'){stop();setMode('break');}};setMode('focus');
 </script></body></html>

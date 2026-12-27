@@ -5,7 +5,7 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="description" content="GPU·CPU·RAM을 입력하면 33종 인기 게임을 내 PC에서 돌릴 수 있는지 진단합니다. 구매 전 사양 점검에 활용하세요.">
+<meta name="description" content="GPU·CPU·RAM을 입력하면 40종 인기 게임을 내 PC에서 돌릴 수 있는지 진단합니다. 구매 전 사양 점검에 활용하세요.">
 <link rel="canonical" href="https://itblogtools.github.io/pc-game-check.html">
 <title>내 PC 사양으로 이 게임 돌아갈까?</title>
 <style>
@@ -339,18 +339,13 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-fun">심심할 때</a>
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
@@ -413,6 +408,7 @@ code,.hashrow .val {
     </div>
 
     <p id="ramNote" style="margin-top:12px;"></p>
+    <p id="storageNote" style="margin-top:6px;color:var(--sub);"></p>
 
     <p style="margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);color:var(--sub);">
       💡 정확한 판단을 위해 <b style="color:var(--text);">"게임이름 + 최소 사양"</b>으로 검색해서 스팀(Steam) 페이지나 공식 홈페이지의 사양표도 꼭 함께 확인해보세요. 이 결과는 대략적인 참고용입니다.
@@ -425,7 +421,7 @@ code,.hashrow .val {
 
   <div class="infosection">
     <h2>게임 사양 진단기 이용 방법</h2>
-    <p>내 PC로 이 게임 돌아갈까? 도구는 그래픽카드(GPU), CPU, RAM, 저장장치 정보를 선택하면 원하는 게임을 실행할 수 있는지 즉시 진단해주는 계산기입니다. 게임을 구매하기 전에 "내 컴퓨터로 잘 돌아갈까?"라는 궁금증을 해소하기 위해 만들어졌으며, GPU와 CPU의 상대적 성능 점수를 기반으로 최소 사양과 권장 사양 대비 여부를 판단합니다. 33종의 인기 게임 데이터를 내장하고 있어 검색창에 이름만 입력하면 바로 비교해볼 수 있습니다.</p>
+    <p>내 PC로 이 게임 돌아갈까? 도구는 그래픽카드(GPU), CPU, RAM, 저장장치 정보를 선택하면 원하는 게임을 실행할 수 있는지 즉시 진단해주는 계산기입니다. 게임을 구매하기 전에 "내 컴퓨터로 잘 돌아갈까?"라는 궁금증을 해소하기 위해 만들어졌으며, GPU와 CPU의 상대적 성능 점수를 기반으로 최소 사양과 권장 사양 대비 여부를 판단합니다. 40종의 인기 게임 데이터를 내장하고 있어 검색창에 이름만 입력하면 바로 비교해볼 수 있습니다.</p>
 
     <h2>게임을 사기 전에 미리 확인하고 싶어서</h2>
     <p>게임을 구매하기 전 사양표를 직접 비교하려면 GPU 벤치마크 순위, CPU 세대별 성능 차이 등 배경 지식이 필요해 일반 사용자에게는 진입장벽이 높습니다. 특히 스팀 같은 플랫폼은 환불 조건이 '플레이 시간 2시간 이내'로 제한되어 있어, 사양 문제를 뒤늦게 발견하면 환불조차 어려운 상황이 생길 수 있습니다. 이런 시행착오와 금전적 손해를 줄이기 위해, 복잡한 사양표 대조 과정을 자동화한 도구로 만들게 되었습니다.</p>
@@ -444,6 +440,10 @@ code,.hashrow .val {
     <h2>결과를 읽는 법</h2>
 <div class="tblwrap"><table><tr><th>결과</th><th>의미</th></tr><tr><td>가능</td><td>권장 사양 이상이라 높은 옵션으로도 즐길 수 있는 수준</td></tr><tr><td>무난</td><td>실행은 되지만 옵션을 낮춰야 쾌적한 수준</td></tr><tr><td>불가능</td><td>최소 사양에 못 미쳐 실행이 어렵거나 매우 불편한 수준</td></tr></table></div>
 <p>결과 아래의 막대 그래프는 내 GPU·CPU 점수와 그 게임이 요구하는 기준선을 비교한 것입니다. 기준선보다 얼마나 위에 있는지 보면 여유를 가늠할 수 있어요. 이 진단은 대략적인 참고용이라 실제 쾌적함은 해상도, 옵션, 드라이버 상태에 따라 달라집니다.</p>
+<h2>최신 부품은 어디까지 들어 있나요</h2>
+<p>2026년 12월 26일 기준으로 지포스 RTX 50 시리즈, 라데온 RX 9000 시리즈, 라이젠 9000 시리즈, 인텔 코어 울트라 200 시리즈까지 고를 수 있습니다. 점수는 공개된 성능 비교 자료를 참고해 10점 만점, 0.5점 단위로 단순하게 나눈 값이라 같은 점수라도 게임에 따라 순위가 바뀔 수 있어요.</p>
+<div class="tblwrap"><table><tr><th>점수</th><th>그래픽카드 예</th><th>어울리는 용도</th></tr><tr><td>5~6점</td><td>RTX 2060, RTX 3060, RTX 4060, RX 7600</td><td>FHD에서 대부분의 게임</td></tr><tr><td>6.5~7.5점</td><td>RTX 5060, RTX 5060 Ti, RX 9060 XT, RTX 4070</td><td>FHD 높은 옵션, 옵션을 조절한 QHD</td></tr><tr><td>8~8.5점</td><td>RTX 5070, RX 9070, RTX 5070 Ti, RX 9070 XT</td><td>QHD 높은 옵션</td></tr><tr><td>9점 이상</td><td>RTX 5080, RTX 4090, RTX 5090</td><td>4K 높은 옵션</td></tr></table></div>
+<p>목록에 없는 부품은 바로 아래 단계의 비슷한 제품을 고르면 여유 있게 판단할 수 있습니다. 같은 이름이라도 그래픽 메모리가 8GB인 제품은 최신 게임의 높은 옵션에서 부족할 수 있으니 용량도 확인하세요.</p>
 <h2>어떤 부품이 가장 중요할까요</h2>
 <ul>
 <li><b>그래픽카드(GPU)</b>: 대부분의 게임에서 화면 프레임을 가장 크게 좌우합니다. 해상도를 높일수록 더 중요해져요.</li>
@@ -469,7 +469,7 @@ code,.hashrow .val {
     </div>
     <div class="faqitem">
       <div class="q">Q. 원하는 게임이 목록에 없어요.</div>
-      <div class="a">현재 33종의 인기 게임 위주로 데이터를 구축해두었습니다. 목록에 없는 게임은 비슷한 장르와 출시 연도의 게임 사양을 참고해 대략적으로 가늠해보시거나, 공식 사양표를 직접 확인해주세요.</div>
+      <div class="a">현재 40종의 인기 게임 위주로 데이터를 구축해두었습니다. 목록에 없는 게임은 비슷한 장르와 출시 연도의 게임 사양을 참고해 대략적으로 가늠해보시거나, 공식 사양표를 직접 확인해주세요.</div>
     </div>
     <div class="faqitem">
       <div class="q">Q. 노트북 사양도 정확히 진단되나요?</div>
@@ -481,38 +481,68 @@ code,.hashrow .val {
 <script>
 (function(){
   var GPUS = [
-    {label:'내장그래픽 (통합 GPU)', score:1},
-    {label:'GTX 1650', score:3},
-    {label:'GTX 1660 Super', score:4},
-    {label:'RTX 3050', score:4.5},
-    {label:'RTX 3060', score:5.5},
-    {label:'RTX 3060 Ti', score:6},
-    {label:'RTX 3070', score:6.5},
-    {label:'RTX 3080', score:7.5},
-    {label:'RTX 4060', score:6},
-    {label:'RTX 4060 Ti', score:6.5},
-    {label:'RTX 4070', score:7.5},
-    {label:'RTX 4070 Ti', score:8},
-    {label:'RTX 4080', score:8.5},
-    {label:'RTX 4090', score:9.5},
-    {label:'RX 6600', score:4.5},
-    {label:'RX 6700 XT', score:6},
-    {label:'RX 7600', score:5},
-    {label:'RX 7800 XT', score:7},
-    {label:'RX 7900 XTX', score:9}
+    {label:'내장그래픽 (통합 GPU)', score:1, group:'내장 그래픽'},
+    {label:'GTX 1050 Ti', score:2.5, group:'지포스 GTX'},
+    {label:'GTX 1060 6GB', score:3.5, group:'지포스 GTX'},
+    {label:'GTX 1650', score:3, group:'지포스 GTX'},
+    {label:'GTX 1660 Super', score:4, group:'지포스 GTX'},
+    {label:'RTX 2060', score:5, group:'지포스 RTX 20·30'},
+    {label:'RTX 2070', score:5.5, group:'지포스 RTX 20·30'},
+    {label:'RTX 2080', score:6, group:'지포스 RTX 20·30'},
+    {label:'RTX 3050', score:4.5, group:'지포스 RTX 20·30'},
+    {label:'RTX 3060', score:5.5, group:'지포스 RTX 20·30'},
+    {label:'RTX 3060 Ti', score:6, group:'지포스 RTX 20·30'},
+    {label:'RTX 3070', score:6.5, group:'지포스 RTX 20·30'},
+    {label:'RTX 3080', score:7.5, group:'지포스 RTX 20·30'},
+    {label:'RTX 4060', score:6, group:'지포스 RTX 40'},
+    {label:'RTX 4060 Ti', score:6.5, group:'지포스 RTX 40'},
+    {label:'RTX 4070', score:7.5, group:'지포스 RTX 40'},
+    {label:'RTX 4070 Super', score:8, group:'지포스 RTX 40'},
+    {label:'RTX 4070 Ti', score:8, group:'지포스 RTX 40'},
+    {label:'RTX 4080', score:8.5, group:'지포스 RTX 40'},
+    {label:'RTX 4090', score:9.5, group:'지포스 RTX 40'},
+    {label:'RTX 5050', score:5.5, group:'지포스 RTX 50'},
+    {label:'RTX 5060', score:6.5, group:'지포스 RTX 50'},
+    {label:'RTX 5060 Ti', score:7, group:'지포스 RTX 50'},
+    {label:'RTX 5070', score:8, group:'지포스 RTX 50'},
+    {label:'RTX 5070 Ti', score:8.5, group:'지포스 RTX 50'},
+    {label:'RTX 5080', score:9, group:'지포스 RTX 50'},
+    {label:'RTX 5090', score:10, group:'지포스 RTX 50'},
+    {label:'RX 6600', score:5, group:'라데온'},
+    {label:'RX 6700 XT', score:6, group:'라데온'},
+    {label:'RX 7600', score:5.5, group:'라데온'},
+    {label:'RX 7800 XT', score:7.5, group:'라데온'},
+    {label:'RX 7900 XTX', score:9, group:'라데온'},
+    {label:'RX 9060 XT', score:7, group:'라데온'},
+    {label:'RX 9070', score:8, group:'라데온'},
+    {label:'RX 9070 XT', score:8.5, group:'라데온'}
   ];
 
   var CPUS = [
-    {label:'Intel i3 (10~12세대)', score:3},
-    {label:'Intel i5 (10~12세대)', score:5},
-    {label:'Intel i5 (13~14세대)', score:6.5},
-    {label:'Intel i7 (10~12세대)', score:6.5},
-    {label:'Intel i7 (13~14세대)', score:8},
-    {label:'Intel i9', score:9},
-    {label:'Ryzen 5 3600 / 5600', score:5.5},
-    {label:'Ryzen 7 5700X / 5800X', score:7},
-    {label:'Ryzen 7 7700X', score:8},
-    {label:'Ryzen 9 7900X / 7950X', score:9}
+    {label:'Intel i3 (10~12세대)', score:3, group:'인텔 코어'},
+    {label:'Intel i5 (8~9세대)', score:4.5, group:'인텔 코어'},
+    {label:'Intel i5 (10~11세대)', score:5, group:'인텔 코어'},
+    {label:'Intel i5 (12세대)', score:6, group:'인텔 코어'},
+    {label:'Intel i5 (13~14세대)', score:6.5, group:'인텔 코어'},
+    {label:'Intel i7 (8~9세대)', score:5.5, group:'인텔 코어'},
+    {label:'Intel i7 (10~12세대)', score:6.5, group:'인텔 코어'},
+    {label:'Intel i7 (13~14세대)', score:8, group:'인텔 코어'},
+    {label:'Intel i9 (12~14세대)', score:9, group:'인텔 코어'},
+    {label:'Core Ultra 5 (245K 등)', score:7, group:'인텔 코어 울트라 200'},
+    {label:'Core Ultra 7 (265K 등)', score:8, group:'인텔 코어 울트라 200'},
+    {label:'Core Ultra 9 (285K)', score:8.5, group:'인텔 코어 울트라 200'},
+    {label:'Ryzen 5 3600 / 5600', score:5.5, group:'라이젠 3000·5000'},
+    {label:'Ryzen 7 5700X / 5800X', score:7, group:'라이젠 3000·5000'},
+    {label:'Ryzen 7 5700X3D / 5800X3D', score:8.5, group:'라이젠 3000·5000'},
+    {label:'Ryzen 5 7500F / 7600', score:7.5, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 7 7700X', score:8, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 7 7800X3D', score:9.5, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 9 7900X / 7950X', score:9, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 5 9600X', score:8, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 7 9700X', score:8.5, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 7 9800X3D / 9850X3D', score:10, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 9 9900X / 9950X', score:9, group:'라이젠 7000·8000·9000'},
+    {label:'Ryzen 9 9950X3D', score:10, group:'라이젠 7000·8000·9000'}
   ];
 
   var GAMES = [
@@ -525,8 +555,14 @@ code,.hashrow .val {
     {label:'에이펙스 레전드', gpuMin:2.5, gpuRec:4.5, cpuMin:3.5, cpuRec:5, ramMin:2},
     {label:'포트나이트', gpuMin:2, gpuRec:4, cpuMin:3, cpuRec:4.5, ramMin:1},
     {label:'서든어택', gpuMin:1, gpuRec:2, cpuMin:2, cpuRec:3, ramMin:1},
-    {label:'배틀필드 시리즈 (최신작)', gpuMin:4, gpuRec:6.5, cpuMin:4.5, cpuRec:6, ramMin:2},
+    {label:'배틀필드 6', gpuMin:5, gpuRec:6, cpuMin:4.5, cpuRec:6.5, ramMin:2, ssd:1, note:'배틀필드 6은 부품 성능과 별도로 메인보드의 보안 부팅(Secure Boot)과 TPM 2.0을 켜야 실행됩니다.'},
     {label:'콜 오브 듀티 (모던 워페어 계열)', gpuMin:4, gpuRec:6.5, cpuMin:4.5, cpuRec:6, ramMin:2},
+
+    {label:'FC 온라인', gpuMin:1, gpuRec:2.5, cpuMin:2, cpuRec:3, ramMin:1},
+    {label:'메이플스토리', gpuMin:1, gpuRec:2, cpuMin:2, cpuRec:3, ramMin:1},
+    {label:'로스트아크', gpuMin:2.5, gpuRec:4, cpuMin:3, cpuRec:4.5, ramMin:2, ssd:1},
+    {label:'아이온 2', gpuMin:2.5, gpuRec:5.5, cpuMin:4.5, cpuRec:6.5, ramMin:1, ssd:1},
+    {label:'아크 레이더스', gpuMin:2.5, gpuRec:5.5, cpuMin:3.5, cpuRec:5, ramMin:2},
 
     // 캐주얼 · 샌드박스
     {label:'마인크래프트 (자바)', gpuMin:1, gpuRec:1.5, cpuMin:2, cpuRec:3, ramMin:1},
@@ -541,14 +577,17 @@ code,.hashrow .val {
     {label:'엘든 링', gpuMin:3.5, gpuRec:5.5, cpuMin:4, cpuRec:5.5, ramMin:2},
     {label:'발더스 게이트 3', gpuMin:3, gpuRec:5.5, cpuMin:4, cpuRec:5.5, ramMin:2},
     {label:'호그와트 레거시', gpuMin:3.5, gpuRec:6, cpuMin:4, cpuRec:6, ramMin:2},
-    {label:'사이버펑크 2077', gpuMin:4, gpuRec:7, cpuMin:4, cpuRec:6.5, ramMin:2},
-    {label:'스타필드', gpuMin:4.5, gpuRec:7, cpuMin:5, cpuRec:6.5, ramMin:2},
+    {label:'사이버펑크 2077', gpuMin:4, gpuRec:7, cpuMin:4, cpuRec:6.5, ramMin:2, ssd:2},
+    {label:'스타필드', gpuMin:4.5, gpuRec:7, cpuMin:5, cpuRec:6.5, ramMin:2, ssd:2},
     {label:'위쳐 3 (넥스트젠)', gpuMin:3, gpuRec:5, cpuMin:4, cpuRec:5.5, ramMin:2},
     {label:'GTA 5', gpuMin:2, gpuRec:4, cpuMin:3, cpuRec:4.5, ramMin:2},
     {label:'레드 데드 리뎀션 2', gpuMin:3.5, gpuRec:6, cpuMin:4, cpuRec:5.5, ramMin:2},
-    {label:'붉은사막', gpuMin:4, gpuRec:6.5, cpuMin:4.5, cpuRec:6, ramMin:2},
+    {label:'붉은사막', gpuMin:3.5, gpuRec:6, cpuMin:4.5, cpuRec:5.5, ramMin:2, ssd:2},
     {label:'몬스터헌터 와일즈', gpuMin:4, gpuRec:6.5, cpuMin:5, cpuRec:6.5, ramMin:2},
     {label:'데스티니 가디언즈', gpuMin:3, gpuRec:5.5, cpuMin:4, cpuRec:5.5, ramMin:2},
+
+    {label:'디아블로 4', gpuMin:1.5, gpuRec:3, cpuMin:2.5, cpuRec:3, ramMin:1, ssd:2},
+    {label:'패스 오브 엑자일 2', gpuMin:2, gpuRec:5, cpuMin:4, cpuRec:5.5, ramMin:1, ssd:1},
 
     // 스토리 · 호러 · 액션
     {label:'라스트 오브 어스 파트 1', gpuMin:4, gpuRec:6.5, cpuMin:4.5, cpuRec:6, ramMin:2},
@@ -564,19 +603,20 @@ code,.hashrow .val {
   var cpuSel = document.getElementById('cpu');
   var gameSel = document.getElementById('game');
 
-  GPUS.forEach(function(g, i){
-    var o = document.createElement('option');
-    o.value = i; o.textContent = g.label;
-    gpuSel.appendChild(o);
-  });
-  gpuSel.value = 4;
-
-  CPUS.forEach(function(c, i){
-    var o = document.createElement('option');
-    o.value = i; o.textContent = c.label;
-    cpuSel.appendChild(o);
-  });
-  cpuSel.value = 1;
+  function fill(sel, list, def){
+    var group = null;
+    list.forEach(function(x, i){
+      if (!group || group.label !== x.group){
+        group = document.createElement('optgroup'); group.label = x.group; sel.appendChild(group);
+      }
+      var o = document.createElement('option');
+      o.value = i; o.textContent = x.label;
+      if (x.label === def) o.selected = true;
+      group.appendChild(o);
+    });
+  }
+  fill(gpuSel, GPUS, 'RTX 3060');
+  fill(cpuSel, CPUS, 'Intel i5 (12세대)');
 
   function renderGameOptions(filterText){
     gameSel.innerHTML = '';
@@ -586,6 +626,12 @@ code,.hashrow .val {
       o.value = i; o.textContent = gm.label;
       gameSel.appendChild(o);
     });
+    if (!gameSel.options.length){
+      var none = document.createElement('option');
+      none.value = ''; none.textContent = '검색 결과가 없어요. 다른 이름으로 찾아보세요';
+      gameSel.appendChild(none);
+    }
+    document.getElementById('checkBtn').disabled = gameSel.value === '';
   }
   renderGameOptions('');
 
@@ -598,6 +644,8 @@ code,.hashrow .val {
     var cpu = CPUS[parseInt(cpuSel.value, 10)];
     var ram = parseInt(document.getElementById('ram').value, 10);
     var game = GAMES[parseInt(gameSel.value, 10)];
+    if (!game) return;
+    var hdd = document.getElementById('storage').value === '0', ssdNeed = hdd && game.ssd === 2;
 
     var verdictEl = document.getElementById('verdict');
     var detailEl = document.getElementById('verdictDetail');
@@ -610,7 +658,7 @@ code,.hashrow .val {
     var ramOk = ram >= game.ramMin;
 
     var cls, tag, text, detail;
-    if (gpuOk && cpuOk && ramOk){
+    if (gpuOk && cpuOk && ramOk && !ssdNeed){
       cls = 'good';
       tag = '\u2705 \uac00\ub2a5 (\uace0\uc635\uc158)';
       text = '\uc774 \uac8c\uc784\uc744 \uace0\uc635\uc158\uc5d0\uc11c\ub3c4 \uc548\uc815\uc801\uc73c\ub85c \ub3cc\ub9b4 \uc218 \uc788\ub294 \uc0ac\uc591\uc785\ub2c8\ub2e4.';
@@ -624,6 +672,7 @@ code,.hashrow .val {
       text = '\ud604\uc7ac \uc0ac\uc591\uc774 \uc774 \uac8c\uc784\uc758 \ucd5c\uc800 \uc694\uad6c\uc0ac\ud56d\uc5d0 \ubbf8\uce58\uc9c0 \ubabb\ud574\uc694. \uadf8\ub798\ud53d\uce74\ub4dc \ub610\ub294 CPU \uc5c5\uadf8\ub808\uc774\ub4dc\ub97c \uace0\ub824\ud574\ubcf4\uc138\uc694.';
     }
 
+    if (cls === 'mid' && gpuOk && cpuOk) text = '그래픽카드와 CPU는 권장 사양을 넘지만 이 게임은 SSD를 요구해요. HDD에서는 끊기거나 로딩이 길어질 수 있으니 SSD에 설치하세요.';
     verdictEl.className = 'verdict ' + cls;
     verdictEl.textContent = tag;
     detailEl.textContent = text;
@@ -642,6 +691,13 @@ code,.hashrow .val {
       ramNote.textContent = 'RAM \uc0ac\uc591\uc740 \ucda9\ubd84\ud569\ub2c8\ub2e4.';
       ramNote.style.color = 'var(--sub)';
     }
+
+    var extra = [];
+    if (ssdNeed) extra.push('⚠️ 이 게임은 SSD가 필요한 것으로 안내돼요. HDD 대신 SSD에 설치하세요.');
+    else if (hdd && game.ssd === 1) extra.push('이 게임은 SSD 설치를 권장해요. HDD에서는 로딩이 길어질 수 있어요.');
+    else if (hdd) extra.push('HDD에서도 실행할 수 있지만 SSD보다 로딩이 길 수 있어요.');
+    if (game.note) extra.push(game.note);
+    document.getElementById('storageNote').textContent = extra.join(' ');
 
     document.getElementById('result').classList.add('show');
   });

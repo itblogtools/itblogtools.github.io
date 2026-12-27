@@ -299,25 +299,21 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> severance-calc --run</div>
   <h1>퇴직금 계산기</h1>
   <p class="desc">입사일·마지막 근무일·최근 3개월 급여를 입력하면 평균임금 기준 예상 퇴직금을 계산해드려요. 상여금·연차수당과 통상임금 하한도 반영합니다.</p>
-  <p class="meta">최종 업데이트 2026-10-21 · 근로자퇴직급여 보장법·근로기준법 기준 · 작성/관리: IT 도구모음 운영자</p>
-  <div class="baseline-note" data-baseline-year="2026" data-checked="2026년 10월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2026년 기준 · 최종 확인 2026년 10월</span></div><div class="bn-note" style="margin-top:4px;">근로기준법·근로자퇴직급여 보장법 기준입니다. 지급기한 14일, 지연이자 연 20%, 시효 3년 등 주요 기준을 확인했으며, 법령이 개정되면 계산 방식이 달라질 수 있어요.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+  <p class="meta">최종 업데이트 2026-12-26 · 근로자퇴직급여 보장법·근로기준법 기준 · 작성/관리: IT 도구모음 운영자</p>
+  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="1년 미만 근무자의 퇴직금과 퇴직연금 의무화 법안이 발의돼 있지만 아직 시행되지 않았습니다." style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">근로기준법·근로자퇴직급여 보장법 기준입니다. 지급기한 14일, 지연이자 연 20%, 시효 3년 등 주요 기준을 확인했으며, 법령이 개정되면 계산 방식이 달라질 수 있어요.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
 
   <details class="guide">
@@ -345,25 +341,25 @@ code,.hashrow .val {
 
     <label>퇴사 직전 3개월 세전 급여 총액</label>
     <div class="inputrow">
-      <input type="number" id="wage3moInput" value="9000000" step="100000" min="0">
+      <input type="number" id="wage3moInput" data-amt="won" value="9000000" step="100000" min="0">
       <span class="unit">원</span>
     </div>
 
     <label class="optlabel">연간 상여금 총액 (선택, 없으면 0)</label>
     <div class="inputrow">
-      <input type="number" id="bonusInput" value="0" step="100000" min="0">
+      <input type="number" id="bonusInput" data-amt="won" value="0" step="100000" min="0">
       <span class="unit">원</span>
     </div>
 
     <label class="optlabel">연차수당 총액 (선택, 없으면 0)</label>
     <div class="inputrow">
-      <input type="number" id="leavePayInput" value="0" step="10000" min="0">
+      <input type="number" id="leavePayInput" data-amt="won" value="0" step="10000" min="0">
       <span class="unit">원</span>
     </div>
 
     <label class="optlabel">1일 통상임금 (선택, 모르면 0 — 시급 × 1일 소정근로시간)</label>
     <div class="inputrow">
-      <input type="number" id="ordinaryInput" value="0" step="1000" min="0">
+      <input type="number" id="ordinaryInput" data-amt="won" value="0" step="1000" min="0">
       <span class="unit">원</span>
     </div>
   </div>
@@ -469,7 +465,9 @@ code,.hashrow .val {
     <p>이런 경우에는 결과를 "대략의 규모를 가늠하는 용도"로만 쓰시고, 최종 금액은 회사 산정 내역서와 고용노동부 퇴직금 계산기로 대조해 보세요.</p>
 
     <h2>같이 보면 좋은 계산기</h2>
-    <div class="related">
+    <p>관련 해설: <a href="guide-resign-date.html">퇴사일 하루 차이로 달라지는 돈: 퇴직금·연차·보험료</a></p>
+<p>관련 해설: <a href="guide-severance-irp.html">퇴직금 세금, 근속 한 달 차이와 IRP 수령으로 얼마나 줄어들까</a></p>
+<div class="related">
       <a href="retirement-tax-tool.html">퇴직소득세 계산기<span>받은 퇴직금에서 세금 빼고 실수령액 확인</span></a>
       <a href="unemployment-tool.html">실업급여 모의계산기<span>퇴사 후 받을 수 있는 구직급여 예상액</span></a>
       <a href="weekly-holiday-tool.html">주휴수당 계산기<span>시급·주 근무시간별 주휴수당</span></a>
@@ -621,5 +619,6 @@ code,.hashrow .val {
   });
 })();
 </script>
+<script src="amount-hint.js"></script>
 </body>
 </html>

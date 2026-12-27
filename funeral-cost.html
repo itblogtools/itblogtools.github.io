@@ -9,7 +9,6 @@
 <meta property="og:title" content="장례 비용 계산기 – 3일장·가족장·화장·장지 비용">
 <meta property="og:description" content="장례식장 시설, 식사 인원, 장례용품, 운구와 장지 비용을 입력해 총 장례 비용과 확인된 지원액 반영 후 부담액을 계산합니다.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/funeral-cost.html">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
 *{box-sizing:border-box}
@@ -49,7 +48,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
 .article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
 .article p{color:var(--text);line-height:1.9;margin:8px 0}
-.formula{padding:12px 14px;background:#0b1a13;border:1px solid var(--accent-dim);border-radius:9px;color:var(--accent);font-size:14px;overflow-wrap:anywhere}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
 .progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
 .task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
@@ -304,32 +303,29 @@ footer a{color:#5b6680!important;margin:0 8px!important}
 @media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
 
 </style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
 </head><body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <main class="wrap">
 <div class="titlebar"><span>$</span> tool / funeral-cost.html</div>
 <h1>장례 비용 예상 계산기</h1><p class="desc">장례 방식과 항목별 견적을 입력해 예상 총비용과 본인 부담액을 계산하세요.</p>
-<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 기본적으로 현재 브라우저에서 처리됩니다.</p>
+<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 브라우저에서 처리 · 최종 업데이트 2026-12-26</p>
 <details class="guide"><summary>사용 방법과 계산 기준 보기</summary><ol><li>장례 형태와 장지 방식을 선택합니다.</li><li>식사 인원과 1인 식사비, 시설·용품·차량·장지 비용을 입력합니다.</li><li>공식 기관에서 자격과 금액을 확인한 지원액만 별도로 입력합니다.</li><li>총액과 지원액 반영 후 예상 부담액을 확인합니다.</li></ol><p class="note">이 계산기는 전국 장례식장 실시간 가격을 조회하지 않습니다. 각 항목에 입력한 금액으로 합산하며, 지원금도 자격을 자동 판정하지 않습니다.</p></details>
 <section class="panel">
-<div class="fieldgrid"><div><label for="fType">장례 형태</label><select id="fType"><option>일반 3일장</option><option>가족장</option><option>무빈소 장례</option></select></div><div><label for="fMethod">장지 방식</label><select id="fMethod"><option>화장</option><option>매장</option><option>봉안당</option><option>수목장·자연장</option><option>아직 미정</option></select></div><div><label for="fGuests">식사 예상 인원</label><input id="fGuests" type="number" min="0" value="80"></div><div><label for="fMeal">1인 식사 비용 (원)</label><input id="fMeal" type="number" min="0" value="15000"></div><div><label for="fRoom">빈소·안치실 등 시설 비용 (원)</label><input id="fRoom" type="number" min="0" value="1200000"></div><div><label for="fCoffin">관·수의·입관 등 (원)</label><input id="fCoffin" type="number" min="0" value="1500000"></div><div><label for="fTransport">운구·차량 비용 (원)</label><input id="fTransport" type="number" min="0" value="500000"></div><div><label for="fCrem">화장·매장·봉안 등 비용 (원)</label><input id="fCrem" type="number" min="0" value="800000"></div><div><label for="fOther">기타 비용 (원)</label><input id="fOther" type="number" min="0" value="500000"></div><div><label for="fSupport">확인된 지원금·지원액 (원)</label><input id="fSupport" type="number" min="0" value="0"></div></div>
+<div class="fieldgrid"><div><label for="fType">장례 형태</label><select id="fType"><option>일반 3일장</option><option>가족장</option><option>무빈소 장례</option></select></div><div><label for="fMethod">장지 방식</label><select id="fMethod"><option>화장</option><option>매장</option><option>봉안당</option><option>수목장·자연장</option><option>아직 미정</option></select></div><div><label for="fGuests">식사 예상 인원</label><input id="fGuests" type="number" min="0" value="80"></div><div><label for="fMeal">1인 식사 비용 (원)</label><input id="fMeal" data-amt="won" type="number" min="0" value="15000"></div><div><label for="fRoom">빈소·안치실 등 시설 비용 (원)</label><input id="fRoom" data-amt="won" type="number" min="0" value="1200000"></div><div><label for="fCoffin">관·수의·입관 등 (원)</label><input id="fCoffin" data-amt="won" type="number" min="0" value="1500000"></div><div><label for="fTransport">운구·차량 비용 (원)</label><input id="fTransport" data-amt="won" type="number" min="0" value="500000"></div><div><label for="fCrem">화장·매장·봉안 등 비용 (원)</label><input id="fCrem" data-amt="won" type="number" min="0" value="800000"></div><div><label for="fOther">기타 비용 (원)</label><input id="fOther" data-amt="won" type="number" min="0" value="500000"></div><div><label for="fSupport">확인된 지원금·지원액 (원)</label><input id="fSupport" data-amt="won" type="number" min="0" value="0"></div></div>
 <div class="bigresult"><div class="k">지원액 반영 후 예상 부담액</div><div class="v" id="fNet">-</div><div class="note">입력한 비용과 확인된 지원액을 기준으로 계산합니다.</div></div>
 <div class="resultgrid"><div class="resultcard"><div class="k">예상 식사 비용</div><div class="v" id="fMeals">-</div></div><div class="resultcard"><div class="k">총 예상 장례 비용</div><div class="v" id="fTotal">-</div></div><div class="resultcard"><div class="k">입력한 지원액</div><div class="v" id="fAid">-</div></div><div class="resultcard"><div class="k">장례 형태·장지</div><div class="v" id="fSummary">-</div></div></div>
 <p class="note">지원금은 자동 산정하지 않습니다. 자격과 금액을 공식 기관에서 확인한 경우에만 입력하세요.</p>
 </section>
-<section class="article"><h2>장례 비용은 항목별로 비교</h2><p>장례 비용은 빈소·안치실 등 시설 사용료, 식사와 접객 비용, 관·수의·입관, 운구 차량, 화장·매장·봉안·자연장 비용, 기타 용품과 서비스에 따라 달라집니다. 장례식장마다 포함 항목과 단위가 다르므로 견적서의 세부 내역을 확인하세요.</p><h2>장례식장 가격 확인</h2><p>실제 비용을 비교할 때는 보건복지부의 e하늘 장사정보서비스와 장례식장별 공개 가격 정보를 확인할 수 있습니다. 지역, 시설 등급, 빈소 크기, 이용 시간, 식사 인원에 따라 금액이 달라질 수 있습니다.</p><h2>장제급여 등 지원액</h2><p>장제급여 등 공적 지원은 누구나 자동으로 받는 금액이 아닙니다. 기초생활보장 수급 여부 등 자격 요건과 신청 방법을 주민센터에 확인하고, 실제 확인된 금액만 계산기에 입력하세요.</p><h2>공식 확인 경로</h2><ul><li><a href="https://www.ehaneul.go.kr/" target="_blank" rel="noopener">e하늘 장사정보서비스</a> – 장례식장·장사시설 정보</li><li><a href="https://www.mohw.go.kr/" target="_blank" rel="noopener">보건복지부</a> – 장제급여 등 복지제도 안내</li><li><a href="https://www.gov.kr/" target="_blank" rel="noopener">정부24</a> – 복지서비스·민원 안내</li></ul></section>
-<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 실제 장례식장 가격을 자동으로 불러오나요?</div><div class="a">아닙니다. 현재는 사용자가 견적서나 문의로 확인한 금액을 직접 입력해 합산합니다.</div></div><div class="faqitem"><div class="q">Q. 장제급여 금액이 자동으로 차감되나요?</div><div class="a">아닙니다. 지원 대상과 금액은 개인별 자격에 따라 달라지므로 확인된 금액만 입력하세요.</div></div><div class="faqitem"><div class="q">Q. 3일장과 가족장 비용이 정해져 있나요?</div><div class="a">장례 형태만으로 비용이 정해지지 않습니다. 빈소 사용, 식사 인원, 용품, 장지와 지역에 따라 달라집니다.</div></div></section>
-<p class="disclaimer">안내: 이 도구의 결과는 입력값과 안내된 계산 기준에 따른 참고용입니다. 실제 계약·행정·보험·의료·세무 판단은 관계 기관 또는 전문가의 최신 안내를 확인하세요.</p>
+<section class="article"><h2>조문객 수에 따라 달라지는 금액</h2><p>계산기의 기본 입력값에서 식사 인원만 바꿔 본 결과입니다. 기본값은 계산 예시를 위해 정한 금액이며 전국 평균이 아닙니다.</p><div class="tablewrap"><table><thead><tr><th>식사 인원</th><th>식사 비용</th><th>식사 외 비용</th><th>합계</th></tr></thead><tbody><tr><td>30명</td><td>45만 원</td><td>450만 원</td><td>495만 원</td></tr><tr><td>80명</td><td>120만 원</td><td>450만 원</td><td>570만 원</td></tr><tr><td>150명</td><td>225만 원</td><td>450만 원</td><td>675만 원</td></tr><tr><td>250명</td><td>375만 원</td><td>450만 원</td><td>825만 원</td></tr></tbody></table></div><p>시설이나 용품은 계약할 때 정해지지만 식사는 조문객에 따라 계속 늘어납니다. 조문객이 식사를 두 번 할 수도 있으니 사람 수가 아니라 <b>예상 식사 수</b>를 넣으면 더 가깝습니다.</p><h2>견적서를 항목별로 나눠 보는 법</h2><div class="tablewrap"><table><thead><tr><th>항목</th><th>포함될 수 있는 것</th><th>꼭 물어볼 것</th></tr></thead><tbody><tr><td>시설</td><td>빈소, 접객실, 안치실, 입관실</td><td>하루 기준인지 시간 기준인지, 퇴실이 늦으면 추가되는지</td></tr><tr><td>용품</td><td>관, 수의, 상복, 제단 꽃</td><td>외부에서 산 용품을 가져올 수 있는지</td></tr><tr><td>식사</td><td>밥·국, 반찬, 음료, 도우미</td><td>최소 주문량과 남은 음료의 반품 여부</td></tr><tr><td>이동</td><td>운구차, 유족 버스</td><td>기본 거리와 초과 요금, 통행료 포함 여부</td></tr><tr><td>장지</td><td>화장료, 봉안, 자연장, 매장</td><td>사용 기간, 관리비, 연장 비용</td></tr></tbody></table></div><p>‘패키지 총액’만 받으면 쓰지 않은 항목을 빼기 어렵습니다. 품목별 단가와 수량이 적힌 견적서를 요청하고, 정산할 때 실제 사용량과 비교하세요.</p><h2>비용을 줄일 때 먼저 볼 곳</h2><ol><li>조문 규모에 맞는 빈소 크기를 고릅니다. 빈소가 커지면 꽃과 음식의 규모도 함께 커지기 쉽습니다.</li><li>공설 화장시설은 지역 주민과 다른 지역 주민의 요금이 다른 경우가 많습니다. 고인의 주소지 시설을 먼저 확인하세요.</li><li>봉안시설은 처음 내는 돈뿐 아니라 관리비와 연장 비용까지 더해 비교합니다.</li><li>상조에 가입했다면 포함된 품목을 확인해 장례식장과 중복 계약하지 않습니다.</li></ol><h2>화장과 매장 일정에서 알아둘 점</h2><ul><li>원칙적으로 사망 후 24시간이 지나야 화장하거나 매장할 수 있습니다(<a href="https://www.law.go.kr/법령/장사등에관한법률/제6조" target="_blank" rel="noopener">장사등에관한법률 제6조</a>).</li><li>매장했다면 30일 안에 관할 지자체에 신고해야 합니다(<a href="https://www.law.go.kr/법령/장사등에관한법률/제8조" target="_blank" rel="noopener">장사등에관한법률 제8조</a>).</li><li>화장 예약이 밀리면 장례가 길어져 시설 사용료가 늘 수 있습니다. 빈소를 정할 때 화장 예약도 함께 확인하세요.</li></ul><h2>지원금은 확인한 금액만 입력하세요</h2><p>기초생활보장 생계·의료·주거급여 수급자가 사망하면 장례를 치른 사람이 장제급여를 신청할 수 있습니다. 2026년 기준 1구당 80만 원으로 안내되지만, 모든 장례에 지급되는 돈은 아닙니다. 2027년 금액과 자격, 서류는 주민센터에 문의하세요. 제도 설명은 <a href="https://www.mohw.go.kr/menu.es?mid=a10708010500" target="_blank" rel="noopener">보건복지부</a>에 있습니다.</p><h2>공식 확인 경로</h2><ul><li><a href="https://www.ehaneul.go.kr/" target="_blank" rel="noopener">e하늘 장사정보시스템</a> – 장례식장 가격 비교, 화장 예약</li><li><a href="https://www.gov.kr/" target="_blank" rel="noopener">정부24</a> – 복지서비스와 민원 안내</li></ul><p>장례 뒤에 필요한 신고와 기한은 <a href="funeral-checklist.html">사망 후 행정 처리 체크리스트</a>에 정리했습니다.</p></section>
+<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 실제 장례식장 가격을 자동으로 불러오나요?</div><div class="a">아닙니다. 현재는 사용자가 견적서나 문의로 확인한 금액을 직접 입력해 합산합니다.</div></div><div class="faqitem"><div class="q">Q. 장제급여 금액이 자동으로 차감되나요?</div><div class="a">아닙니다. 지원 대상과 금액은 개인별 자격에 따라 달라지므로 확인된 금액만 입력하세요.</div></div><div class="faqitem"><div class="q">Q. 3일장과 가족장 비용이 정해져 있나요?</div><div class="a">장례 형태만으로 비용이 정해지지 않습니다. 빈소 사용, 식사 인원, 용품, 장지와 지역에 따라 달라집니다.</div></div><div class="faqitem"><div class="q">Q. 조의금도 반영할 수 있나요?</div><div class="a">별도 입력란은 없습니다. 조의금은 미리 확정할 수 없으므로 총비용을 기준으로 예산을 잡고, 정산할 때 따로 계산하는 것이 안전합니다.</div></div></section>
+<p class="disclaimer">안내: 입력한 금액을 더한 추정치이며 견적이 아닙니다. 실제 비용은 장례식장·장사시설의 견적과 계약서로 확인하세요.</p>
 </main>
 <footer>
   <div>IT 도구모음 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
@@ -343,4 +339,5 @@ footer a{color:#5b6680!important;margin:0 8px!important}
 const $=id=>document.getElementById(id),n=id=>Math.max(0,Number($(id).value)||0),w=x=>Math.round(x).toLocaleString('ko-KR')+'원';
 function calc(){const meals=n('fGuests')*n('fMeal'),parts=[n('fRoom'),n('fCoffin'),n('fTransport'),n('fCrem'),n('fOther')],total=meals+parts.reduce((a,b)=>a+b,0),aid=n('fSupport'),net=Math.max(0,total-aid);$('fMeals').textContent=w(meals);$('fTotal').textContent=w(total);$('fAid').textContent=w(aid);$('fNet').textContent=w(net);$('fSummary').textContent=$('fType').value+' · '+$('fMethod').value;}
 document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));document.querySelectorAll('select').forEach(x=>x.addEventListener('change',calc));calc();
-</script></body></html>
+</script><script src="amount-hint.js"></script>
+</body></html>

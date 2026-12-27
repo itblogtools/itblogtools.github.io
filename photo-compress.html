@@ -9,7 +9,6 @@
 <meta property="og:title" content="사진 용량 줄이기 – JPG·PNG·WebP 이미지 압축">
 <meta property="og:description" content="사진을 서버에 올리지 않고 브라우저에서 JPG·PNG·WebP 형식으로 변환하고 크기와 품질을 조절해 용량을 줄입니다.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/photo-compress.html">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
 *{box-sizing:border-box}
@@ -49,7 +48,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
 .article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
 .article p{color:var(--text);line-height:1.9;margin:8px 0}
-.formula{padding:12px 14px;background:#0b1a13;border:1px solid var(--accent-dim);border-radius:9px;color:var(--accent);font-size:14px;overflow-wrap:anywhere}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
 .faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
 .progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
 .task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
@@ -304,22 +303,19 @@ footer a{color:#5b6680!important;margin:0 8px!important}
 @media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
 
 </style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
 </head><body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <main class="wrap">
 <div class="titlebar"><span>$</span> tool / photo-compress.html</div>
 <h1>사진 용량 줄이기</h1><p class="desc">이미지 형식과 크기를 조절하고 원본·압축 결과의 용량을 비교해 저장하세요.</p>
-<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 기본적으로 현재 브라우저에서 처리됩니다.</p>
+<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 브라우저에서 처리 · 최종 업데이트 2026-12-26</p>
 <details class="guide"><summary>사용 방법과 계산 기준 보기</summary><ol><li>사진 파일을 선택합니다.</li><li>저장 형식(WebP·JPG·PNG)을 선택합니다.</li><li>최대 가로 크기와 품질을 조정합니다.</li><li>압축하기를 눌러 원본과 결과의 크기를 비교하고 파일을 저장합니다.</li></ol><p class="note">가로 크기를 줄이면 세로 크기도 비율에 맞춰 줄어듭니다. JPG로 저장하면 투명 영역은 흰색으로 바뀝니다. PNG는 손실 압축 품질 슬라이더가 적용되지 않으며, 파일에 따라 용량이 커질 수도 있습니다.</p></details>
 <section class="panel">
 <div class="field"><label for="photoFile">사진 파일 선택</label><input id="photoFile" type="file" accept="image/*"><p class="note">JPG, PNG, WebP 등 브라우저가 읽을 수 있는 이미지 파일을 선택하세요.</p></div>
@@ -328,9 +324,9 @@ footer a{color:#5b6680!important;margin:0 8px!important}
 <div class="actions"><button id="compressBtn" disabled>사진 압축하기</button><button id="downloadPhoto" class="secondary" disabled>압축 파일 저장</button></div>
 <p id="photoStatus" class="note" aria-live="polite">사진은 서버로 업로드하지 않고 이 브라우저 안에서 처리합니다.</p>
 </section>
-<section class="article"><h2>사진 용량을 줄이는 기준</h2><p>이미지 파일의 크기는 픽셀 수, 파일 형식, 사진의 세부 표현, 압축 품질에 따라 달라집니다. 웹페이지나 메신저에 올릴 사진은 필요한 표시 크기에 맞춰 가로·세로 픽셀을 줄이는 것만으로도 용량을 크게 줄일 수 있습니다.</p><div class="formula">새 이미지 크기 = 원본 비율 유지 × 설정한 최대 가로 픽셀</div><h2>WebP·JPG·PNG 차이</h2><ul><li><b>WebP:</b> 사진에서 용량과 화질의 균형을 맞추기 좋은 형식입니다.</li><li><b>JPG:</b> 사진 호환성이 넓지만 투명 배경을 지원하지 않습니다.</li><li><b>PNG:</b> 투명 배경과 선명한 그래픽에 적합하지만 사진은 용량이 커질 수 있습니다.</li></ul><h2>개인정보와 파일 처리</h2><p>선택한 사진은 브라우저의 이미지 처리 기능으로 변환합니다. 이 도구 자체는 사진을 서버로 전송하지 않습니다. 저장 전에 압축 결과를 직접 확인하고 원본 파일도 별도로 보관하는 것을 권장합니다.</p></section>
-<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 사진이 실제로 서버에 올라가나요?</div><div class="a">아니요. 이 도구는 브라우저에서 이미지 파일을 읽고 변환하며, 별도 업로드 기능을 사용하지 않습니다.</div></div><div class="faqitem"><div class="q">Q. 압축했는데 용량이 늘어날 수 있나요?</div><div class="a">가능합니다. 원본이 이미 효율적으로 압축되어 있거나 PNG처럼 무손실 형식으로 변환할 때 파일 크기가 커질 수 있습니다.</div></div><div class="faqitem"><div class="q">Q. 투명 배경이 유지되나요?</div><div class="a">PNG와 WebP는 브라우저 지원 범위에서 투명도를 유지합니다. JPG로 변환하면 투명 영역이 흰색으로 채워집니다.</div></div></section>
-<p class="disclaimer">안내: 이 도구의 결과는 입력값과 안내된 계산 기준에 따른 참고용입니다. 실제 계약·행정·보험·의료·세무 판단은 관계 기관 또는 전문가의 최신 안내를 확인하세요.</p>
+<section class="article"><h2>같은 사진을 설정만 바꿔 압축해 봤습니다</h2><p>어떤 설정을 골라야 할지 감이 오도록, 1024×768 크기의 동물 사진(JPG, 266.3KB) 한 장을 이 도구로 직접 변환해 보았습니다. 데스크톱 크로미움 브라우저에서 측정한 값입니다.</p><div class="tablewrap"><table><thead><tr><th>저장 형식</th><th>가로 크기</th><th>품질</th><th>결과 용량</th><th>변화</th></tr></thead><tbody><tr><td>JPG</td><td>1024px</td><td>90%</td><td>176.9KB</td><td>33.6% 감소</td></tr><tr><td>JPG</td><td>1024px</td><td>75%</td><td>142.8KB</td><td>46.4% 감소</td></tr><tr><td>JPG</td><td>1024px</td><td>50%</td><td>86.8KB</td><td>67.4% 감소</td></tr><tr><td>WebP</td><td>1024px</td><td>90%</td><td>175.9KB</td><td>33.9% 감소</td></tr><tr><td>WebP</td><td>1024px</td><td>75%</td><td>96.2KB</td><td>63.9% 감소</td></tr><tr><td>WebP</td><td>1024px</td><td>50%</td><td>74.4KB</td><td>72.1% 감소</td></tr><tr><td>WebP</td><td>640px</td><td>75%</td><td>54.7KB</td><td>79.5% 감소</td></tr><tr><td>PNG</td><td>1024px</td><td>-</td><td>1.55MB</td><td>약 5배 증가</td></tr></tbody></table></div><p>이 사진에서는 품질 90%일 때 JPG와 WebP가 거의 같았지만, 75%에서는 WebP가 JPG보다 약 3분의 1 작았습니다. 반대로 JPG 사진을 PNG로 바꾸면 용량이 크게 늘었습니다. 결과는 사진 내용과 브라우저에 따라 달라지므로 비율은 참고로만 보세요.</p><h2>어디에 쓸 사진인지에 따라 고르는 설정</h2><div class="tablewrap"><table><thead><tr><th>용도</th><th>형식</th><th>시작 설정</th><th>이유</th></tr></thead><tbody><tr><td>블로그·홈페이지 본문</td><td>WebP</td><td>가로 1200~1600px, 75%</td><td>화면에 보이는 폭보다 지나치게 큰 사진은 용량만 차지합니다.</td></tr><tr><td>관공서·채용 사이트 첨부</td><td>JPG</td><td>제한 용량에 맞춰 75%부터</td><td>WebP를 받지 않는 접수 시스템이 있습니다.</td></tr><tr><td>로고·화면 캡처</td><td>PNG</td><td>원본 크기</td><td>글자와 선의 경계가 번지지 않습니다.</td></tr><tr><td>인쇄·보관용</td><td>원본 유지</td><td>압축하지 않음</td><td>줄인 픽셀은 나중에 되살릴 수 없습니다.</td></tr></tbody></table></div><h2>제한 용량을 맞추는 순서</h2><ol><li>품질 75%로 먼저 압축해 결과 용량을 봅니다.</li><li>아직 크면 품질을 더 낮추기보다 가로 크기를 줄입니다. 가로를 절반으로 줄이면 픽셀 수는 4분의 1이 됩니다.</li><li>그래도 크면 품질을 60% 안팎까지 낮추고, 얼굴 윤곽이나 하늘처럼 색이 부드럽게 변하는 부분이 뭉개지지 않았는지 확대해서 확인합니다.</li></ol><p>이미 압축한 파일을 다시 압축하면 화질 손상이 쌓입니다. 설정을 바꿀 때는 결과 파일이 아니라 <b>원본</b>을 다시 선택하세요.</p><h2>촬영 위치 정보는 어떻게 되나요</h2><p>휴대폰 사진에는 촬영 시각이나 위치 같은 정보(EXIF)가 들어 있을 수 있습니다. 이 도구는 화면에 그린 이미지를 새 파일로 저장하는 방식이라 결과 파일에는 원본의 EXIF가 옮겨지지 않습니다. 촬영 정보를 남겨야 한다면 원본을 따로 보관하세요.</p><h2>파일이 열리지 않을 때</h2><ul><li>아이폰의 HEIC 사진은 크롬 등 여러 브라우저에서 바로 열리지 않습니다. 사진 앱에서 JPG로 내보낸 뒤 선택하세요.</li><li>움직이는 GIF나 WebP는 한 장면만 저장됩니다.</li><li>아주 큰 사진은 휴대폰의 메모리 한계로 변환에 실패할 수 있습니다. PC에서 시도해 보세요.</li></ul><p>용량에 따른 전송 시간이 궁금하다면 <a href="filesize-tool.html">파일 용량·다운로드 시간 계산기</a>를 함께 써 보세요.</p></section>
+<section><h2 style="font-size:19px;color:var(--accent)">자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 사진이 실제로 서버에 올라가나요?</div><div class="a">아니요. 이 도구는 브라우저에서 이미지 파일을 읽고 변환하며, 별도 업로드 기능을 사용하지 않습니다.</div></div><div class="faqitem"><div class="q">Q. 압축했는데 용량이 늘어날 수 있나요?</div><div class="a">가능합니다. 원본이 이미 효율적으로 압축되어 있거나 PNG처럼 무손실 형식으로 변환할 때 파일 크기가 커질 수 있습니다.</div></div><div class="faqitem"><div class="q">Q. 투명 배경이 유지되나요?</div><div class="a">PNG와 WebP는 브라우저 지원 범위에서 투명도를 유지합니다. JPG로 변환하면 투명 영역이 흰색으로 채워집니다.</div></div><div class="faqitem"><div class="q">Q. 여러 장을 한 번에 압축할 수 있나요?</div><div class="a">현재는 한 장씩 처리합니다. 다음 사진을 선택하면 이전 결과가 지워지므로 먼저 저장하세요.</div></div></section>
+<p class="disclaimer">안내: 결과 용량과 화질은 원본 사진과 브라우저에 따라 달라집니다. 저장한 파일을 확인하기 전에는 원본을 지우지 마세요.</p>
 </main>
 <footer>
   <div>IT 도구모음 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>

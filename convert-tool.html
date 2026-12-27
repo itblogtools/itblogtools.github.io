@@ -291,17 +291,13 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
@@ -338,7 +334,7 @@ code,.hashrow .val {
           <option value="CNY">CNY - 중국 위안</option>
           <option value="GBP">GBP - 영국 파운드</option>
         </select>
-        <input type="number" id="currencyAmount" value="100">
+        <input type="number" id="currencyAmount" data-amt="num" value="100">
       </div>
       <div class="swapbtn" id="currencySwap">⇄</div>
       <div class="convertcol">
@@ -369,7 +365,7 @@ code,.hashrow .val {
       <div class="convertcol">
         <label>입력</label>
         <select id="fromUnit"></select>
-        <input type="number" id="unitAmount" value="1">
+        <input type="number" id="unitAmount" data-amt="num" value="1">
       </div>
       <div class="swapbtn" id="unitSwap">⇄</div>
       <div class="convertcol">
@@ -655,5 +651,6 @@ code,.hashrow .val {
     <a href="contact.html" style="color:#7d8590;margin:0 8px;">문의하기</a>
   </div>
 </footer>
+<script src="amount-hint.js"></script>
 </body>
 </html>

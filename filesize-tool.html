@@ -331,18 +331,13 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-fun">심심할 때</a>
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
@@ -370,7 +365,7 @@ code,.hashrow .val {
     <div>
       <label>파일 크기</label>
       <div class="inputrow">
-        <input type="number" id="fileSizeInput" value="1000" min="0">
+        <input type="number" id="fileSizeInput" data-amt="num" value="1000" min="0">
         <select id="fileSizeUnit">
           <option value="KB">KB</option>
           <option value="MB" selected>MB</option>
@@ -381,7 +376,7 @@ code,.hashrow .val {
     <div>
       <label>인터넷 속도 (다운로드 기준)</label>
       <div class="inputrow">
-        <input type="number" id="speedInput" value="100" min="0">
+        <input type="number" id="speedInput" data-amt="num" value="100" min="0">
         <select id="speedUnit">
           <option value="Mbps" selected>Mbps</option>
           <option value="MBps">MB/s</option>
@@ -404,7 +399,7 @@ code,.hashrow .val {
   <div id="convertPanel" class="convertbox" style="display:none;">
     <label>기준 값 입력</label>
     <div class="inputrow">
-      <input type="number" id="convertInput" value="1" min="0">
+      <input type="number" id="convertInput" data-amt="num" value="1" min="0">
       <select id="convertUnit">
         <option value="KB">KB</option>
         <option value="MB" selected>MB</option>
@@ -561,5 +556,6 @@ code,.hashrow .val {
     <a href="contact.html" style="color:#7d8590;margin:0 8px;">문의하기</a>
   </div>
 </footer>
+<script src="amount-hint.js"></script>
 </body>
 </html>

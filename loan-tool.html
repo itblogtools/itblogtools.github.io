@@ -312,17 +312,13 @@ code,.hashrow .val {
   .panel{padding-left:12px;padding-right:12px;}
 }
 </style>
+<link rel="stylesheet" href="readability.css">
 </head>
 <body>
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="index.html" class="brand">$ IT 도구모음</a>
-    <div class="navlinks">
-      <a href="tools.html#cat-pc">PC&amp;게임</a>
-      <a href="tools.html#cat-security">보안</a>
-      <a href="tools.html#cat-dev">개발도구</a>
-      <a href="tools.html#cat-life">생활도구</a>
-    </div>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
   </div>
 </nav>
 <div class="wrap">
@@ -350,7 +346,7 @@ code,.hashrow .val {
 
   <div class="panel">
     <label>대출원금</label>
-    <div class="inputrow"><input type="number" id="principalInput" value="100000000" step="1000000" min="0"><span class="unit">원</span></div>
+    <div class="inputrow"><input type="number" id="principalInput" data-amt="won" value="100000000" step="1000000" min="0"><span class="unit">원</span></div>
     <div class="fieldgrid">
       <div><label>연이자율</label><div class="inputrow"><input type="number" id="rateInput" value="4.5" step="0.1" min="0"><span class="unit">%</span></div></div>
       <div><label>대출기간</label><div class="inputrow"><input type="number" id="yearsInput" value="10" step="1" min="1"><span class="unit">년</span></div></div>
@@ -363,7 +359,7 @@ code,.hashrow .val {
     <summary>선택 입력: 연소득 대비 부담 · 중도상환수수료</summary>
     <div class="inner">
       <label>연소득 (세전, 모르면 0)</label>
-      <div class="inputrow"><input type="number" id="incomeInput" value="0" step="1000000" min="0"><span class="unit">원</span></div>
+      <div class="inputrow"><input type="number" id="incomeInput" data-amt="won" value="0" step="1000000" min="0"><span class="unit">원</span></div>
       <div class="fieldgrid">
         <div><label>중도상환수수료율 (약정서 기준)</label><div class="inputrow"><input type="number" id="feeRateInput" value="0" step="0.1" min="0"><span class="unit">%</span></div></div>
         <div><label>수수료 면제까지 기간</label><div class="inputrow"><input type="number" id="freeYearsInput" value="3" step="1" min="0"><span class="unit">년</span></div></div>
@@ -450,7 +446,8 @@ code,.hashrow .val {
     <div class="faqitem"><div class="q">Q. 입력한 정보가 저장되나요?</div><div class="a">아니요. 모든 계산은 브라우저 안에서만 이루어지며 어디로도 전송되지 않습니다.</div></div>
 
     <h2>함께 쓰면 좋은 계산기</h2>
-    <div class="related">
+    <p>관련 해설: <a href="guide-loan-term.html">대출 기간 20년과 30년, 이자를 줄이면서 부담도 낮추는 방법</a></p>
+<div class="related">
       <a href="salary-tool.html">연봉 실수령액 계산기<span>월 실수령액과 상환 여력 확인</span></a>
       <a href="broker-fee-tool.html">중개수수료 계산기<span>부동산 거래 시 중개보수</span></a>
       <a href="cartax-tool.html">자동차 취득세 계산기<span>자동차 구입 시 세금</span></a>
@@ -544,5 +541,6 @@ function earlyFee(principal, annualRate, months, mode, grace, afterMonths, feePc
     <a href="contact.html" style="color:#7d8590;margin:0 8px;">문의하기</a>
   </div>
 </footer>
+<script src="amount-hint.js"></script>
 </body>
 </html>
