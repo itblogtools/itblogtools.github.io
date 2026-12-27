@@ -5,13 +5,13 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="description" content="퇴직금과 근속연수로 퇴직소득세를 단계별로 계산합니다. 근속연수공제, 환산급여공제, 기본세율을 한 줄씩 보여주고 IRP 연금 수령 시 세금 감면(70%·60%·50%)과 일시금 비교까지 제공합니다.">
+<meta name="description" content="퇴직금과 근속연수로 퇴직금 세금을 단계별로 계산합니다. 중간정산을 받았다면 합쳐서 계산할 때와 따로 낼 때를 비교하고, IRP로 나눠 받을 때 줄어드는 세금도 보여줍니다.">
 <link rel="canonical" href="https://itblogtools.github.io/retirement-tax-tool.html">
 <meta property="og:title" content="퇴직소득세 계산기 – 근속연수공제·환산급여공제, IRP 연금 수령 비교">
-<meta property="og:description" content="퇴직금 세금 계산 7단계와 근속연수별 세금표, 일시금 vs IRP 연금 수령 절세 효과">
+<meta property="og:description" content="퇴직금 세금 계산, 중간정산 합산 비교, 금액·근속연수별 세금표, IRP로 받을 때 줄어드는 세금">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itblogtools.github.io/retirement-tax-tool.html">
-<title>퇴직소득세 계산기 – 단계별 계산, 근속연수별 세금표, IRP 연금 수령 비교</title>
+<title>퇴직소득세 계산기 2027 – 퇴직금 세금, 중간정산 합산, IRP 비교</title>
 <style>
   :root{
     --bg:#0d1117; --panel:#151b23; --line:#2b3440; --text:#e6edf3; --sub:#7d8590;
@@ -305,6 +305,7 @@ code,.hashrow .val {
 }
 </style>
 <link rel="stylesheet" href="readability.css">
+<style>#midBox[hidden],#midMsg[hidden]{display:none!important}#midBox{border-left:4px solid #c9ddf4;padding:2px 0 2px 12px}</style>
 </head>
 <body>
 <nav class="sitenav">
@@ -316,9 +317,9 @@ code,.hashrow .val {
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> retirement-tax-calc --run</div>
   <h1>퇴직소득세 계산기</h1>
-  <p class="desc">퇴직금과 근속기간을 입력하면 근속연수공제, 환산급여공제를 거쳐 예상 퇴직소득세를 계산해드려요. IRP로 연금 수령할 때 얼마나 아낄 수 있는지도 비교할 수 있어요.</p>
-  <p class="meta">최종 업데이트 2026-12-26 · 소득세법 기준 · 작성/관리: IT 도구모음 운영자</p>
-  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">현행 소득세법의 근속연수공제·환산급여공제·기본세율표 기준입니다. IRP 연금 수령 시 퇴직소득세 감면율은 1~10년차 70%, 11~20년차 60%, 21년차부터 50%(2026.1.1 시행 안내 기준)로 계산합니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+  <p class="desc">퇴직금과 근속기간을 입력하면 근속연수공제, 환산급여공제를 거쳐 예상 퇴직소득세를 계산해드려요. 예전에 중간정산을 받았거나 IRP로 나눠 받을 때 세금이 얼마나 달라지는지도 비교할 수 있어요.</p>
+  <p class="meta">최종 업데이트 2026-12-27 · 소득세법 기준 · 작성/관리: IT 도구모음 운영자</p>
+  <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">현행 소득세법의 근속연수공제·환산급여공제·기본세율표 기준입니다. IRP 연금 수령 시 퇴직소득세 감면율은 1~10년차 70%, 11~20년차 60%, 21년차부터 50%(소득세법 제129조)로 계산합니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -326,7 +327,8 @@ code,.hashrow .val {
       <div class="step"><span class="num">1</span><span><b>세전 퇴직금(퇴직소득금액)</b>을 입력하세요. <a href="severance-tool.html" style="color:var(--accent);">퇴직금 계산기</a> 결과를 그대로 넣어도 돼요.</span></div>
       <div class="step"><span class="num">2</span><span><b>근속기간</b>을 년·개월로 입력하세요. 1년 미만의 단수는 1년으로 올려서 계산해요(예: 10년 3개월 → 11년).</span></div>
       <div class="step"><span class="num">3</span><span>결과의 <b>7단계 계산 과정</b>에서 세금이 어디서 얼마나 줄어드는지 확인하세요.</span></div>
-      <div class="step"><span class="num">4</span><span><b>IRP 연금 수령 기간</b>을 고르면 일시금과 비교한 절감액이 나와요.</span></div>
+      <div class="step"><span class="num">4</span><span>예전에 <b>중간정산</b>을 받았다면 체크하세요. 합쳐서 계산할 때와 비교해 드려요.</span></div>
+      <div class="step"><span class="num">5</span><span><b>IRP 연금 수령 기간</b>을 고르면 일시금과 비교한 절감액이 나와요.</span></div>
       <div class="tip">💡 회사가 퇴직소득 원천징수영수증에 적은 근속연수와 다를 수 있어요. 정확한 값은 영수증을 확인하세요.</div>
     </div>
   </details>
@@ -334,26 +336,41 @@ code,.hashrow .val {
   <div class="panel">
     <label>세전 퇴직금 (퇴직소득금액)</label>
     <div class="inputrow"><input type="number" id="sevInput" data-amt="won" value="100000000" step="1000000" min="0"><span class="unit">원</span></div>
-    <label>근속기간</label>
+    <label id="yLab">근속기간</label>
     <div class="fieldgrid">
       <div class="inputrow"><input type="number" id="yearsInput" value="10" min="0" max="50"><span class="unit">년</span></div>
       <div class="inputrow"><input type="number" id="monthsInput" value="0" min="0" max="11"><span class="unit">개월</span></div>
+    </div>
+    <label class="chkrow" style="font-size:14px;cursor:pointer"><input type="checkbox" id="midChk"> 예전에 퇴직금 중간정산을 받았어요</label>
+    <div id="midBox" hidden>
+      <label for="midAmt">중간정산으로 받은 금액 (세전)</label>
+      <div class="inputrow"><input type="number" id="midAmt" data-amt="won" value="50000000" step="1000000" min="0"><span class="unit">원</span></div>
+      <label>입사일부터 중간정산일까지 기간</label>
+      <div class="fieldgrid">
+        <div class="inputrow"><input type="number" id="midY" aria-label="중간정산 전 근속 년" value="10" min="0" max="50"><span class="unit">년</span></div>
+        <div class="inputrow"><input type="number" id="midM" aria-label="중간정산 전 근속 개월" value="0" min="0" max="11"><span class="unit">개월</span></div>
+      </div>
+      <label for="midTax">그때 낸 세금 (소득세와 지방소득세 합계)</label>
+      <div class="inputrow"><input type="number" id="midTax" data-amt="won" value="1000000" step="10000" min="0"><span class="unit">원</span></div>
+      <p style="font-size:13px;margin:6px 0 0;color:#46536b">중간정산 때 받은 퇴직소득 원천징수영수증에서 확인할 수 있어요. 처음 들어 있는 숫자는 예시예요.</p>
     </div>
     <label>IRP 연금 수령 기간 (비교용)</label>
     <select id="pensionSelect"><option value="10">10년 분할 수령</option><option value="15">15년 분할 수령</option><option value="20" selected>20년 분할 수령</option><option value="25">25년 분할 수령</option></select>
   </div>
 
   <div class="bigresult">
-    <div class="lbl">일시금으로 받을 때 예상 퇴직소득세 (지방소득세 포함)</div>
+    <div class="lbl" id="taxLbl">일시금으로 받을 때 예상 퇴직소득세 (지방소득세 포함)</div>
     <div class="val" id="taxVal">-</div>
     <div class="sub2" id="taxSub"></div>
   </div>
 
+  <div class="tip" id="midMsg" role="status" hidden></div>
+  <div class="detailtable" id="midTable"></div>
   <div class="detailtable" id="detailTable"></div>
   <div class="detailtable" id="pensionTable"></div>
 
   <div class="disclaimer">
-    ※ 퇴직소득세 산정 공식을 적용한 <b style="color:var(--text);">추정치</b>입니다. 2013년 이전 입사자의 경과규정, 임원 퇴직소득 한도, 비과세 퇴직소득 등은 반영하지 않습니다. 정확한 세액은 회사 원천징수영수증이나 홈택스에서 확인하세요. IRP 비교는 균등 분할·이연퇴직소득만 가정한 단순 비교이며, 세무 자문이 아닙니다.
+    ※ 퇴직소득세 산정 공식을 적용한 <b style="color:var(--text);">추정치</b>입니다. 임원 퇴직소득 한도, 비과세 퇴직소득 등은 반영하지 않습니다. 정확한 세액은 회사 원천징수영수증이나 홈택스에서 확인하세요. IRP 비교는 균등 분할·이연퇴직소득만 가정한 단순 비교이며, 세무 자문이 아닙니다.
   </div>
 
   <article class="article">
@@ -405,15 +422,33 @@ code,.hashrow .val {
     </ol>
     <p>이 결과는 공개된 퇴직소득세 시뮬레이션 사례(퇴직금 1억 원·근속 10년, 세금 4,262,500원)와 일치합니다.</p>
 
-    <h2>퇴직금·근속연수별 세금 비교</h2>
+    <h2>퇴직금 세금표: 3천만 원부터 5억 원까지</h2>
+    <p>지방소득세를 포함해 일시금으로 받을 때 내는 세금입니다. 근속 10년 1개월은 11년으로 계산하므로 표의 10년보다 조금 적습니다.</p>
     <div class="tblwrap"><table>
-      <tr><th>퇴직금</th><th>근속</th><th>퇴직소득세(지방세 포함)</th><th>실효세율</th><th>실수령</th></tr>
-      <tr><td>3,000만 원</td><td>5년</td><td>852,500원</td><td>2.84%</td><td>29,147,500원</td></tr><tr><td>5,000만 원</td><td>5년</td><td>2,358,125원</td><td>4.72%</td><td>47,641,875원</td></tr><tr><td>5,000만 원</td><td>10년</td><td>748,000원</td><td>1.50%</td><td>49,252,000원</td></tr><tr><td>10,000만 원</td><td>10년</td><td>4,262,500원</td><td>4.26%</td><td>95,737,500원</td></tr><tr><td>10,000만 원</td><td>20년</td><td>1,232,000원</td><td>1.23%</td><td>98,768,000원</td></tr><tr><td>20,000만 원</td><td>20년</td><td>7,727,500원</td><td>3.86%</td><td>192,272,500원</td></tr><tr><td>30,000만 원</td><td>25년</td><td>13,605,625원</td><td>4.54%</td><td>286,394,375원</td></tr>
+      <tr><th>퇴직금</th><th>근속 5년</th><th>근속 10년</th><th>근속 15년</th><th>근속 20년</th><th>근속 25년</th><th>근속 30년</th></tr>
+      <tr><td>3천만 원</td><td>852,500원</td><td>220,000원</td><td>0원</td><td>0원</td><td>0원</td><td>0원</td></tr>
+      <tr><td>5천만 원</td><td>2,358,125원</td><td>748,000원</td><td>330,000원</td><td>0원</td><td>0원</td><td>0원</td></tr>
+      <tr><td>1억 원</td><td>10,360,625원</td><td>4,262,500원</td><td>2,392,500원</td><td>1,232,000원</td><td>748,000원</td><td>264,000원</td></tr>
+      <tr><td>1억 5천만 원</td><td>22,123,750원</td><td>10,648,000원</td><td>5,981,250원</td><td>4,070,000원</td><td>2,282,500원</td><td>1,584,000원</td></tr>
+      <tr><td>2억 원</td><td>35,708,750원</td><td>19,662,500원</td><td>11,616,000원</td><td>7,727,500원</td><td>5,582,500원</td><td>3,795,000원</td></tr>
+      <tr><td>3억 원</td><td>63,919,167원</td><td>42,889,000원</td><td>28,435,000원</td><td>19,844,000원</td><td>13,605,625원</td><td>10,848,750원</td></tr>
+      <tr><td>5억 원</td><td>123,186,250원</td><td>97,808,333원</td><td>76,560,000원</td><td>58,382,500원</td><td>45,450,625원</td><td>35,574,000원</td></tr>
     </table></div>
     <p>같은 퇴직금 1억 원이라도 근속 10년이면 세금이 약 426만 원, 20년이면 약 123만 원으로 3분의 1 수준입니다. 퇴직 시점이 근속연수 공제 구간을 넘어가기 직전이라면 몇 달 차이로 세금이 달라질 수 있으니, 퇴직일을 정하기 전에 계산해보는 것이 좋습니다.</p>
 
+    <h2>중간정산을 받았다면 합쳐서 계산해 보세요</h2>
+    <p>중간정산을 받으면 근속연수를 <b>정산한 다음 날부터</b> 다시 셉니다. 20년을 다녔어도 10년 전에 정산했다면 10년만 일한 것으로 계산해 세금이 늘어납니다.</p>
+    <p>이때 중간정산 때 받은 <b>퇴직소득 원천징수영수증</b>을 회사에 내면 예전 퇴직금과 이번 퇴직금을 합치고 근속연수도 합쳐서 세금을 다시 계산합니다. 그 세금에서 예전에 낸 세금을 뺀 금액만 냅니다.</p>
+    <div class="tblwrap"><table>
+      <tr><th>중간정산 뒤 10년 더 근무</th><th>따로 계산</th><th>합쳐서 계산</th><th>차이</th></tr>
+      <tr><td style="white-space:normal;min-width:130px">이번 퇴직금 1억 8천만 원<br>예전 5천만 원(10년), 낸 세금 100만 원</td><td>15,427,500원</td><td>9,340,000원</td><td>6,087,500원 감소</td></tr>
+      <tr><td style="white-space:normal;min-width:130px">이번 퇴직금 6천만 원<br>예전 5천만 원(10년), 낸 세금 100만 원</td><td>1,375,000원</td><td>496,000원</td><td>879,000원 감소</td></tr>
+      <tr><td style="white-space:normal;min-width:130px">이번 퇴직금 3천만 원<br>예전 1억 원(10년), 낸 세금 100만 원</td><td>220,000원</td><td>1,750,000원</td><td>1,530,000원 증가</td></tr>
+    </table></div>
+    <p>희망퇴직 위로금처럼 이번에 받는 돈이 크면 합치는 편이 유리할 때가 많습니다. 반대로 예전에 큰돈을 받으면서 세금을 적게 냈다면 오히려 늘어날 수 있으니, <b>영수증을 내기 전에</b> 위 계산기에서 두 금액을 비교하세요. 이미 퇴직했다면 세금을 고쳐 달라고 청구할 수 있는지 세무서나 국세상담 126에 문의하세요.</p>
+
     <h2>일시금 vs IRP 연금 수령</h2>
-    <p>퇴직금을 IRP 계좌로 받으면 퇴직소득세를 당장 내지 않고 미루는 <b>과세이연</b>이 됩니다. 이후 연금으로 나눠 받을 때 이연된 퇴직소득세의 일부만 냅니다. 연금 실제 수령 1~10년차는 70%, 11~20년차는 60%, 21년차부터는 50%를 냅니다(2026년 1월 1일 신설로 안내되는 구간은 국세청 안내로 확인하세요).</p>
+    <p>퇴직금을 IRP 계좌로 받으면 퇴직소득세를 당장 내지 않고 미루는 <b>과세이연</b>이 됩니다. 이후 연금으로 나눠 받을 때 이연된 퇴직소득세의 일부만 냅니다. 연금 실제 수령 1~10년차는 70%, 11~20년차는 60%, 21년차부터는 50%를 냅니다(소득세법 제129조).</p>
     <div class="tblwrap"><table>
       <tr><th>예시: 퇴직금 1억 원·근속 10년</th><th>총 세금</th><th>절감</th></tr>
       <tr><td>일시금</td><td>4,262,500원</td><td>—</td></tr>
@@ -429,16 +464,16 @@ code,.hashrow .val {
 
     <h2>이 계산기가 반영하지 않는 것</h2>
     <ul>
-      <li><b>2013년 이전 입사자</b>: 2012년 12월 31일 이전 근속분에는 별도 경과규정이 있어 실제 세액과 차이가 날 수 있습니다.</li>
+      <li><b>2019년 이전에 퇴직한 경우</b>: 2016~2019년 퇴직자에게는 옛 방식을 섞는 별도 계산식이 있었습니다. 지금 퇴직한다면 2013년 전에 입사했어도 이 계산기의 방식이 전체 기간에 적용됩니다.</li>
       <li><b>임원 퇴직소득</b>: 일정 배수를 넘는 금액은 근로소득으로 과세되는 한도 규정이 있습니다.</li>
-      <li><b>중간정산 이력</b>: 중간정산을 받은 경우 근속연수와 퇴직소득이 따로 계산됩니다.</li>
+      <li><b>IRP에 남아 있는 중간정산금</b>: 세금을 미뤄 둔 금액이 있으면 합산할 때 계산이 달라집니다. 회사와 금융회사에 확인하세요.</li>
       <li><b>비과세 퇴직소득</b>과 이미 이연된 금액의 합산, 연금 수령 시 연금소득세 전환 후의 세부 원천징수</li>
     </ul>
 
     <h2>자주 묻는 질문</h2>
     <div class="faqitem"><div class="q">Q. 퇴직소득세는 연말정산에 합산되나요?</div><div class="a">아니요. 퇴직소득은 다른 소득과 합산하지 않는 분류과세라서 연말정산이나 종합소득세 신고에 포함되지 않습니다. 회사가 퇴직금 지급 시 원천징수하면 납세가 끝납니다.</div></div>
     <div class="faqitem"><div class="q">Q. 근속연수를 어떻게 세나요?</div><div class="a">입사일부터 퇴직일까지의 근속기간에서 1년 미만 단수는 1년으로 올려 계산합니다. 이 계산기는 입력한 년·개월을 합쳐 올림하므로, 정확한 근속연수는 회사의 퇴직소득 원천징수영수증을 기준으로 하세요.</div></div>
-    <div class="faqitem"><div class="q">Q. 회사가 뗀 금액이 계산 결과와 다릅니다.</div><div class="a">2013년 이전 입사 경과규정, 중간정산, 임원 한도, 퇴직금에 포함되는 항목 범위 차이가 흔한 원인입니다. 회사에 원천징수영수증과 산정 내역을 요청해 항목별로 비교해 보세요.</div></div>
+    <div class="faqitem"><div class="q">Q. 회사가 뗀 금액이 계산 결과와 다릅니다.</div><div class="a">중간정산 합산 여부, 근속연수 차이, 임원 한도, 퇴직금에 포함되는 항목 범위 차이가 흔한 원인입니다. 회사에 원천징수영수증과 산정 내역을 요청해 항목별로 비교해 보세요.</div></div>
     <div class="faqitem"><div class="q">Q. 입력한 정보가 저장되나요?</div><div class="a">아니요. 모든 계산은 브라우저 안에서만 이루어지며 어디로도 전송되지 않습니다.</div></div>
 
     <h2>함께 쓰면 좋은 계산기</h2>
@@ -452,7 +487,7 @@ code,.hashrow .val {
 
     <h2>근거 법령과 참고</h2>
     <ul class="refs">
-      <li>소득세법 제48조(퇴직소득공제), 제55조(세율), 제129조(원천징수세율)와 같은 법 시행령 관련 규정</li>
+      <li>소득세법 제48조(퇴직소득공제), 제55조(세율), 제129조(원천징수세율), 제148조(퇴직소득 세액정산)와 같은 법 시행령 제105조(근속연수), 제203조(세액정산) 등 관련 규정</li>
       <li>국세청 퇴직소득세 이연·연금 수령 안내, 고용노동부 퇴직연금 안내</li>
     </ul>
     <p style="font-size:11px;color:var(--sub);">세법은 개정될 수 있습니다. 오류를 발견하시면 <a href="contact.html" style="color:var(--accent);">문의하기</a>로 알려주세요.</p>
@@ -501,11 +536,24 @@ function pensionFactor(n){
   function won(n){return Math.round(n).toLocaleString()+'원';}
   function num(id){var v=parseFloat(el(id).value);return isNaN(v)||v<0?0:v;}
   function row(t,k,v,cls){var d=document.createElement('div');d.className='drow'+(cls?' '+cls:'');var a=document.createElement('span');a.className='k';a.textContent=k;var b=document.createElement('span');b.className='v';b.textContent=v;d.appendChild(a);d.appendChild(b);t.appendChild(d);}
+  function mid(sev,r,row){
+    var on=el('midChk').checked,m=el('midMsg'),b=el('midTable'),pa=num('midAmt'),pm=Math.round(num('midY'))*12+Math.round(num('midM')),pt=num('midTax');
+    b.innerHTML='';el('midBox').hidden=!on;m.hidden=!on;el('yLab').textContent=on?'근속기간 (중간정산 다음 날부터 퇴직일까지)':'근속기간';
+    el('taxLbl').textContent=on?'중간정산과 합치지 않을 때 퇴직소득세 (지방소득세 포함)':'일시금으로 받을 때 예상 퇴직소득세 (지방소득세 포함)';
+    if(!on)return r.total;
+    if(!pa||!pm){m.textContent='중간정산으로 받은 금액과 그때까지 일한 기간을 입력해 주세요.';return r.total;}
+    var cur=Math.round(num('yearsInput'))*12+Math.round(num('monthsInput')),ty=Math.max(1,Math.ceil((cur+pm)/12)),c=retTax(sev+pa,ty),due=Math.max(0,c.total-pt),d=Math.round(r.total)-Math.round(due);
+    row(b,'합친 퇴직금',won(sev+pa));row(b,'합친 근속연수',ty+'년');row(b,'합친 금액의 세금',won(c.total));row(b,'예전에 낸 세금','- '+won(pt));row(b,'합쳐서 계산할 때 낼 세금',won(due),'total');
+    m.innerHTML=d>0?'<b>합쳐서 계산하면 '+won(d)+' 적게 냅니다.</b> 퇴직금을 받기 전에 중간정산 때의 원천징수영수증을 회사에 내세요.':d<0?'<b>합치면 '+won(-d)+' 더 냅니다.</b> 이 조건에서는 따로 계산하는 편이 유리합니다.':'합쳐서 계산해도 세금이 같습니다.';
+    if(c.total<pt)m.innerHTML+=' 예전에 낸 세금이 더 많아 0원으로 표시했습니다. 돌려받을 수 있는지는 회사나 세무서에 확인하세요.';
+    return Math.min(r.total,due);
+  }
   function render(){
     var t=el('detailTable'),p=el('pensionTable');t.innerHTML='';p.innerHTML='';
     var sev=num('sevInput'), yrs=yearsFrom(num('yearsInput'),num('monthsInput'));
-    if(sev<=0){el('taxVal').textContent='-';el('taxSub').textContent='퇴직금을 입력해주세요';return;}
-    var r=retTax(sev,yrs);
+    if(sev<=0){el('taxVal').textContent='-';el('taxSub').textContent='퇴직금을 입력해주세요';el('midMsg').hidden=true;el('midTable').innerHTML='';return;}
+    var r=retTax(sev,yrs), best=r.total;
+    best=mid(sev,r,row);
     el('taxVal').textContent=won(r.total);
     el('taxSub').textContent='근속연수 '+yrs+'년 · 실효세율 '+(r.rate*100).toFixed(2)+'% · 실수령 '+won(r.net);
     row(t,'① 근속연수공제',won(r.sy));
@@ -517,12 +565,14 @@ function pensionFactor(n){
     row(t,'⑦ 산출세액 (⑥÷12×근속연수)',won(r.calc));
     row(t,'⑧ 지방소득세 (⑦×10%)',won(r.local));
     row(t,'총 퇴직소득세 (일시금)',won(r.total),'total');
-    var n=parseInt(el('pensionSelect').value,10), fct=pensionFactor(n), pt=r.total*fct;
+    var n=parseInt(el('pensionSelect').value,10), fct=pensionFactor(n), pt=best*fct;
     row(p,'IRP '+n+'년 분할 수령 시 총 세금',won(pt));
-    row(p,'일시금 대비 절감액 (이연·연금 수령 시)',won(r.total-pt),'total');
+    row(p,'일시금 대비 절감액 (이연·연금 수령 시)',won(best-pt),'total');
+    if(el('midChk').checked)row(p,'비교한 세금 (둘 중 적은 금액)',won(best));
     row(p,'적용 감면 비율 (연차 가중평균)',(fct*100).toFixed(1)+'%');
   }
-  ['sevInput','yearsInput','monthsInput'].forEach(function(id){el(id).addEventListener('input',render);});
+  el('midChk').addEventListener('change',render);
+  ['sevInput','yearsInput','monthsInput','midAmt','midY','midM','midTax'].forEach(function(id){el(id).addEventListener('input',render);});
   el('pensionSelect').addEventListener('change',render);
   render();
 })();
