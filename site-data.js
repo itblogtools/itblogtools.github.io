@@ -44,7 +44,7 @@ window.SITE = {
     {"id": "severance-tool", "name": "퇴직금 계산기", "cat": "cat-life", "words": "퇴사 퇴직 이직 평균임금", "rec": 1},
     {"id": "retirement-tax-tool", "name": "퇴직소득세 계산기", "cat": "cat-life", "words": "퇴직금 세금 irp 퇴사", "topic": ["resign"]},
     {"id": "unemployment-tool", "name": "실업급여 모의계산기", "cat": "cat-life", "words": "구직급여 퇴사 해고 권고사직", "rec": 1},
-    {"id": "pension-tool", "name": "국민연금 예상수령액", "cat": "cat-life", "words": "노후 노령연금 조기수령"},
+    {"id": "pension-tool", "name": "국민연금 예상연금액", "cat": "cat-life", "words": "예상수령액 노후 노령연금 조기수령 추납 추후납부 임의계속가입 크레딧"},
     {"id": "loan-tool", "name": "대출이자·상환금 계산기", "cat": "cat-life", "words": "주담대 원리금 이자 은행 신용대출", "rec": 1},
     {"id": "cartax-tool", "name": "자동차 취득세 계산기", "cat": "cat-life", "words": "차 등록세 전기차 중고차"},
     {"id": "inheritance-tax-tool", "name": "상속세·증여세 계산기", "cat": "cat-life", "words": "상속 증여 세금 유산 자녀"},

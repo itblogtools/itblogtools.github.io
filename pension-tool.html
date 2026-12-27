@@ -5,13 +5,13 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="description" content="가입 시작·종료 연도와 평균 월소득으로 국민연금 예상 월 수령액을 계산합니다. 가입 시기별 비례상수, 2026년 A값(3,193,511원), 소득대체율 43%, 조기·연기 수령과 손익분기 나이까지 반영한 간이 계산기입니다.">
+<meta name="description" content="출생연도와 가입 기간, 월소득으로 국민연금 예상연금액을 계산합니다. 추후납부나 60세 이후 계속 가입으로 얼마나 늘어나는지, 일찍 또는 늦게 받을 때 얼마가 되는지도 비교할 수 있습니다.">
 <link rel="canonical" href="https://itblogtools.github.io/pension-tool.html">
-<meta property="og:title" content="국민연금 예상수령액 계산기 (2026년 연금개혁 반영)">
+<meta property="og:title" content="국민연금 예상연금액 계산기 – 추납, 조기·연기 수령 비교">
 <meta property="og:description" content="A값·본인 소득·가입 시기별 비례상수로 계산하는 예상 월 연금액과 조기·연기 수령 비교">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itblogtools.github.io/pension-tool.html">
-<title>국민연금 예상수령액 계산기 – 2026년 연금개혁·A값 반영, 조기·연기 수령 비교</title>
+<title>국민연금 예상연금액 계산기 – 예상수령액, 추납·조기·연기 수령 비교</title>
 <style>
   :root{
     --bg:#0d1117; --panel:#151b23; --line:#2b3440; --text:#e6edf3; --sub:#7d8590;
@@ -305,6 +305,7 @@ code,.hashrow .val {
 }
 </style>
 <link rel="stylesheet" href="readability.css">
+<style>.article h3{font-size:16px;margin:18px 0 6px}#addMode{width:100%;min-height:46px;padding:10px 12px;font-size:15px;font-family:inherit}#addTable{margin-top:10px}.wraptbl table{min-width:0!important;width:100%!important}.wraptbl td,.wraptbl th{white-space:normal!important;padding:9px 8px!important}</style>
 </head>
 <body>
 <nav class="sitenav">
@@ -315,9 +316,9 @@ code,.hashrow .val {
 </nav>
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> pension-calc --run</div>
-  <h1>국민연금 예상수령액 계산기</h1>
-  <p class="desc">출생연도, 가입 기간, 평균 월소득을 입력하면 국민연금 노령연금의 예상 월 수령액을 계산해드려요. 가입 시기별 비례상수와 전체 가입자 평균소득(A값)을 반영합니다.</p>
-  <p class="meta">최종 업데이트 2026-12-26 · 국민연금법 기준 · 작성/관리: IT 도구모음 운영자</p>
+  <h1>국민연금 예상연금액 계산기</h1>
+  <p class="desc">출생연도, 가입 기간, 평균 월소득을 입력하면 국민연금 노령연금의 예상 월 수령액을 계산해드려요. 가입 시기별 비례상수와 전체 가입자 평균소득(A값)을 반영하고, 보험료를 더 내면 얼마나 늘어나는지도 보여드려요.</p>
+  <p class="meta">최종 업데이트 2026-12-27 · 국민연금법 기준 · 작성/관리: IT 도구모음 운영자</p>
   <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="2027-07-01" data-next-note="국민연금 기준소득월액 상·하한이 7월에 조정됩니다." data-watch="2027년 A값은 아직 고시 전이라 2026년 A값(3,193,511원)으로 계산합니다." style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">2026년 A값 3,193,511원 · 소득대체율 43%(2026.1.1 이후 가입기간에만 적용, 이전 기간은 당시 비례상수) · 기준소득월액 상한 659만원·하한 41만원(2026.7~). 현재가치 기준 간이 추정이며 물가·A값 변동은 반영하지 않습니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
   <details class="guide">
@@ -327,6 +328,7 @@ code,.hashrow .val {
       <div class="step"><span class="num">2</span><span><b>가입 시작 연도</b>와 <b>가입 종료 연도</b>(보험료를 마지막으로 내는 해, 보통 만 59세가 되는 해)를 입력하세요. 중간에 못 낸 기간은 <b>공백 기간</b>에 넣어요.</span></div>
       <div class="step"><span class="num">3</span><span><b>평균 월소득</b>은 가입 기간 동안 받은 월 소득의 평균을 <b>현재 가치로 환산해서</b> 넣어주세요. 잘 모르겠다면 지금 월급을 넣어보세요.</span></div>
       <div class="step"><span class="num">4</span><span><b>수급 시작 나이</b>를 바꿔서 조기·연기 수령 시 월 연금과 손익분기 나이를 비교해보세요.</span></div>
+      <div class="step"><span class="num">5</span><span><b>보험료를 더 내면</b> 칸에서 추후납부나 60세 이후 계속 가입으로 늘어나는 금액을 확인하세요.</span></div>
       <div class="tip">💡 이 결과는 간이 추정이에요. 정확한 금액은 국민연금공단 "내 곁에 국민연금"에서 내 가입 이력 기준으로 확인할 수 있어요.</div>
     </div>
   </details>
@@ -356,15 +358,28 @@ code,.hashrow .val {
 
   <div class="tblwrap"><table id="ageTable"></table></div>
 
+  <div class="panel" id="addBox">
+    <h2 style="font-size:17px;margin:0 0 6px">보험료를 더 내면 얼마나 늘어날까</h2>
+    <label for="addMode">기간을 늘리는 방법</label>
+    <select id="addMode"><option value="back">추후납부 (못 낸 기간 채우기)</option><option value="late">임의계속가입 (60세 이후 더 내기)</option></select>
+    <div class="fieldgrid">
+      <div><label for="addMonths">더 낼 개월 수</label><div class="inputrow"><input type="number" id="addMonths" value="12" min="1" max="119"><span class="unit">개월</span></div></div>
+      <div><label for="addIncome">보험료를 계산할 월소득</label><div class="inputrow"><input type="number" id="addIncome" data-amt="won" value="3500000" step="100000" min="0"><span class="unit">원</span></div></div>
+    </div>
+    <div class="tip" id="addMsg" role="status"></div>
+    <div class="detailtable" id="addTable"></div>
+    <p style="font-size:13px;margin:8px 0 0;color:#46536b">보험료는 본인이 전부 내는 것으로 계산해요. 추후납부는 신청할 수 있는 기간이 정해져 있으니 공단(1355)에 먼저 확인하세요.</p>
+  </div>
+
   <div class="disclaimer">
-    ※ 현재의 A값(2026년 3,193,511원)과 현재 가치 소득을 기준으로 한 <b style="color:var(--text);">간이 추정</b>입니다. 실제 연금은 수급 시점의 A값·재평가율, 크레딧(군복무·출산), 추후납부·반납, 부양가족연금, 소득활동에 따른 감액 등에 따라 달라집니다. 법률·노후설계 자문이 아닙니다.
+    ※ 현재의 A값(2026년 3,193,511원)과 현재 가치 소득을 기준으로 한 <b style="color:var(--text);">간이 추정</b>입니다. 실제 연금은 수급 시점의 A값·재평가율, 크레딧(군복무·출산), 반납, 부양가족연금, 소득활동에 따른 감액 등에 따라 달라집니다. 법률·노후설계 자문이 아닙니다.
   </div>
 
   <article class="article">
 
     <h2>나중에 국민연금은 얼마나 받게 될까? 가장 흔한 오해부터</h2>
     <p>월급에서 매달 빠지는 국민연금을 보면 "이걸 나중에 얼마나 돌려받지?" 하는 생각이 들죠. 그래서 낸 돈을 계산해서 비교해 보는 분이 많은데, 국민연금은 <b>내가 낸 만큼 받는 구조가 아닙니다.</b> 전체 가입자의 평균소득(A값)과 내 평균소득(B값)을 절반씩 섞어서 계산하기 때문에, 소득이 낮을수록 낸 돈 대비 받는 비율이 높고 소득이 높을수록 낮아져요. 2026년 A값은 3,193,511원이고 매년 1월에 바뀝니다.</p>
-    <div class="formula">기본연금액(월) = Σ [각 가입 연도의 비례상수 ÷ 20] × (A값 + 내 평균소득 B값) ÷ 12</div>
+    <div class="formula">기본연금액(월) = Σ [각 가입 연도의 비례상수 ÷ 20] × (A값 + 내 평균소득 B값) ÷ 12<br>1998년까지 가입한 기간은 B값의 75%만 넣어 계산</div>
     <p>식이 복잡해 보이지만 결국 연금액을 바꾸는 건 세 가지뿐이에요.</p>
     <ul>
       <li><b>얼마나 오래 냈는가</b>: 연금액은 가입 기간에 거의 정비례합니다.</li>
@@ -387,7 +402,7 @@ code,.hashrow .val {
     <h2>가입 시기가 연금을 바꾸는 이유: 비례상수표</h2>
     <div class="tblwrap"><table>
       <tr><th>가입 시기</th><th>비례상수</th><th>40년 가입 시 소득대체율</th></tr>
-      <tr><td>1988~1998년</td><td>2.4</td><td>70%</td></tr>
+      <tr><td>1988~1998년</td><td>2.4 (내 소득은 75%만 반영)</td><td>70%</td></tr>
       <tr><td>1999~2007년</td><td>1.8</td><td>60%</td></tr>
       <tr><td>2008년</td><td>1.5</td><td>50%</td></tr>
       <tr><td>2009~2025년</td><td>매년 0.015씩 감소 (2025년 1.245)</td><td>매년 0.5%p 감소 (2025년 41.5%)</td></tr>
@@ -396,22 +411,34 @@ code,.hashrow .val {
     <p>예를 들어 2026년에 50세인 가입자는 2026년부터 59세까지 10년 동안만 43%가 적용되고, 그 이전 기간은 당시 비례상수로 계산됩니다. 이 계산기는 가입 기간을 연도별로 나누어 각 연도의 비례상수를 합산해요.</p>
 
     <h2>내 소득과 가입기간이 달라지면</h2>
-    <p>40년 가입, 2026년 이후 기준으로 소득만 바꿔 보면 이렇습니다.</p>
+    <p>2026년 이후 기준(1.29)으로만 가입했다고 가정한 월 연금입니다. 2025년 이전 가입 기간이 있으면 이보다 조금 많아질 수 있어요.</p>
     <div class="tblwrap"><table>
-      <tr><th>내 평균소득</th><th>월 기본연금액</th><th>내 소득 대비</th></tr>
-      <tr><td>150만 원</td><td>1,009,105원</td><td>67.3%</td></tr>
-      <tr><td>350만 원</td><td>1,439,105원</td><td>41.1%</td></tr>
-      <tr><td>600만 원</td><td>1,976,605원</td><td>32.9%</td></tr>
+      <tr><th>가입 기간</th><th>월소득 200만 원</th><th>300만 원</th><th>400만 원</th><th>600만 원</th></tr>
+      <tr><td>10년</td><td>279,151원</td><td>332,901원</td><td>386,651원</td><td>494,151원</td></tr>
+      <tr><td>20년</td><td>558,302원</td><td>665,802원</td><td>773,302원</td><td>988,302원</td></tr>
+      <tr><td>30년</td><td>837,454원</td><td>998,704원</td><td>1,159,954원</td><td>1,482,454원</td></tr>
+      <tr><td>40년</td><td>1,116,605원</td><td>1,331,605원</td><td>1,546,605원</td><td>1,976,605원</td></tr>
     </table></div>
-    <p>소득이 150만 원에서 600만 원으로 4배가 돼도 연금은 100만 원에서 198만 원으로 약 2배만 늘어요. 가입 기간은 평균소득 350만 원, 2026년 이후 기준으로 이렇게 달라집니다.</p>
-    <div class="tblwrap"><table>
-      <tr><th>가입 기간</th><th>월 기본연금액</th></tr>
-      <tr><td>10년</td><td>359,776원</td></tr>
-      <tr><td>20년</td><td>719,552원</td></tr>
-      <tr><td>30년</td><td>1,079,329원</td></tr>
-      <tr><td>40년</td><td>1,439,105원</td></tr>
-    </table></div>
+    <p>월소득이 200만 원에서 600만 원으로 3배가 돼도 연금은 1.8배 정도만 늘어요. <b>매달 100만 원</b>을 받으려면 월소득 200만 원은 약 36년, 300만 원은 약 30년, 400만 원은 약 26년을 내야 합니다.</p>
     <p>가입 기간이 10년(120개월)에 못 미치면 노령연금이 아니라 낸 보험료에 이자를 더한 반환일시금으로 정산됩니다. 그래서 10년을 채우는 게 첫 번째 목표예요.</p>
+
+    <h2>국민연금 예상액을 늘리는 세 가지 방법</h2>
+    <h3>1. 못 낸 기간 채우기 (추후납부)</h3>
+    <p>실직이나 휴직으로 보험료를 내지 못한 기간을 나중에 채우는 방법입니다. 최대 119개월까지 가능하고, 보험료를 한 번이라도 낸 뒤에 생긴 공백이어야 하는 등 조건이 있어요. 위 1985년생 예시에서 월소득 350만 원으로 12개월을 채우면 2027년 보험료율 10% 기준으로 420만 원을 내고 매달 35,978원을 더 받습니다. 연금을 받기 시작하고 약 9년 9개월이면 낸 돈을 회수해요.</p>
+    <p>보험료율은 2033년 13%가 될 때까지 매년 0.5%p씩 오릅니다. 추후납부는 <b>실제로 내는 달의 요율</b>로 계산하니, 채울 생각이라면 늦출수록 보험료가 늘어납니다.</p>
+    <h3>2. 60세 이후에도 계속 내기 (임의계속가입)</h3>
+    <p>60세가 됐는데 10년을 못 채웠다면 65세가 되기 전까지 신청해서 더 낼 수 있어요. 예를 들어 9년을 낸 1967년생이 월소득 250만 원 기준으로 1년을 더 내면, 약 300만 원을 내고 매달 약 30만 7천 원을 평생 받는 자격이 생깁니다.</p>
+    <h3>3. 군 복무와 출산 기간 인정받기 (크레딧)</h3>
+    <div class="tblwrap wraptbl"><table>
+      <tr><th>구분</th><th>더해 주는 기간</th><th>늘어나는 월 연금</th></tr>
+      <tr><td>2025년까지 전역 (2008년 이후 입대)</td><td>6개월</td><td>약 12,870원</td></tr>
+      <tr><td>2026년에 전역</td><td>복무 기간, 최대 12개월</td><td>12개월이면 약 25,750원</td></tr>
+      <tr><td>2027년부터 전역</td><td>복무 기간 전부</td><td>18개월이면 약 38,620원</td></tr>
+      <tr><td>2026년부터 첫째 출산</td><td>12개월</td><td>약 34,330원</td></tr>
+      <tr><td>2027년부터 둘째 출산</td><td>15개월</td><td>약 42,910원</td></tr>
+      <tr><td>셋째부터</td><td>한 명마다 18개월</td><td>약 51,500원</td></tr>
+    </table></div>
+    <p>2025년까지 첫째를 낳았다면 첫째 몫은 없고 둘째부터 인정됩니다. 늘어나는 금액은 2026년 A값과 비례상수 1.29로 계산했어요. 크레딧은 노령연금을 받을 자격이 생길 때 더해지며, 위 계산기 결과에는 들어 있지 않습니다.</p>
 
     <h2>몇 살부터 받는 게 나을까</h2>
     <div class="tblwrap"><table>
@@ -433,7 +460,7 @@ code,.hashrow .val {
       <tr><td>69세</td><td>+28.8%</td><td>1,660,667</td><td>82.9세</td></tr>
       <tr><td>70세</td><td>+36.0%</td><td>1,753,499</td><td>83.9세</td></tr>
     </table></div>
-    <p>손익분기는 물가 연동과 기대수명을 단순화한 계산이라 참고용입니다. 또 연금을 받으면서 일을 하면 소득 기준을 확인해야 하는데, 두 연금의 기준이 달라요. 정상 나이에 받는 노령연금은 월평균 소득이 A값에 200만 원을 더한 금액(2026년 약 519만 원)을 넘을 때 최대 5년간, 최대 50%까지 감액될 수 있습니다. 조기노령연금은 A값(2026년 약 319만 원)을 넘는 소득이 있으면 지급이 정지될 수 있어요. 조기·연기 선택은 평생 월 수령액이 바뀌는 결정이라 신중해야 합니다.</p>
+    <p>손익분기는 물가 연동과 기대수명을 단순화한 계산이라 참고용입니다. 또 연금을 받으면서 일을 하면 소득 기준을 확인해야 하는데, 두 연금의 기준이 달라요. 정상 나이에 받는 노령연금은 월평균 소득이 A값에 200만 원을 더한 금액(2026년 약 519만 원)을 넘을 때 최대 5년간, 최대 50%까지 감액될 수 있습니다. 여기서 소득은 공제를 뺀 금액이라 월급으로는 약 632만 원입니다. 구간별로 깎이는 금액은 <a href="guide-pension-timing.html">연금 받는 나이를 비교한 글</a>에 정리했어요. 조기노령연금은 A값(2026년 약 319만 원)을 넘는 소득이 있으면 지급이 정지될 수 있어요. 조기·연기 선택은 평생 월 수령액이 바뀌는 결정이라 신중해야 합니다.</p>
 
     <div class="callout"><b>내 가입 기록은 어디서 보나요?</b><br>이 계산기는 간이 추정이라 실제 금액과 다를 수 있어요. 국민연금공단의 "내 곁에 국민연금" 노후준비서비스에서 내 가입 이력과 소득을 기준으로 한 예상 연금을 확인할 수 있습니다. 계산 결과와 함께 비교해 보면 어디서 차이가 나는지 감이 잡혀요.</div>
 
@@ -441,15 +468,15 @@ code,.hashrow .val {
     <div class="faqitem"><div class="q">Q. 소득대체율 43%면 내 월급의 43%를 받는 건가요?</div><div class="a">아니에요. 43%는 평균소득자가 40년 가입하고 2026년 이후 기준이 적용될 때의 이론값입니다. 가입 기간이 짧거나 일부 기간이 이전 비례상수로 계산되면 비율이 달라지고, 소득이 낮은 사람은 비율이 더 높게 나와요.</div></div>
     <div class="faqitem"><div class="q">Q. 프리랜서나 자영업자도 가입하나요?</div><div class="a">소득이 있으면 보통 지역가입자로 가입 대상이 됩니다. 직장가입자는 회사와 보험료를 반반 내고, 지역가입자는 본인이 전액 부담해요. 정확한 가입 대상은 공단에 확인하세요.</div></div>
     <div class="faqitem"><div class="q">Q. 배우자가 전업주부인데 연금을 받을 수 있나요?</div><div class="a">소득이 없는 배우자도 본인이 원하면 임의가입으로 가입할 수 있어요. 임의가입 기간이 쌓이면 본인 명의 노령연금을 받을 수 있습니다.</div></div>
-    <div class="faqitem"><div class="q">Q. 10년을 못 채우면 아무것도 못 받나요?</div><div class="a">연금 형태로는 받기 어렵고 보통 반환일시금(낸 보험료와 이자)을 받게 됩니다. 중간에 못 낸 기간을 추후 납부로 채우는 제도도 있으니 공단에서 조건을 확인해 보세요.</div></div>
-    <div class="faqitem"><div class="q">Q. 군대 다녀온 기간도 가입 기간으로 쳐주나요?</div><div class="a">군복무나 출산처럼 가입 기간을 늘려주는 크레딧 제도가 있어요. 다만 인정되는 기간과 조건이 개정으로 계속 바뀌어서, 해당된다면 공단 안내로 확인하세요. 이 계산기는 크레딧을 반영하지 않습니다.</div></div>
+    <div class="faqitem"><div class="q">Q. 10년을 못 채우면 아무것도 못 받나요?</div><div class="a">연금 형태로는 받기 어렵고 보통 반환일시금(낸 보험료와 이자)을 받게 됩니다. 못 낸 기간을 추후납부로 채우거나 60세 이후에 계속 가입해서 10년을 만들 수 있으니, 위의 "보험료를 더 내면" 칸에서 먼저 계산해 보세요.</div></div>
+    <div class="faqitem"><div class="q">Q. 군대 다녀온 기간도 가입 기간으로 쳐주나요?</div><div class="a">2008년 이후 입대했다면 인정됩니다. 전역한 때에 따라 6개월, 최대 12개월, 복무 기간 전부로 달라요(위 표 참고). 이 계산기는 크레딧을 반영하지 않습니다.</div></div>
     <div class="faqitem"><div class="q">Q. 연금 받으면서 일하면 어떻게 되나요?</div><div class="a">일정 소득을 넘으면 연금이 감액될 수 있어요(위 설명 참고). 일할 계획이 있다면 수급 시작 나이를 정할 때 함께 고려하세요.</div></div>
     
 
     <h2>이 계산기가 반영하지 않는 것</h2>
     <ul>
       <li><b>물가상승과 A값 변동</b>: 연금은 수급 시점에 A값과 재평가율로 조정되고 매년 물가에 연동됩니다. 이 계산기는 현재 가치 금액을 보여줘요.</li>
-      <li><b>크레딧, 추후납부·반납, 임의계속가입</b>, 부양가족연금과 장애·유족연금</li>
+      <li><b>크레딧, 반환일시금 반납</b>, 부양가족연금과 장애·유족연금</li>
       <li><b>월별 소득 변화</b>: 실제 B값은 가입 기간 월별 소득을 현재 가치로 재평가한 평균입니다.</li>
     </ul>
 
@@ -464,7 +491,7 @@ code,.hashrow .val {
 
     <h2>근거와 참고</h2>
     <ul class="refs">
-      <li>국민연금법(기본연금액, 노령연금, 조기노령연금, 연기연금 규정)과 2025년 개정 국민연금법(2026년 1월 시행)</li>
+      <li><a href="https://www.law.go.kr/법령/국민연금법" target="_blank" rel="noopener">국민연금법</a> 제13조(임의계속가입), 제18조·제19조(크레딧), 제51조(기본연금액), 제61조~제63조의2(노령연금과 감액), 제92조(추후납부), 2025년 4월과 2026년 10월 개정 부칙</li>
       <li>국민연금공단 안내(A값, 기준소득월액 상·하한, 수급 개시 연령). 정확한 예상 연금은 "내 곁에 국민연금" 노후준비서비스에서 확인하세요.</li>
     </ul>
     <p style="font-size:12.5px;color:var(--sub);">요율과 A값은 매년 바뀝니다. 오류를 발견하시면 <a href="contact.html" style="color:var(--accent);">문의하기</a>로 알려주세요.</p>
@@ -480,6 +507,8 @@ function coef(y){
   if (y<=2025) return 1.5-0.015*(y-2008);
   return 1.29;
 }
+function bWeight(y){ return y<=1998?0.75:1; }
+function premiumRate(y){ return Math.min(0.13,0.095+0.005*Math.max(0,y-2026)); }
 function legalAge(b){
   if (b<=1952) return 60; if (b<=1956) return 61; if (b<=1960) return 62;
   if (b<=1964) return 63; if (b<=1968) return 64; return 65;
@@ -494,18 +523,18 @@ function pensionCalc(o){
   var years=endY-startY+1;
   var res={ok:false,years:years,startY:startY,endY:endY,legal:legalAge(birth)};
   if (years<=0) return res;
-  var seg=[{k:'~1998',c:2.4,n:0},{k:'1999~2007',c:1.8,n:0},{k:'2008~2025',c:0,n:0,sum:0},{k:'2026~',c:1.29,n:0}], sum=0;
+  var seg=[{k:'~1998',c:2.4,n:0},{k:'1999~2007',c:1.8,n:0},{k:'2008~2025',c:0,n:0,sum:0},{k:'2026~',c:1.29,n:0}], sum=0, wsum=0;
   for (var y=startY;y<=endY;y++){
-    var c=coef(y); sum+=c;
+    var c=coef(y); sum+=c; wsum+=c*bWeight(y);
     if (y<=1998) seg[0].n++; else if (y<=2007) seg[1].n++; else if (y<=2025){seg[2].n++;seg[2].sum+=c;} else seg[3].n++;
   }
   seg[2].c = seg[2].n? seg[2].sum/seg[2].n : 0;
   var scale = gap>=years?0:(years-gap)/years;
   var effYears=years*scale;
   var B=Math.min(Math.max(o.B,410000),6590000);
-  var base=(A_VALUE+B)/12*(sum*scale/20);
+  var base=(A_VALUE*sum+B*wsum)*scale/240;
   res.ok = effYears>=10;
-  res.effYears=effYears; res.seg=seg; res.sum=sum*scale; res.B=B; res.Bcapped=o.B>6590000; res.base=base;
+  res.effYears=effYears; res.seg=seg; res.sum=sum*scale; res.wsum=wsum*scale; res.B=B; res.Bcapped=o.B>6590000; res.base=base;
   var shift=(o.claimAge==null?res.legal:o.claimAge)-res.legal;
   res.shift=shift; res.factor=adjFactor(shift); res.monthly=base*res.factor;
   res.ratio=res.monthly/B;
@@ -519,6 +548,16 @@ function pensionCalc(o){
   return res;
 }
 
+
+// 가입 기간을 더할 때: 새 기간은 1.29로 계산하고 평균소득을 다시 구한다
+function addPeriod(r,birth,mode,months,income,nowY){
+  var I=Math.min(Math.max(income,410000),6590000), start=mode==='late'?Math.max(nowY,birth+60):nowY;
+  var max=mode==='late'?Math.max(0,Math.min(60,(birth+65-start)*12)):119, m=Math.max(0,Math.min(max,Math.floor(months))), n=m/12, cost=0;
+  for (var i=0;i<m;i++) cost+=I*premiumRate(mode==='late'?start+Math.floor(i/12):nowY);
+  var P=r.effYears, B2=(P+n)>0?(r.B*P+I*n)/(P+n):I;
+  var base=(A_VALUE*(r.sum+1.29*n)+B2*(r.wsum+1.29*n))/240;
+  return {months:m,max:max,cost:cost,years:P+n,ok:P+n>=10,monthly:base*r.factor,start:start,rate:premiumRate(start)};
+}
 
 (function(){
   var el=function(id){return document.getElementById(id);};
@@ -534,16 +573,33 @@ function pensionCalc(o){
     sel.value=legal+(prev||0);
   }
   function row(t,k,v,cls){var d=document.createElement('div');d.className='drow'+(cls?' '+cls:'');var a=document.createElement('span');a.className='k';a.textContent=k;var b=document.createElement('span');b.className='v';b.textContent=v;d.appendChild(a);d.appendChild(b);t.appendChild(d);}
+  function addView(r,birth,row){
+    var t=el('addTable'),m=el('addMsg'),mode=el('addMode').value,want=num('addMonths'),a=addPeriod(r,birth,mode,want,num('addIncome'),Math.max(2026,new Date().getFullYear()));
+    t.innerHTML='';
+    if(!a.max){m.textContent='60세 이후 계속 가입은 65세가 되기 전까지만 신청할 수 있어요.';return;}
+    if(!a.months){m.textContent='더 낼 개월 수를 입력해 주세요.';return;}
+    var cut=want>a.max?' 최대 '+a.max+'개월까지만 계산했어요.':'';
+    row(t,'더 낼 보험료 합계 ('+a.months+'개월)',won(a.cost));
+    row(t,'적용 보험료율 ('+a.start+'년)',(a.rate*100).toFixed(1)+'%');
+    row(t,'늘어난 가입 기간',a.years.toFixed(1)+'년');
+    if(!a.ok){m.textContent='아직 10년이 안 돼요. '+Math.ceil(120-a.years*12-1e-9)+'개월을 더 채워야 매달 연금을 받을 수 있어요.'+cut;return;}
+    row(t,'기간을 늘린 뒤 월 연금',won(a.monthly),'total');
+    if(!r.ok){m.innerHTML='<b>10년을 채워 매달 약 '+won(a.monthly)+'을 받을 수 있어요.</b> 대신 한 번에 돌려받는 반환일시금은 받지 않습니다.'+cut;return;}
+    var up=a.monthly-r.monthly,mo=Math.ceil(a.cost/up);
+    m.innerHTML=up>0?'<b>매달 약 '+won(up)+' 늘어나요.</b> 더 낸 보험료는 연금을 받기 시작하고 약 '+Math.floor(mo/12)+'년 '+(mo%12)+'개월이면 회수합니다.'+cut:'이 조건에서는 월 연금이 늘지 않아요.'+cut;
+  }
   function render(){
     var birth=Math.round(num('birthInput'));
     var t=el('detailTable');t.innerHTML='';
     var tb=el('ageTable');tb.innerHTML='';
     if(!(birth>=1940&&birth<=2010)){el('monthlyVal').textContent='-';el('monthlySub').textContent='출생연도를 확인해주세요';return;}
     var r=pensionCalc({birth:birth,startY:Math.round(num('startInput')),endY:Math.round(num('endInput')),gap:num('gapInput'),B:num('incomeInput'),claimAge:parseInt(el('claimSelect').value,10)});
-    if(r.years<=0){el('monthlyVal').textContent='-';el('monthlySub').textContent='가입 기간을 확인해주세요 (시작 연도가 종료 연도보다 앞서야 해요)';return;}
+    el('addTable').innerHTML='';
+    if(r.years<=0){el('addMsg').textContent='가입 기간을 먼저 입력해 주세요.';el('monthlyVal').textContent='-';el('monthlySub').textContent='가입 기간을 확인해주세요 (시작 연도가 종료 연도보다 앞서야 해요)';return;}
+    var ad=addView(r,birth,row);
     if(!r.ok){
       el('monthlyVal').textContent='노령연금 대상 아님';
-      el('monthlySub').textContent='실제 가입 기간 '+r.effYears.toFixed(1)+'년 — 10년(120개월) 미만이면 연금 대신 반환일시금으로 정산돼요.';
+      el('monthlySub').textContent='실제 가입 기간 '+r.effYears.toFixed(1)+'년으로 10년(120개월)이 안 돼요. 아래에서 기간을 더 채우면 얼마가 되는지 확인해 보세요.';
       row(t,'가입 기간 (공백 제외)',r.effYears.toFixed(1)+'년');
       return;
     }
@@ -553,6 +609,7 @@ function pensionCalc(o){
     r.seg.forEach(function(s){ if(s.n>0) row(t,s.k+' ('+s.n+'년)','비례상수 '+s.c.toFixed(3)); });
     row(t,'A값 (전체 가입자 평균소득, 2026)',won(A_VALUE));
     row(t,'B값 (내 평균소득'+(r.Bcapped?', 상한 659만원 적용':'')+')',won(r.B));
+    if(r.startY<=1998) row(t,'1998년까지 가입한 기간','B값의 75%만 반영');
     row(t,'월 기본연금액 (정상 나이 '+r.legal+'세)',won(r.base));
     if(r.shift!==0) row(t,(r.shift<0?'조기수령 감액 ':'연기수령 가산 ')+Math.abs((r.factor-1)*100).toFixed(1)+'%',(r.monthly-r.base>=0?'+':'−')+won(Math.abs(r.monthly-r.base)));
     row(t,'예상 월 연금',won(r.monthly),'total');
@@ -566,6 +623,8 @@ function pensionCalc(o){
     render();
   });
   ['startInput','endInput','gapInput','incomeInput'].forEach(function(id){el(id).addEventListener('input',render);});
+  ['addMonths','addIncome'].forEach(function(id){el(id).addEventListener('input',render);});
+  el('addMode').addEventListener('change',render);
   el('claimSelect').addEventListener('change',render);
   buildSelect(1985,0);
   render();
