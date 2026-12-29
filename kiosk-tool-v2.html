@@ -125,6 +125,16 @@
   footer{color:var(--sub);font-size:11px;text-align:center;padding:20px 0 4px;border-top:1px dashed var(--line);margin-top:10px;}
   footer a{color:var(--sub);text-decoration:underline;} footer a:hover{color:var(--accent);}
   footer .links{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+  @media (max-width:460px){.infosection th,.infosection td{padding:8px 6px;font-size:13px !important;}}
+  .infosection caption{text-align:left;font-size:12px;color:var(--sub);padding-bottom:6px;}
+  .infosection ol{padding-left:20px;margin:0 0 10px;}
+  .infosection ol li{font-size:13px;line-height:1.85;margin-bottom:6px;}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
+  @media (max-width:460px){.related{grid-template-columns:1fr;}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
+  .related a span{display:block;color:var(--sub);font-size:12px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -325,7 +335,7 @@ code,.hashrow .val {
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
     <div class="body">
-      <div class="step"><span class="num">1</span><span>연습할 <b>상황(영화·기차·병원·카페)</b>을 고르고 '연습 시작'을 누르세요. 미션이 하나 정해져요.</span></div>
+      <div class="step"><span class="num">1</span><span>연습할 <b>상황(영화·기차·버스·병원·카페·교통카드·은행)</b>을 고르고 '연습 시작'을 누르세요. 미션이 하나 정해져요.</span></div>
       <div class="step"><span class="num">2</span><span>키오스크 화면의 <b>단계 표시줄</b>을 보며 누르세요. 미션에 <b>할인쿠폰·적립·보험 확인</b>이 나오면 그 단계에서 맞게 골라야 해요.</span></div>
       <div class="step"><span class="num">3</span><span>잘못 눌렀다면 아래 <b>이전·처음으로</b> 버튼을, 모르겠다면 <b>직원 호출</b>을 눌러보세요.</span></div>
       <div class="step"><span class="num">4</span><span>실제 기계처럼 <b>조작이 없으면 40초 뒤 처음 화면으로</b> 돌아가요. 결제까지 마치면 결과를 알려드려요.</span></div>
@@ -373,6 +383,36 @@ code,.hashrow .val {
     <h2>사용할 때 주의할 점</h2>
     <p>메뉴 구성과 단계는 실제 기계마다 달라요. 예를 들어 영화관은 제휴 할인이나 멤버십 단계가, 병원은 진료비 명세나 예약 확인 단계가 더 붙기도 합니다. 이 도구는 "기본 흐름과 손에 익히기"가 목적이니 실제 기계에서는 화면 안내와 직원 설명을 우선해서 따라주세요. 가격과 시간표는 모두 가상이고, 병원 생년월일도 미션에 나온 연습용 번호만 입력해주세요. 기록은 저장하지 않아요.</p>
 
+    <h2>기계마다 누르는 순서</h2>
+    <p>이 연습장의 일곱 가지 화면을 순서대로 정리했어요. 처음에는 단계가 짧은 은행이나 교통카드부터 시작하면 부담이 적어요.</p>
+    <table>
+      <tr><th>상황</th><th>누르는 순서</th><th>단계</th></tr>
+      <tr><td>은행 번호표</td><td>업무 → 창구 → 알림 받을 번호</td><td>3</td></tr>
+      <tr><td>카페 주문</td><td>매장·포장 → 메뉴 → 할인 → 적립 → 결제</td><td>5</td></tr>
+      <tr><td>교통카드 충전</td><td>업무 → 카드 올리기 → 금액 → 영수증 → 결제</td><td>5</td></tr>
+      <tr><td>영화표 예매</td><td>영화 → 시간 → 인원 → 할인 → 좌석 → 결제</td><td>6</td></tr>
+      <tr><td>병원 접수·수납</td><td>업무 → 방문 구분 → 본인 확인 → 진료과 → 보험 → 수납</td><td>6</td></tr>
+      <tr><td>기차표 발권</td><td>출발 → 도착 → 날짜 → 열차 → 인원 → 할인 → 좌석 → 결제</td><td>8</td></tr>
+      <tr><td>고속버스 발권</td><td>출발 → 도착 → 날짜 → 배차 → 인원 → 할인 → 좌석 → 결제</td><td>8</td></tr>
+    </table>
+    <h2>자주 막히는 곳과 푸는 방법</h2>
+    <table>
+      <tr><th>이럴 때</th><th>이렇게 해보세요</th></tr>
+      <tr><td>다음 화면으로 안 넘어가요</td><td>고르기만 하고 “다음”이나 “선택 완료”를 안 누른 경우가 많아요. 화면 아래쪽을 먼저 보세요.</td></tr>
+      <tr><td>인원을 잘못 넣었어요</td><td>빼기(-) 버튼으로 줄이거나 “이전”을 눌러요. 처음부터 다시 할 필요는 없어요.</td></tr>
+      <tr><td>적립 번호를 묻는데 회원이 아니에요</td><td>“건너뛰기”나 “적립 안 함”을 찾아요. 적립하지 않아도 주문은 돼요.</td></tr>
+      <tr><td>카드를 넣었는데 반응이 없어요</td><td>카드 방향을 확인하고 끝까지 밀어 넣어요. 결제가 끝날 때까지 빼지 않아요.</td></tr>
+      <tr><td>화면이 처음으로 돌아갔어요</td><td>한동안 누르지 않아서예요. 결제 전이라면 돈은 나가지 않았으니 다시 시작하면 돼요.</td></tr>
+    </table>
+    <h2>기계 앞에 서기 전에 준비할 것</h2>
+    <ul>
+      <li>결제할 카드나 현금을 미리 꺼내 두기</li>
+      <li>기차·버스는 도착지와 출발 시각을 종이에 적어 가기</li>
+      <li>병원은 신분증을 챙기고, 처음 온 곳인지 다시 온 곳인지 기억해 두기</li>
+      <li>카페는 줄을 서 있는 동안 메뉴와 따뜻한 것·차가운 것을 정해 두기</li>
+    </ul>
+    <p>앞사람이 누르는 순서를 한 번 보는 것도 도움이 돼요. 그래도 어렵다면 “직원에게 주문할 수 있을까요?”라고 물어보셔도 괜찮아요.</p>
+
     <h2>자주 묻는 질문</h2>
     <div class="faqitem">
       <div class="q">Q. 갑자기 처음 화면으로 돌아갔어요.</div>
@@ -385,6 +425,13 @@ code,.hashrow .val {
     <div class="faqitem">
       <div class="q">Q. 입력한 정보가 저장되나요?</div>
       <div class="a">아니요. 모든 동작은 브라우저 안에서만 이뤄지고, 새로고침하거나 닫으면 사라져요.</div>
+    </div>
+    <h2>함께 쓰면 좋은 도구와 글</h2>
+    <div class="related">
+      <a href="guide-kiosk-parents.html">부모님 키오스크 연습, 세 번에 나눠 하는 순서와 쉬운 말 표<span>부모님께 알려드리는 순서와 쉬운 말</span></a>
+      <a href="senior-memory-game.html">시니어 기억력·순발력 게임<span>기억력과 순발력 연습</span></a>
+      <a href="convert-tool.html">환율·단위 변환기<span>해외 기계에서 금액을 볼 때</span></a>
+      <a href="typing-tool.html">타자연습기<span>글자 입력이 느려 걱정될 때</span></a>
     </div>
   </div>
 

@@ -97,6 +97,16 @@
   .faqitem{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;}
   .faqitem .q{font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px;}
   .faqitem .a{font-size:12px;color:var(--sub);line-height:1.75;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+  @media (max-width:460px){.infosection th,.infosection td{padding:8px 6px;font-size:13px !important;}}
+  .infosection caption{text-align:left;font-size:12px;color:var(--sub);padding-bottom:6px;}
+  .infosection ol{padding-left:20px;margin:0 0 10px;}
+  .infosection ol li{font-size:13px;line-height:1.85;margin-bottom:6px;}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
+  @media (max-width:460px){.related{grid-template-columns:1fr;}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
+  .related a span{display:block;color:var(--sub);font-size:12px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 테마: 일반 페이지 요소만 조정하고 도구별 플레이 영역은 보존 */
@@ -323,6 +333,7 @@ code,.hashrow .val {
     <div class="toolbar">
       <input type="text" id="searchInput" placeholder="제목이나 내용으로 검색...">
       <button class="newbtn" id="newBtn">+ 새 메모</button>
+      <button class="newbtn" id="saveAllBtn" type="button">전체 내려받기</button>
     </div>
     <div class="notelist" id="noteList"></div>
   </div>
@@ -349,18 +360,47 @@ code,.hashrow .val {
     <p>메모장은 회원가입이나 로그인 없이, 브라우저에 바로 메모를 작성하고 저장할 수 있는 간단한 도구입니다. 여러 개의 메모를 만들어 목록으로 관리할 수 있고, 제목이나 내용으로 검색해서 원하는 메모를 빠르게 찾을 수 있습니다. 작성한 내용은 자동으로 저장되기 때문에 별도로 저장 버튼을 누를 필요가 없습니다.</p>
 
     <h2>로그인 없이 바로 적고 싶을 때가 많아서</h2>
-    <p>짧게 메모할 게 있을 때마다 메모 앱을 설치하거나 로그인하는 과정이 번거롭게 느껴질 때가 많습니다. 특히 다른 사람의 컴퓨터를 잠깐 빌려 쓰거나, 새로 산 기기에서 임시로 메모를 남겨야 할 때는 무거운 메모 앱보다 브라우저에서 바로 열어 쓸 수 있는 가벼운 메모장이 훨씬 편리합니다. 이런 상황에 부담 없이 활용할 수 있는 도구가 있으면 좋겠다고 생각해 만들었습니다.</p>
+    <p>짧게 메모할 게 있을 때마다 메모 앱을 설치하거나 로그인하는 과정이 번거롭게 느껴질 때가 많습니다. 특히 새로 산 기기에서 임시로 메모를 남겨야 할 때는 무거운 메모 앱보다 브라우저에서 바로 열어 쓸 수 있는 가벼운 메모장이 훨씬 편리합니다. 이런 상황에 부담 없이 활용할 수 있는 도구가 있으면 좋겠다고 생각해 만들었습니다.</p>
 
     <h2>이럴 때 메모장이 편해요</h2>
     <ul>
       <li>회원가입 없이 빠르게 아이디어나 할 일을 메모하고 싶을 때</li>
       <li>여러 개의 메모를 만들어두고 필요할 때 검색해서 찾고 싶을 때</li>
-      <li>다른 사람의 컴퓨터나 공용 PC에서 잠깐 메모가 필요할 때</li>
+      <li>회의나 통화 중에 바로 받아 적어야 할 때</li>
       <li>가벼운 메모 앱 없이 브라우저만으로 간단히 기록을 남기고 싶을 때</li>
     </ul>
 
     <h2>저장 방식의 한계와 백업 안내</h2>
     <p>이 메모장은 브라우저의 로컬 저장소(localStorage)에 메모를 저장하는 방식이라, 다른 기기나 다른 브라우저에서는 작성한 메모를 볼 수 없습니다. 예를 들어 크롬에서 작성한 메모는 같은 컴퓨터의 사파리나 다른 브라우저에서는 보이지 않습니다. 또한 브라우저의 캐시나 사이트 데이터를 삭제하면 저장된 메모도 함께 사라질 수 있으므로, 중요한 내용은 반드시 별도의 문서나 다른 저장 수단에 백업해두시길 권장합니다. 시크릿 모드(비공개 브라우징)에서 작성한 메모는 창을 닫으면 저장되지 않고 사라집니다. 여러 기기 간 동기화가 필요하시다면, 이 도구보다는 클라우드 기반의 메모 앱을 이용하시는 것이 더 적합합니다.</p>
+
+    <h2>메모가 남는 경우와 사라지는 경우</h2>
+    <table>
+      <tr><th>상황</th><th>메모는</th></tr>
+      <tr><td>창을 닫거나 컴퓨터를 껐다 켬</td><td>그대로 남습니다</td></tr>
+      <tr><td>같은 컴퓨터에서 다른 브라우저로 열기</td><td>보이지 않습니다</td></tr>
+      <tr><td>폰에서 적고 PC에서 열기</td><td>보이지 않습니다</td></tr>
+      <tr><td>쿠키 및 사이트 데이터 삭제</td><td>사라집니다</td></tr>
+      <tr><td>시크릿 모드에서 적고 창 닫기</td><td>사라집니다</td></tr>
+      <tr><td>사파리에서 오래 방문하지 않음</td><td>사라질 수 있습니다</td></tr>
+    </table>
+    <p>사파리는 사용자가 사이트를 다시 찾지 않은 채 사파리를 7일 사용하면 그 사이트가 저장한 데이터를 지우는 정책을 두고 있습니다(<a href="https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/" target="_blank" rel="noopener">WebKit 안내</a>). 아이폰에서 쓴다면 오래 보관할 메모는 꼭 내려받아 두세요.</p>
+    <h2>메모를 백업하는 두 가지 방법</h2>
+    <ul>
+      <li><b>전부 저장:</b> 목록 위의 “전체 내려받기”를 누르면 모든 메모가 텍스트 파일(.txt) 하나로 저장됩니다. 최근에 고친 메모가 맨 위에 옵니다.</li>
+      <li><b>하나만 옮기기:</b> 메모를 열어 내용을 전부 선택해 복사한 뒤, 메신저의 “나에게 보내기”나 메일로 보냅니다.</li>
+    </ul>
+    <p>내려받은 파일을 이 메모장으로 다시 불러오는 기능은 없습니다. 필요한 부분을 복사해 새 메모에 붙여 넣으세요.</p>
+    <h2>공용 PC에서는 쓰지 않는 것이 좋습니다</h2>
+    <p>이 메모장에는 비밀번호가 없습니다. 같은 컴퓨터의 같은 브라우저를 쓰는 다음 사람이 이 페이지를 열면 메모가 그대로 보입니다. 어쩔 수 없이 썼다면 메모를 하나씩 삭제하고 나오세요. 비밀번호, 계좌번호, 주민등록번호는 어떤 컴퓨터에서도 적지 않는 것이 안전합니다.</p>
+    <h2>나중에 찾기 쉬운 메모 적는 법</h2>
+    <p>검색은 제목과 내용을 모두 찾습니다. 제목에 날짜와 종류를 함께 적으면 메모가 많아져도 금방 찾을 수 있습니다.</p>
+    <table>
+      <tr><th>쓰임</th><th>제목 예시</th><th>내용 첫 줄</th></tr>
+      <tr><td>회의</td><td>회의 0312 납품 일정</td><td>결정한 것 / 할 사람 / 기한</td></tr>
+      <tr><td>장보기</td><td>장보기 주말</td><td>꼭 살 것 / 세일하면 살 것</td></tr>
+      <tr><td>통화</td><td>통화 0312 보험사</td><td>담당자 이름 / 접수번호 / 다시 연락할 날</td></tr>
+      <tr><td>글감</td><td>글감 여행</td><td>떠오른 문장 그대로</td></tr>
+    </table>
 
     <h2>메모장 이용 관련 질문</h2>
     <div class="faqitem">
@@ -369,11 +409,18 @@ code,.hashrow .val {
     </div>
     <div class="faqitem">
       <div class="q">Q. 메모가 갑자기 사라졌어요.</div>
-      <div class="a">브라우저의 캐시나 사이트 데이터를 삭제하면 저장된 메모도 함께 사라집니다. 시크릿 모드에서 작성한 메모는 창을 닫으면 저장되지 않으니 참고해주세요.</div>
+      <div class="a">브라우저의 캐시나 사이트 데이터를 삭제하면 저장된 메모도 함께 사라집니다. 시크릿 모드에서 작성한 메모는 창을 닫으면 저장되지 않으니 참고해주세요. 아이폰과 맥의 사파리는 이 사이트를 오래 방문하지 않으면 저장된 내용을 스스로 지울 수 있습니다.</div>
     </div>
     <div class="faqitem">
       <div class="q">Q. 메모 개수에 제한이 있나요?</div>
       <div class="a">브라우저 로컬 저장소의 용량 한도(보통 5~10MB) 내에서는 자유롭게 메모를 만들 수 있습니다. 일반적인 텍스트 메모 용도로는 충분한 용량입니다.</div>
+    </div>
+    <h2>함께 쓰면 좋은 도구와 글</h2>
+    <div class="related">
+      <a href="char-counter.html">글자 수 세기<span>적은 글의 글자 수 확인</span></a>
+      <a href="diff-tool.html">텍스트 비교기<span>고치기 전과 후 비교</span></a>
+      <a href="markdown-cleaner.html">AI 마크다운·수식 정리 변환기<span>AI 답변의 기호 정리</span></a>
+      <a href="dday-tool.html">D-Day 계산기<span>메모한 기한까지 남은 날</span></a>
     </div>
   </div>
 </div>
@@ -502,6 +549,18 @@ code,.hashrow .val {
   titleInput.addEventListener('input', saveCurrentNote);
   bodyInput.addEventListener('input', saveCurrentNote);
   searchInput.addEventListener('input', renderList);
+
+  document.getElementById('saveAllBtn').addEventListener('click', function(){
+    if (!notes.length){ alert('내려받을 메모가 없어요.'); return; }
+    var txt = notes.slice().sort(function(a,b){ return b.updatedAt - a.updatedAt; }).map(function(n){
+      return '[' + (n.title || '제목 없음') + '] ' + formatDate(n.updatedAt) + '\r\n' + (n.body || '').replace(/\r?\n/g, '\r\n');
+    }).join('\r\n\r\n----------\r\n\r\n');
+    var a = document.createElement('a'), d = new Date();
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], {type:'text/plain;charset=utf-8'}));
+    a.download = '메모_' + d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
+  });
 
   loadNotes();
   renderList();

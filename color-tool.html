@@ -83,6 +83,16 @@
   }
   .swatch span{font-size:9px;color:rgba(255,255,255,0.8);background:rgba(0,0,0,0.35);padding:1px 4px;border-radius:4px;}
   .sectiontitle{font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+  @media (max-width:460px){.infosection th,.infosection td{padding:8px 6px;font-size:13px !important;}}
+  .infosection caption{text-align:left;font-size:12px;color:var(--sub);padding-bottom:6px;}
+  .infosection ol{padding-left:20px;margin:0 0 10px;}
+  .infosection ol li{font-size:13px;line-height:1.85;margin-bottom:6px;}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
+  @media (max-width:460px){.related{grid-template-columns:1fr;}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
+  .related a span{display:block;color:var(--sub);font-size:12px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 테마: 일반 페이지 요소만 조정하고 도구별 플레이 영역은 보존 */
@@ -333,6 +343,8 @@ code,.hashrow .val {
     </div>
   </div>
 
+  <div id="contrastBox" style="background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.8;"></div>
+
   <div class="sectiontitle">🎨 추천 팔레트 (클릭해서 전환)</div>
   <div class="palette" id="palette"></div>
 
@@ -352,7 +364,40 @@ code,.hashrow .val {
     </ul>
 
     <h2>색상 값이 미세하게 달라지는 이유</h2>
-    <p>색상은 모니터나 화면 설정에 따라 미묘하게 다르게 보일 수 있습니다. 이 도구에서 확인한 색이 실제 인쇄물이나 다른 기기에서는 살짝 다르게 보일 수 있다는 점을 참고해주세요. 또한 텍스트와 배경 색상을 함께 정하실 때는 단순히 예쁜 조합을 넘어서 명암 대비가 충분한지도 함께 고려해야 가독성이 확보됩니다. 이 도구는 색상 코드 변환에 집중한 도구라 접근성(명암비) 검사 기능은 제공하지 않으니, 필요하시면 별도의 명암비 검사 도구를 함께 활용해주세요.</p>
+    <p>색상은 모니터나 화면 설정에 따라 미묘하게 다르게 보일 수 있습니다. 이 도구에서 확인한 색이 실제 인쇄물이나 다른 기기에서는 살짝 다르게 보일 수 있다는 점을 참고해주세요. 또한 텍스트와 배경 색상을 함께 정하실 때는 단순히 예쁜 조합을 넘어서 명암 대비가 충분한지도 함께 고려해야 가독성이 확보됩니다. 고른 색을 배경으로 썼을 때 흰 글자와 검은 글자가 잘 읽히는지는 입력칸 아래의 명암비로 확인할 수 있습니다.</p>
+
+    <h2>자주 쓰는 색 코드표</h2>
+    <table>
+      <tr><th>색</th><th>HEX</th><th>RGB</th><th>HSL</th></tr>
+      <tr><td>빨강</td><td>#FF0000</td><td>255, 0, 0</td><td>0, 100%, 50%</td></tr>
+      <tr><td>주황</td><td>#FFA500</td><td>255, 165, 0</td><td>39, 100%, 50%</td></tr>
+      <tr><td>노랑</td><td>#FFFF00</td><td>255, 255, 0</td><td>60, 100%, 50%</td></tr>
+      <tr><td>초록</td><td>#008000</td><td>0, 128, 0</td><td>120, 100%, 25%</td></tr>
+      <tr><td>파랑</td><td>#0000FF</td><td>0, 0, 255</td><td>240, 100%, 50%</td></tr>
+      <tr><td>남색</td><td>#000080</td><td>0, 0, 128</td><td>240, 100%, 25%</td></tr>
+      <tr><td>회색</td><td>#808080</td><td>128, 128, 128</td><td>0, 0%, 50%</td></tr>
+    </table>
+    <p>CSS의 green은 #00FF00이 아니라 조금 어두운 #008000입니다. 형광에 가까운 #00FF00의 CSS 이름은 lime입니다.</p>
+    <h2>세 가지 코드 읽는 법</h2>
+    <ul>
+      <li><b>HEX:</b> #FFA500은 두 글자씩 끊어 빨강 FF(255), 초록 A5(165), 파랑 00(0)으로 읽습니다. #F00처럼 세 글자로 줄인 코드는 각 글자를 두 번 쓴 #FF0000과 같습니다.</li>
+      <li><b>RGB:</b> 빨강, 초록, 파랑 빛의 세기를 0~255로 적습니다. 셋이 같으면 회색이 됩니다.</li>
+      <li><b>HSL:</b> 색상(0~360), 채도, 밝기입니다. 색상은 0이 빨강, 120이 초록, 240이 파랑입니다.</li>
+    </ul>
+    <h2>글자가 잘 읽히는 배경색인지 확인하기</h2>
+    <p>웹 접근성 기준(WCAG 2 AA)은 본문 글씨의 명암비를 4.5:1 이상, 큰 글씨는 3:1 이상으로 둡니다(<a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener">W3C 안내</a>). 색을 고르면 이 도구가 두 값을 바로 계산합니다.</p>
+    <table>
+      <tr><th>배경색</th><th>흰 글자</th><th>검은 글자</th><th>어울리는 글자</th></tr>
+      <tr><td>주황 #FFA500</td><td>1.97:1</td><td>10.63:1</td><td>검은색</td></tr>
+      <tr><td>노랑 #FFFF00</td><td>1.07:1</td><td>19.55:1</td><td>검은색</td></tr>
+      <tr><td>초록 #008000</td><td>5.13:1</td><td>4.08:1</td><td>흰색</td></tr>
+      <tr><td>파랑 #0000FF</td><td>8.59:1</td><td>2.44:1</td><td>흰색</td></tr>
+      <tr><td>남색 #000080</td><td>16.00:1</td><td>1.31:1</td><td>흰색</td></tr>
+      <tr><td>회색 #808080</td><td>3.94:1</td><td>5.31:1</td><td>검은색</td></tr>
+    </table>
+    <p>주황이나 노랑 버튼에 흰 글자를 쓰면 예뻐 보여도 읽기 어렵습니다. 글자를 검은색 계열로 바꾸거나 배경을 더 어둡게 하세요.</p>
+    <h2>HSL로 바꿨다가 돌아오면 코드가 달라지는 이유</h2>
+    <p>HSL은 소수점을 반올림해 보여주기 때문입니다. 예를 들어 #3A7BD5의 HSL은 215, 65%, 53%인데, 이 값을 다시 넣으면 #397AD5가 됩니다. 눈으로는 거의 구분되지 않지만 회사 로고처럼 정확한 색이 필요하면 원래 HEX 코드를 따로 적어 두세요.</p>
 
     <h2>색상 코드 관련 질문</h2>
     <div class="faqitem">
@@ -366,6 +411,13 @@ code,.hashrow .val {
     <div class="faqitem">
       <div class="q">Q. 인쇄용 CMYK 값도 확인할 수 있나요?</div>
       <div class="a">이 도구는 웹 색상(HEX·RGB·HSL)에 집중한 도구라 CMYK는 지원하지 않습니다. 인쇄용 색상은 전문 인쇄 소프트웨어의 프로파일 변환을 거치는 것이 정확합니다.</div>
+    </div>
+    <h2>함께 쓰면 좋은 도구와 글</h2>
+    <div class="related">
+      <a href="color-sense-test.html">색 차이 구분 테스트<span>비슷한 색을 얼마나 구분하는지</span></a>
+      <a href="color-vision-test.html">색각 퀴즈<span>색 점 속 글자 찾기</span></a>
+      <a href="photo-compress.html">사진 용량 줄이기<span>블로그에 올릴 사진 용량 줄이기</span></a>
+      <a href="case-tool.html">텍스트 대소문자 변환기<span>CSS 이름 표기 맞추기</span></a>
     </div>
   </div>
 </div>
@@ -465,6 +517,16 @@ code,.hashrow .val {
     previewBox.style.background = hex;
     colorPicker.value = hex;
     renderPalette(hex);
+    showContrast(rgb);
+  }
+
+  // 흰 글자·검은 글자를 올렸을 때의 명암비
+  function showContrast(c){
+    var v = [c.r, c.g, c.b].map(function(x){ x /= 255; return x <= 0.04045 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+    var L = 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2];
+    var w = 1.05 / (L + 0.05), k = (L + 0.05) / 0.05;
+    function one(name, r){ return name + ' ' + (Math.floor(r * 100) / 100).toFixed(2) + ':1 (' + (r >= 4.5 ? '본문 글씨 가능' : r >= 3 ? '큰 글씨만' : '읽기 어려움') + ')'; }
+    document.getElementById('contrastBox').innerHTML = '<b>이 색을 배경으로 쓸 때</b><br>' + one('흰 글자', w) + '<br>' + one('검은 글자', k);
   }
 
   colorPicker.addEventListener('input', function(){
@@ -474,6 +536,7 @@ code,.hashrow .val {
   hexInput.addEventListener('change', function(){
     var v = hexInput.value.trim();
     if (v[0] !== '#') v = '#' + v;
+    if (/^#[0-9A-Fa-f]{3}$/.test(v)) v = '#' + v.slice(1).split('').map(function(c){ return c + c; }).join('');
     updateAll(v);
   });
 

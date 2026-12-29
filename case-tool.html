@@ -79,6 +79,16 @@
   .faqitem{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;}
   .faqitem .q{font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px;}
   .faqitem .a{font-size:12px;color:var(--sub);line-height:1.75;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+  @media (max-width:460px){.infosection th,.infosection td{padding:8px 6px;font-size:13px !important;}}
+  .infosection caption{text-align:left;font-size:12px;color:var(--sub);padding-bottom:6px;}
+  .infosection ol{padding-left:20px;margin:0 0 10px;}
+  .infosection ol li{font-size:13px;line-height:1.85;margin-bottom:6px;}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
+  @media (max-width:460px){.related{grid-template-columns:1fr;}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
+  .related a span{display:block;color:var(--sub);font-size:12px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 테마: 일반 페이지 요소만 조정하고 도구별 플레이 영역은 보존 */
@@ -343,7 +353,39 @@ code,.hashrow .val {
     </ul>
 
     <h2>변환 결과가 예상과 다를 때 확인할 점</h2>
-    <p>Title Case 변환은 영어의 관사나 전치사(a, the, of 등)를 예외 처리하지 않고 모든 단어의 첫 글자를 대문자로 바꾸는 단순한 규칙을 사용합니다. 출판이나 학술 문서에서 요구하는 정교한 Title Case 규칙(짧은 전치사는 소문자 유지 등)과는 차이가 있을 수 있으니, 정확한 스타일 가이드가 필요한 문서에는 최종 확인이 필요합니다. camelCase, snake_case 등으로 변환할 때는 공백과 일부 특수문자를 구분자로 처리해서 단어를 나누는데, 특수한 형식의 원본 텍스트(이미 부분적으로 변환된 텍스트 등)에서는 예상과 다른 결과가 나올 수 있습니다. 한글 텍스트에는 대소문자 개념이 없기 때문에 이 도구의 변환 기능이 적용되지 않으며, 영문 텍스트에만 유효합니다.</p>
+    <p>Title Case 변환은 영어의 관사나 전치사(a, the, of 등)를 예외 처리하지 않고 모든 단어의 첫 글자를 대문자로 바꾸는 단순한 규칙을 사용합니다. 출판이나 학술 문서에서 요구하는 정교한 Title Case 규칙(짧은 전치사는 소문자 유지 등)과는 차이가 있을 수 있으니, 정확한 스타일 가이드가 필요한 문서에는 최종 확인이 필요합니다. camelCase, snake_case 등으로 변환할 때는 공백, 하이픈, 밑줄, 쉼표 같은 기호를 단어의 경계로 보고, 여러 줄을 넣으면 줄마다 따로 변환합니다. 한글 텍스트에는 대소문자 개념이 없기 때문에 이 도구의 변환 기능이 적용되지 않으며, 영문 텍스트에만 유효합니다.</p>
+
+    <h2>같은 말을 아홉 가지로 바꾸면</h2>
+    <p>입력창에 <b>user profile image</b>를 넣었을 때의 결과입니다.</p>
+    <table>
+      <tr><th>버튼</th><th>결과</th><th>주로 쓰는 곳</th></tr>
+      <tr><td>UPPERCASE</td><td>USER PROFILE IMAGE</td><td>경고문</td></tr>
+      <tr><td>lowercase</td><td>user profile image</td><td>이메일 주소, 태그</td></tr>
+      <tr><td>Title Case</td><td>User Profile Image</td><td>제목, 메뉴 이름</td></tr>
+      <tr><td>Sentence case</td><td>User profile image</td><td>문장, 버튼 설명</td></tr>
+      <tr><td>camelCase</td><td>userProfileImage</td><td>자바 변수</td></tr>
+      <tr><td>PascalCase</td><td>UserProfileImage</td><td>클래스 이름</td></tr>
+      <tr><td>snake_case</td><td>user_profile_image</td><td>파이썬 변수</td></tr>
+      <tr><td>kebab-case</td><td>user-profile-image</td><td>웹 주소</td></tr>
+    </table>
+    <p>아홉 번째인 tOGGLE cASE는 대문자와 소문자를 서로 바꿉니다. 캡스락을 켠 채 hELLO처럼 입력했을 때 누르면 Hello로 돌아옵니다.</p>
+    <h2>까다로운 입력은 이렇게 처리합니다</h2>
+    <table>
+      <tr><th>입력</th><th>snake_case 결과</th><th>알아둘 점</th></tr>
+      <tr><td>XMLParser</td><td>xml_parser</td><td>연속된 대문자는 약어로 봅니다</td></tr>
+      <tr><td>getUserID</td><td>get_user_id</td><td>약어 앞에서 나눕니다</td></tr>
+      <tr><td>don't stop</td><td>dont_stop</td><td>작은따옴표는 지웁니다</td></tr>
+      <tr><td>price (KRW)</td><td>price_krw</td><td>괄호와 기호는 지웁니다</td></tr>
+      <tr><td>iPhone 16</td><td>i_phone_16</td><td>상품 이름은 직접 고쳐야 합니다</td></tr>
+    </table>
+    <h2>이름 목록을 한꺼번에 바꾸기</h2>
+    <p>엑셀에서 한 열을 복사해 그대로 붙여 넣으면 줄마다 따로 변환됩니다. 예를 들어 First Name, Phone Number, Created At을 세 줄로 넣고 snake_case를 누르면 first_name, phone_number, created_at이 세 줄로 나옵니다. 결과를 복사해 옆 열에 붙이면 됩니다.</p>
+    <h2>이력서와 메일에서 자주 틀리는 대문자</h2>
+    <ul>
+      <li>제목에 쓰는 Title Case에서 a, the, of, and 같은 짧은 말은 보통 소문자로 둡니다. 이 도구는 모든 단어를 대문자로 시작하므로 변환한 뒤 고쳐야 합니다. 예: Head Of Sales → Head of Sales</li>
+      <li>요일과 달, 나라와 언어 이름은 문장 중간에서도 대문자로 시작합니다. Sentence case로 바꾸면 소문자가 되므로 Monday, Korean 같은 말을 다시 확인하세요.</li>
+      <li>메일 전체를 대문자로 쓰면 소리치는 느낌을 줄 수 있습니다. 강조할 단어 하나에만 쓰는 편이 낫습니다.</li>
+    </ul>
 
     <h2>표기법 변환 관련 질문 모음</h2>
     <div class="faqitem">
@@ -358,6 +400,13 @@ code,.hashrow .val {
       <div class="q">Q. 입력한 텍스트가 저장되나요?</div>
       <div class="a">아니요. 이 도구는 브라우저 안에서만 변환하며, 입력한 내용은 어디로도 전송되지 않습니다.</div>
     </div>
+    <h2>함께 쓰면 좋은 도구와 글</h2>
+    <div class="related">
+      <a href="char-counter.html">글자 수 세기<span>영문 자기소개서 글자 수</span></a>
+      <a href="diff-tool.html">텍스트 비교기<span>바꾸기 전과 후 비교</span></a>
+      <a href="regex-tool.html">정규식 테스터<span>규칙으로 한꺼번에 찾기</span></a>
+      <a href="guide-apply-form.html">자기소개서 글자 수와 사진 용량, 지원서가 잘리지 않게 맞추는 법<span>지원서 글자 수와 사진 맞추기</span></a>
+    </div>
   </div>
 </div>
 
@@ -371,15 +420,23 @@ code,.hashrow .val {
 
   function splitWords(str){
     return str
+      .replace(/['’]/g, '')
       .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-      .replace(/[_\-]+/g, ' ')
+      .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
       .trim()
       .split(/\s+/)
       .filter(Boolean);
   }
 
+  // 표기법 변환은 줄마다 따로 처리해서 이름 목록을 한꺼번에 바꿀 수 있게 합니다
   function convert(mode){
-    var text = input.value;
+    if (/^(camel|pascal|snake|kebab)$/.test(mode) && input.value.indexOf('\n') > -1){
+      show(input.value.split('\n').map(function(line){ return convertText(mode, line); }).join('\n'));
+    } else show(convertText(mode, input.value));
+  }
+
+  function convertText(mode, text){
     var result = '';
     switch(mode){
       case 'upper':
@@ -394,7 +451,7 @@ code,.hashrow .val {
         });
         break;
       case 'sentence':
-        result = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, function(c){
+        result = text.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, function(c){
           return c.toUpperCase();
         });
         break;
@@ -424,6 +481,10 @@ code,.hashrow .val {
         result = splitWords(text).map(function(w){ return w.toLowerCase(); }).join('-');
         break;
     }
+    return result;
+  }
+
+  function show(result){
     output.value = result;
     statsBox.innerHTML = '글자 수: <b style="color:var(--text);">' + result.length + '</b>';
   }

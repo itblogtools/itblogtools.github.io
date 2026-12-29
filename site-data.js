@@ -7,7 +7,7 @@
   [새 글 추가]  "guides" 안에 한 줄을 추가합니다. topic에 상황 이름을 적으면 그 상황에 자동으로 묶입니다.
     {"id":"guide-new","name":"글 제목","label":"퇴사","desc":"한두 문장 소개","words":"함께 검색될 말","topic":["resign"],"date":"2027-01-15"},
 
-  [새 상황 추가]  "topics" 안에 한 줄을 추가합니다. 위에 있는 6개가 홈에 먼저 보입니다.
+  [새 상황 추가]  "topics" 안에 한 줄을 추가합니다. 홈에서는 short가 버튼 이름이 되고, 버튼을 누르면 title과 steps가 보입니다.
 
   id   : 파일 이름에서 .html을 뺀 것
   cat  : "cats"에 있는 분야 이름
@@ -31,10 +31,16 @@ window.SITE = {
     {"id": "resign", "short": "퇴사", "title": "퇴사를 앞두고 있다면", "steps": [["resign-schedule", "할 일과 기한 정리"], ["guide-resign-date", "퇴사일 정하기"], ["severance-tool", "퇴직금 계산"], ["unemployment-tool", "실업급여 알아보기"]]},
     {"id": "job", "short": "취업·알바", "title": "알바나 새 직장을 구한다면", "steps": [["wage-convert-tool", "시급을 월급으로 바꿔 보기"], ["weekly-holiday-tool", "주휴수당 확인"], ["salary-tool", "실수령액 계산"], ["guide-job-offer", "연봉 제안 비교하기"]]},
     {"id": "home", "short": "집", "title": "집을 알아보고 있다면", "steps": [["pyeong-price-tool", "평당가 비교"], ["loan-tool", "대출 상환금 계산"], ["broker-fee-tool", "중개수수료 확인"], ["guide-home-cost", "추가로 드는 돈 보기"], ["move-schedule", "이사 일정 정리"]]},
-    {"id": "wedding", "short": "결혼", "title": "결혼을 준비한다면", "steps": [["wedding-checklist", "준비 일정 세우기"], ["wedding-budget", "예산 계산"], ["dday-tool", "기념일 날짜 확인"]]},
-    {"id": "car", "short": "자동차", "title": "차를 사거나 사고가 났다면", "steps": [["cartax-tool", "취득세 계산"], ["guide-car-cost", "차를 살 때 드는 돈 보기"], ["accident-checklist", "사고 현장 대응"]]},
-    {"id": "funeral", "short": "장례", "title": "가족이 돌아가셨다면", "steps": [["funeral-schedule", "할 일과 기한 정리"], ["funeral-checklist", "준비서류 확인"], ["funeral-cost", "장례 비용 계산"], ["inheritance-tax-tool", "상속세 계산"]]},
-    {"id": "later", "short": "노후·증여", "title": "노후와 증여를 준비한다면", "steps": [["pension-tool", "국민연금 예상액 보기"], ["guide-pension-timing", "연금 받을 나이 비교"], ["guide-gift-timing", "증여 시기 비교"]]}
+    {"id": "wedding", "short": "결혼", "title": "결혼을 준비한다면", "steps": [["wedding-checklist", "준비 일정 세우기"], ["wedding-budget", "예산 계산"], ["guide-wedding-cancel", "예식장 취소 위약금"], ["dday-tool", "기념일 날짜 확인"]]},
+    {"id": "car", "short": "자동차·사고", "title": "차를 사거나 사고가 났다면", "steps": [["cartax-tool", "취득세 계산"], ["guide-car-cost", "차를 살 때 드는 돈 보기"], ["accident-checklist", "사고 현장 대응"], ["guide-accident-settle", "합의 전에 확인하기"]]},
+    {"id": "funeral", "short": "장례", "title": "가족이 돌아가셨다면", "steps": [["funeral-schedule", "할 일과 기한 정리"], ["guide-inherit-debt", "빚이 있을 때 고르기"], ["funeral-checklist", "준비서류 확인"], ["funeral-cost", "장례 비용 계산"], ["inheritance-tax-tool", "상속세 계산"]]},
+    {"id": "later", "short": "노후·증여", "title": "노후와 증여를 준비한다면", "steps": [["pension-tool", "국민연금 예상액 보기"], ["guide-pension-timing", "연금 받을 나이 비교"], ["guide-gift-timing", "증여 시기 비교"]]},
+    {"id": "apply", "short": "지원서", "title": "지원서를 쓰고 있다면", "steps": [["guide-apply-form", "글자 수와 사진 기준 보기"], ["char-counter", "글자 수 세기"], ["photo-compress", "사진 용량 줄이기"], ["age-tool", "만나이 확인"]]},
+    {"id": "study", "short": "공부·시험", "title": "공부에 집중하고 싶다면", "steps": [["guide-study-review", "하루 분량 정하기"], ["vocab-tool", "영어단어 외우기"], ["focus-rpg-timer", "집중 시간 재기"], ["sleep-cycle", "잘 시간 정하기"]]},
+    {"id": "meet", "short": "모임·회식", "title": "모임이나 회식이 있다면", "steps": [["menu-tool", "메뉴 고르기"], ["team-tool", "팀 나누기와 추첨"], ["alcohol-caffeine-tool", "술 깨는 시간 짐작하기"], ["guide-hangover-drive", "다음 날 운전 조심하기"]]},
+    {"id": "parents", "short": "부모님", "title": "부모님과 함께 쓴다면", "steps": [["guide-kiosk-parents", "연습 순서와 쉬운 말 보기"], ["kiosk-tool-v2", "키오스크 연습"], ["senior-memory-game", "기억력 게임"], ["pension-tool", "국민연금 예상액 보기"]]},
+    {"id": "trip", "short": "해외여행", "title": "해외여행을 간다면", "steps": [["dday-tool", "출발일까지 날짜 세기"], ["convert-tool", "환율과 단위 바꾸기"], ["worldclock-tool", "현지 시간 확인"]]},
+    {"id": "rest", "short": "잠깐 쉬기", "title": "잠깐 쉬고 싶다면", "steps": [["mbti-tool", "MBTI 테스트"], ["mindcolor-tool", "마음 색깔 테스트"], ["chosung-tool", "초성퀴즈"], ["mini-games-20", "랜덤 미니게임"]]}
   ],
   "tools": [
     {"id": "resign-schedule", "name": "퇴사 일정표", "cat": "cat-life", "words": "퇴직 할일 체크리스트 기한 달력 실업급여 건강보험 이직", "date": "2026-12-26"},
@@ -60,7 +66,7 @@ window.SITE = {
     {"id": "char-counter", "name": "글자 수 세기", "cat": "cat-daily", "words": "자소서 자기소개서 글자수 바이트", "rec": 1},
     {"id": "qr-generator", "name": "QR코드 생성기", "cat": "cat-daily", "words": "큐알 링크"},
     {"id": "age-tool", "name": "만나이 계산기", "cat": "cat-daily", "words": "나이 생년월일 연나이"},
-    {"id": "dday-tool", "name": "D-Day 계산기", "cat": "cat-daily", "words": "디데이 기념일 날짜 계산 100일", "rec": 1},
+    {"id": "dday-tool", "name": "D-Day 계산기", "cat": "cat-daily", "words": "디데이 기념일 날짜 계산 100일", "rec": 1, "topic": ["study"]},
     {"id": "worldclock-tool", "name": "세계시간 변환기", "cat": "cat-daily", "words": "시차 해외 시간"},
     {"id": "filesize-tool", "name": "파일 용량·다운로드 시간", "cat": "cat-daily", "words": "기가 메가 mb gb 속도"},
     {"id": "alcohol-caffeine-tool", "name": "음주·카페인 계산기", "cat": "cat-daily", "words": "술 커피 음주운전 혈중알코올"},
@@ -68,8 +74,8 @@ window.SITE = {
     {"id": "sleep-cycle", "name": "수면 주기 계산기", "cat": "cat-daily", "words": "잠 기상 알람"},
     {"id": "notepad-tool", "name": "메모장", "cat": "cat-daily", "words": "노트 기록"},
     {"id": "menu-tool", "name": "오늘의 메뉴 추천", "cat": "cat-daily", "words": "점심 저녁 음식 뭐먹지", "rec": 1},
-    {"id": "healing-message", "name": "힐링 위로 메시지", "cat": "cat-daily", "words": "위로 응원"},
-    {"id": "digital-detox", "name": "디지털 디톡스 타이머", "cat": "cat-daily", "words": "스마트폰 중독"},
+    {"id": "healing-message", "name": "힐링 위로 메시지", "cat": "cat-daily", "words": "위로 응원", "topic": ["rest"]},
+    {"id": "digital-detox", "name": "디지털 디톡스 타이머", "cat": "cat-daily", "words": "스마트폰 중독", "topic": ["study"]},
     {"id": "photo-compress", "name": "사진 용량 줄이기", "cat": "cat-daily", "words": "이미지 압축 jpg png 증명사진", "rec": 1},
     {"id": "focus-rpg-timer", "name": "RPG 레벨업 집중 타이머", "cat": "cat-daily", "words": "뽀모도로 포모도로 공부"},
     {"id": "convert-tool", "name": "환율·단위 변환기", "cat": "cat-daily", "words": "달러 엔 길이 무게 온도"},
@@ -77,7 +83,7 @@ window.SITE = {
     {"id": "regex-tool", "name": "정규식 테스터", "cat": "cat-dev", "words": "regex 정규표현식"},
     {"id": "timestamp-tool", "name": "Unix 타임스탬프 변환기", "cat": "cat-dev", "words": "epoch 유닉스 시간"},
     {"id": "uuid-tool", "name": "UUID 생성기", "cat": "cat-dev", "words": "guid"},
-    {"id": "diff-tool", "name": "텍스트 비교기", "cat": "cat-dev", "words": "문서 비교 차이 diff"},
+    {"id": "diff-tool", "name": "텍스트 비교기", "cat": "cat-dev", "words": "문서 비교 차이 diff", "topic": ["apply"]},
     {"id": "case-tool", "name": "텍스트 대소문자 변환기", "cat": "cat-dev", "words": "대문자 소문자"},
     {"id": "color-tool", "name": "컬러 코드 변환기", "cat": "cat-dev", "words": "hex rgb 색상"},
     {"id": "markdown-cleaner", "name": "AI 마크다운·수식 정리 변환기", "cat": "cat-dev", "words": "챗gpt ai 답변 수식"},
@@ -105,6 +111,13 @@ window.SITE = {
     {"id": "senior-memory-game", "name": "시니어 기억력·순발력 게임", "cat": "cat-fun", "words": "어르신 치매예방"}
   ],
   "guides": [
+    {"id": "guide-apply-form", "name": "자기소개서 글자 수와 사진 용량, 지원서가 잘리지 않게 맞추는 법", "label": "지원서", "desc": "공백 포함과 제외, 글자와 바이트에 따라 자기소개서에 쓸 수 있는 양이 얼마나 다른지 계산하고, 증명사진 크기와 용량을 접수 기준에 맞추는 순서를 정리했습니다.", "words": "자소서 이력서 바이트 공백 증명사진 픽셀 dpi 입사지원 원서", "topic": ["apply"], "date": "2026-12-29"},
+    {"id": "guide-study-review", "name": "영어단어 하루 몇 개가 적당할까: 복습까지 넣은 시험 계획 계산", "label": "공부", "desc": "시험까지 남은 날에 단어 수를 나누기만 하면 복습할 시간이 빠집니다. 1일, 3일, 7일 뒤 복습을 넣어 하루에 볼 단어와 걸리는 시간을 계산했습니다.", "words": "단어암기 토익 시험 계획 복습 공부법 자격증", "topic": ["study"], "date": "2026-12-29"},
+    {"id": "guide-hangover-drive", "name": "술 마신 다음 날 아침, 왜 아직 음주운전일까: 술 깨는 시간 계산", "label": "모임", "desc": "밤 11시까지 마신 술이 아침 7시에 얼마나 남는지 가장 느린 분해 속도로 계산하고, 숙취운전의 처벌과 보험 사고부담금을 법령과 약관으로 정리했습니다.", "words": "숙취운전 음주운전 혈중알코올 회식 술깨는시간 소주 대리운전", "topic": ["meet"], "date": "2026-12-29"},
+    {"id": "guide-kiosk-parents", "name": "부모님 키오스크 연습, 세 번에 나눠 하는 순서와 쉬운 말 표", "label": "부모님", "desc": "부모님이 키오스크에서 막히는 이유별로 집에서 연습하는 방법과 어려운 용어를 바꾼 쉬운 말, 옆에서 도울 때 조심할 점, 직원에게 부탁하는 말을 정리했습니다.", "words": "어르신 무인주문기 노인 디지털 교육 용어 효도", "topic": ["parents"], "date": "2026-12-29"},
+    {"id": "guide-accident-settle", "name": "교통사고 합의 전에 확인할 것: 4주·7주 기한과 합의금 계산", "label": "자동차", "desc": "가벼운 교통사고로 다쳤을 때 치료가 끊기지 않으려면 언제까지 무엇을 내야 하는지, 과실에 따라 합의금이 얼마나 줄어드는지 2026년에 바뀐 시행령과 자동차보험 표준약관으로 정리했습니다.", "words": "접촉사고 합의금 과실 대인 대물 치료비 8주 경상환자 할증 보험처리 렌트", "topic": ["car"], "date": "2026-12-28"},
+    {"id": "guide-wedding-cancel", "name": "예식장 계약 취소하면 얼마를 돌려받을까: 남은 날짜별 위약금 계산", "label": "결혼", "desc": "예식장 계약을 취소할 때 돌려받는 돈을 예식까지 남은 날짜별로 계산하고, 계약 후 15일 안에 취소하는 방법과 계약금 환불 불가 조항이 있을 때의 대처법을 공정거래위원회 고시로 정리했습니다.", "words": "예식장 위약금 환불 계약금 파혼 스드메 보증인원 결혼식 취소", "topic": ["wedding"], "date": "2026-12-28"},
+    {"id": "guide-inherit-debt", "name": "상속포기와 한정승인, 무엇을 골라야 할까: 빚 금액별 비교와 3개월 기한", "label": "상속", "desc": "고인의 재산과 빚 금액에 따라 상속포기와 한정승인의 결과가 어떻게 다른지 비교하고, 가족 중 누가 무엇을 신고해야 빚이 넘어가지 않는지 법 조문과 판례로 정리했습니다.", "words": "빚 상속 채무 3개월 가정법원 사망보험금 손자녀", "topic": ["funeral"], "date": "2026-12-28"},
     {"id": "guide-broker-fee", "name": "부동산 중개수수료, 누가 얼마나 낼까: 만기 전 이사·분양권·부가세까지", "label": "부동산", "desc": "전세·월세·매매 금액별 중개수수료(복비) 상한과 만기 전 이사할 때 누가 내는지, 분양권 계산법, 부가세와 초과 요구 대처법을 법령과 판례로 정리했습니다.", "words": "복비 중개보수 전세 월세 만기 전 이사 분양권", "topic": ["home"], "date": "2026-12-27"},
     {"id": "guide-resign-health", "name": "퇴사 후 건강보험료 비교: 피부양자·임의계속·지역가입자", "label": "퇴사", "desc": "퇴사 후 건강보험의 세 가지 선택지를 월급과 재산에 따라 비교했습니다. 임의계속가입이 유리해지는 재산 기준과 놓치면 안 되는 신청 기한을 정리했습니다.", "words": "건보료 임의계속가입 피부양자 지역가입자 퇴직", "topic": ["resign"], "date": "2026-12-26"},
     {"id": "guide-resign-todo", "name": "퇴사 후 할 일: 놓치면 손해인 기한을 날짜순으로", "label": "퇴사", "desc": "퇴직금 14일, 피부양자 90일, 실업급여 12개월처럼 퇴사 후 챙겨야 할 기한을 날짜순으로 정리했습니다. 3월 31일 퇴사를 예로 실제 날짜까지 계산했습니다.", "words": "퇴직 체크리스트 이직확인서 실업크레딧 원천징수영수증 임금체불", "topic": ["resign"], "date": "2026-12-26"},
@@ -121,8 +134,10 @@ window.SITE = {
     {"id": "guide-gift-timing", "name": "자녀에게 증여할 때 10년을 나누면 세금이 얼마나 줄어들까", "label": "상속·증여", "desc": "증여 공제가 10년마다 새로 생기는 구조와 결혼·출산 공제, 상속세 합산을 실제 세금으로 비교하고 신고할 때 놓치기 쉬운 점을 정리했습니다.", "words": "증여세 상속"}
   ],
   "updates": [
+    {"date": "2026-12-29", "id": "guide-apply-form", "text": "첫 화면에 지원서, 공부, 여행 등 상황 6개 추가"},
+    {"date": "2026-12-29", "id": "notepad-tool", "text": "메모장 내려받기 등 도구 11개 기능과 설명 보완"},
+    {"date": "2026-12-28", "id": "cartax-tool", "text": "2027년 전기차 감면 법안 진행 상황 반영"},
     {"date": "2026-12-26", "id": "funeral-checklist", "text": "은행·우체국 재산 조회와 서류 안내 보완"},
-    {"date": "2026-12-26", "id": "salary-tool", "text": "급여·주휴수당 계산기에 2027년 기준 반영"},
-    {"date": "2026-12-26", "id": "pc-game-check", "text": "PC 게임 사양에 최신 부품과 게임 추가"}
+    {"date": "2026-12-26", "id": "salary-tool", "text": "급여·주휴수당 계산기에 2027년 기준 반영"}
   ]
 };

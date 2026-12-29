@@ -90,6 +90,16 @@
   .faqitem .q{font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px;}
   .faqitem .a{font-size:12px;color:var(--sub);line-height:1.75;}
   .hidden{display:none !important;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+  @media (max-width:460px){.infosection th,.infosection td{padding:8px 6px;font-size:13px !important;}}
+  .infosection caption{text-align:left;font-size:12px;color:var(--sub);padding-bottom:6px;}
+  .infosection ol{padding-left:20px;margin:0 0 10px;}
+  .infosection ol li{font-size:13px;line-height:1.85;margin-bottom:6px;}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
+  @media (max-width:460px){.related{grid-template-columns:1fr;}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
+  .related a span{display:block;color:var(--sub);font-size:12px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 테마: 일반 페이지 요소만 조정하고 도구별 플레이 영역은 보존 */
@@ -381,6 +391,8 @@ code,.hashrow .val {
     return a;
   }
 
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
   function runTeam(){
     var names = getNames();
     var teamCount = Math.max(2, Math.min(20, parseInt(teamCountInput.value, 10) || 2));
@@ -399,9 +411,16 @@ code,.hashrow .val {
     teams.forEach(function(team, idx){
       var card = document.createElement('div');
       card.className = 'teamcard';
-      card.innerHTML = '<div class="tname">' + (idx+1) + '팀 (' + team.length + '명)</div><div class="members">' + team.join(', ') + '</div>';
+      card.innerHTML = '<div class="tname">' + (idx+1) + '팀 (' + team.length + '명)</div><div class="members">' + team.map(esc).join(', ') + '</div>';
       teamResultBox.appendChild(card);
     });
+    var cp = document.createElement('button');
+    cp.type = 'button'; cp.className = 'primary'; cp.id = 'copyTeams'; cp.textContent = '결과 복사하기';
+    cp.addEventListener('click', function(){
+      var txt = teams.map(function(t, i){ return (i+1) + '팀: ' + t.join(', '); }).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function(){ cp.textContent = '복사됨!'; setTimeout(function(){ cp.textContent = '결과 복사하기'; }, 1500); });
+    });
+    teamResultBox.appendChild(cp);
   }
 
   function runPick(){
@@ -442,7 +461,34 @@ code,.hashrow .val {
     </ul>
 
     <h2>인원 불균형과 재추첨 규칙 안내</h2>
-    <p>팀을 나눌 때 참가자 수가 팀 개수로 정확히 나누어떨어지지 않으면, 일부 팀은 다른 팀보다 한두 명 더 많아질 수 있습니다. 이는 공정성을 해치는 것이 아니라, 인원을 최대한 고르게 배분하는 과정에서 자연스럽게 발생하는 결과입니다. 결과가 마음에 들지 않는다고 계속 다시 돌리면 무작위성의 의미가 퇴색되니, 실행 전에 규칙(예: 재추첨 없이 한 번의 결과로 확정)을 참가자들과 미리 정해두시는 것을 추천합니다.</p>
+    <p>팀을 나눌 때 참가자 수가 팀 개수로 정확히 나누어떨어지지 않으면, 일부 팀은 다른 팀보다 한 명 더 많아집니다. 두 명 이상 차이 나는 일은 없습니다. 이는 공정성을 해치는 것이 아니라, 인원을 최대한 고르게 배분하는 과정에서 자연스럽게 발생하는 결과입니다. 결과가 마음에 들지 않는다고 계속 다시 돌리면 무작위성의 의미가 퇴색되니, 실행 전에 규칙(예: 재추첨 없이 한 번의 결과로 확정)을 참가자들과 미리 정해두시는 것을 추천합니다.</p>
+
+    <h2>인원수별로 팀이 이렇게 나뉩니다</h2>
+    <p>이름을 섞은 뒤 1팀부터 한 명씩 돌아가며 넣기 때문에, 남는 사람은 항상 앞 번호 팀에 들어갑니다. 실행하기 전에 몇 명씩 나뉘는지 미리 볼 수 있습니다.</p>
+    <table>
+      <tr><th>참가자</th><th>팀 개수</th><th>팀별 인원</th></tr>
+      <tr><td>7명</td><td>2팀</td><td>4 · 3</td></tr>
+      <tr><td>10명</td><td>3팀</td><td>4 · 3 · 3</td></tr>
+      <tr><td>13명</td><td>4팀</td><td>4 · 3 · 3 · 3</td></tr>
+      <tr><td>22명</td><td>4팀</td><td>6 · 6 · 5 · 5</td></tr>
+      <tr><td>25명</td><td>6팀</td><td>5 · 4 · 4 · 4 · 4 · 4</td></tr>
+    </table>
+    <h2>실력이 비슷하게 나누고 싶을 때</h2>
+    <p>그냥 섞으면 잘하는 사람이 한 팀에 몰릴 수 있습니다. 이럴 때는 두 번에 나눠 돌리면 됩니다. 10명을 두 팀으로 나누는 예입니다.</p>
+    <ol>
+      <li>잘하는 사람 4명의 이름만 넣고 2팀으로 나눕니다. 팀마다 2명씩 들어갑니다.</li>
+      <li>결과를 복사해 둔 뒤, 나머지 6명만 넣고 다시 2팀으로 나눕니다.</li>
+      <li>같은 번호끼리 합치면 팀마다 잘하는 사람 2명과 나머지 3명이 됩니다.</li>
+    </ol>
+    <p>두 묶음이 모두 홀수라면 남는 사람이 둘 다 1팀으로 갑니다. 이때는 두 번째 결과의 1팀과 2팀을 바꿔서 합치면 인원이 맞습니다.</p>
+    <h2>발표 순서와 여러 명 추첨에도 쓸 수 있습니다</h2>
+    <ul>
+      <li><b>순서 정하기:</b> 팀 개수를 참가자 수와 똑같이 넣으면 한 팀에 한 명씩 들어갑니다. 1팀이 첫 번째, 2팀이 두 번째 순서가 됩니다. 20명까지 가능합니다.</li>
+      <li><b>당첨자 여러 명:</b> 한 명 뽑기는 뽑힌 사람을 명단에서 빼지 않습니다. 당첨된 이름을 지우고 다시 눌러야 같은 사람이 두 번 뽑히지 않습니다.</li>
+      <li><b>같은 팀이 되면 안 되는 두 사람:</b> 두 사람만 먼저 2팀으로 나눈 뒤, 나머지 인원을 나눠 합치면 됩니다.</li>
+    </ul>
+    <h2>“또 같은 팀이네”가 자주 나오는 이유</h2>
+    <p>무작위로 나눠도 특정한 두 사람이 같은 팀이 되는 일은 생각보다 흔합니다. 10명을 5명씩 두 팀으로 나누면 두 사람이 같은 팀이 될 확률은 9분의 4, 약 44%입니다. 8명을 2명씩 네 팀으로 나누면 7분의 1, 약 14%입니다. 매번 다른 짝이 필요하면 지난 결과를 적어 두고 겹치는 사람을 먼저 떼어 놓는 편이 낫습니다.</p>
 
     <h2>팀 나누기 관련 질문</h2>
     <div class="faqitem">
@@ -456,6 +502,13 @@ code,.hashrow .val {
     <div class="faqitem">
       <div class="q">Q. 입력한 명단이 저장되나요?</div>
       <div class="a">아니요. 이 도구는 브라우저 안에서만 처리되며, 입력하신 명단은 어디로도 전송되거나 저장되지 않습니다.</div>
+    </div>
+    <h2>함께 쓰면 좋은 도구와 글</h2>
+    <div class="related">
+      <a href="menu-tool.html">오늘의 메뉴 추천<span>모임 메뉴도 고르기 어려울 때</span></a>
+      <a href="dday-tool.html">D-Day 계산기<span>모임 날짜까지 며칠 남았는지</span></a>
+      <a href="mini-games-20.html">랜덤 미니게임 20종<span>벌칙이나 내기를 정할 때</span></a>
+      <a href="guide-hangover-drive.html">술 마신 다음 날 아침, 왜 아직 음주운전일까: 술 깨는 시간 계산<span>회식 다음 날 운전하기 전에</span></a>
     </div>
   </div>
 </div>

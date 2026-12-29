@@ -12,11 +12,10 @@
   function toolRow(x){return '<li data-i="'+esc(x.id)+'" data-c="'+esc(x.cat)+'"'+(x.rec?' data-r':'')+'><a href="'+href(x)+'">'+esc(x.name)+'</a><button type="button" class="star" data-s="'+esc(x.id)+'" aria-pressed="false" aria-label="'+esc(x.name)+' 즐겨찾기" hidden>☆</button></li>'}
   function guideRow(x,desc){return '<li data-i="'+esc(x.id)+'"><a href="'+href(x)+'"><span>'+esc(x.label)+'</span>'+esc(x.name)+(desc?'<small>'+esc(x.desc)+'</small>':'')+'</a></li>'}
   function newest(a){return a.map(function(x,i){return{x:x,i:i}}).sort(function(p,q){return(q.x.date||'').localeCompare(p.x.date||'')||p.i-q.i}).map(function(o){return o.x})}
-  var FIRST=6;
   var V={
-    topics:function(S){return S.topics.map(function(t,n){
+    topics:function(S){return S.topics.map(function(t){
       var m=map(S),more=topicItems(S,t).length-t.steps.length;
-      return '<article'+(n>=FIRST?' class="later"':'')+'><h3>'+esc(t.title)+'</h3><ol>'+t.steps.slice(0,4).filter(function(s){return m[s[0]]}).map(function(s){return '<li><a href="'+esc(s[0])+'.html">'+esc(s[1])+'</a></li>'}).join('')+'</ol>'+(more>0?'<a class="rel" href="tools.html?topic='+esc(t.id)+'">관련 글·도구 '+more+'개 더 보기</a>':'')+'</article>'}).join('')},
+      return '<article id="sit-'+esc(t.id)+'"><h3>'+esc(t.title)+'</h3><ol>'+t.steps.filter(function(s){return m[s[0]]}).map(function(s){return '<li><a href="'+esc(s[0])+'.html">'+esc(s[1])+'</a></li>'}).join('')+'</ol>'+(more>0?'<a class="rel" href="tools.html?topic='+esc(t.id)+'">관련 글·도구 '+more+'개 더 보기</a>':'')+'</article>'}).join('')},
     cats:function(S){return S.cats.map(function(c){return '<button type="button" data-f="'+esc(c.id)+'" aria-pressed="false">'+esc(c.name)+'</button>'}).join('')},
     topicChips:function(S){return S.topics.map(function(t){return '<button type="button" data-t="'+esc(t.id)+'" aria-pressed="false">'+esc(t.short)+'</button>'}).join('')},
     groups:function(S){return S.cats.map(function(c){var L=S.tools.filter(function(x){return x.cat===c.id});return L.length?'<section class="grp" id="'+esc(c.id)+'"><h2>'+esc(c.name)+' <small>'+L.length+'개</small></h2><ul class="rows">'+L.map(toolRow).join('')+'</ul></section>':''}).join('')},

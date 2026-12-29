@@ -78,6 +78,16 @@
   .ring .plant{font-size:40px;line-height:1;}
   .ring .tm{font-size:34px;font-weight:700;margin-top:4px;}
   .ring .sub{font-size:11px;color:var(--sub);margin-top:2px;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+  @media (max-width:460px){.infosection th,.infosection td{padding:8px 6px;font-size:13px !important;}}
+  .infosection caption{text-align:left;font-size:12px;color:var(--sub);padding-bottom:6px;}
+  .infosection ol{padding-left:20px;margin:0 0 10px;}
+  .infosection ol li{font-size:13px;line-height:1.85;margin-bottom:6px;}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
+  @media (max-width:460px){.related{grid-template-columns:1fr;}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
+  .related a span{display:block;color:var(--sub);font-size:12px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -329,10 +339,51 @@ code,.hashrow .val {
     <p>웹페이지는 스마트폰을 멀리 두도록 강제할 수 없고, 이 타이머도 같은 기기에서 다른 탭이나 앱으로 이동했는지만 알 수 있어요. 스마트폰에서 이 화면만 켜 두면 화면이 자동으로 꺼지는 것도 이탈로 기록될 수 있으니, PC나 태블릿에 켜 두고 폰은 멀리 두는 방식을 권해요. 운전 중이거나 안전이 필요한 상황에서는 사용하지 마세요. 이 도구는 휴식과 습관 형성을 돕는 참고용이며 의학적 치료나 상담을 대신하지 않아요. 기록은 이 브라우저에만 저장돼요.</p>
     <h2>디톡스 습관을 이어가는 요령</h2>
     <p>처음부터 길게 잡기보다 10분처럼 짧은 시간으로 시작해서 일주일 동안 매일 완주하는 데 집중해보세요. 알림은 미리 꺼 두고, 폰은 눈에 안 보이는 곳이나 다른 방에 두면 훨씬 쉬워져요. 같은 시간대에 반복하면 습관이 되기 쉬워서, 식사 직후나 잠들기 1시간 전처럼 정해 둔 시간에 하는 것을 추천해요. 이탈 횟수가 줄어드는 것을 목표로 삼고, 하루를 놓쳐도 다음 날 다시 이어가면 돼요.</p>
+    <h2>시간별로 무엇을 하면 좋을까</h2>
+    <p>폰만 내려놓고 할 일을 정하지 않으면 금세 다시 집게 돼요. 시작하기 전에 할 일을 하나만 골라 두세요.</p>
+    <table>
+      <tr><th>시간</th><th>어울리는 때</th><th>폰 대신 할 일</th></tr>
+      <tr><td>10분</td><td>처음 해보는 날, 점심 뒤</td><td>스트레칭, 책상 정리, 물 마시기</td></tr>
+      <tr><td>30분</td><td>식사 시간, 공부 한 단락</td><td>대화하며 밥 먹기, 문제 풀기</td></tr>
+      <tr><td>1시간</td><td>잠들기 전</td><td>씻기, 종이책 읽기, 내일 준비</td></tr>
+      <tr><td>2시간</td><td>주말 오전, 집중해서 할 일</td><td>산책, 요리, 과제 한 편</td></tr>
+    </table>
+    <h2>결과 화면 읽는 법</h2>
+    <table>
+      <tr><th>이탈 횟수</th><th>결과</th><th>다음에 해볼 것</th></tr>
+      <tr><td>0회</td><td>방해 없는 완주</td><td>같은 시간으로 며칠 더 하고 한 단계 늘리기</td></tr>
+      <tr><td>1~2회</td><td>거의 방해 없이 완주</td><td>어떤 알림 때문이었는지 적고 그 알림 끄기</td></tr>
+      <tr><td>3회 이상</td><td>흔들렸지만 끝까지 완주</td><td>시간을 한 단계 줄이고 폰을 다른 방에 두기</td></tr>
+    </table>
+    <p>순수 집중 시간은 지난 시간에서 화면을 떠나 있던 시간을 뺀 값이에요. 예를 들어 30분을 채우는 동안 두 번, 합쳐서 6분을 떠나 있었다면 24분으로 나와요.</p>
+    <h2>4주 동안 늘려 가는 예시</h2>
+    <table>
+      <tr><th>기간</th><th>하루 목표</th><th>확인할 것</th></tr>
+      <tr><td>1주차</td><td>10분, 매일 같은 시간</td><td>빠뜨리지 않고 했는지</td></tr>
+      <tr><td>2주차</td><td>30분</td><td>이탈이 2회 이하인지</td></tr>
+      <tr><td>3주차</td><td>30분 두 번</td><td>식사와 잠들기 전에도 되는지</td></tr>
+      <tr><td>4주차</td><td>1시간</td><td>이탈 없이 완주한 날이 있는지</td></tr>
+    </table>
+    <p>몸에 무리가 가는 일이 아니니 순서를 꼭 지킬 필요는 없어요. 힘든 주에는 10분으로 돌아가도 연속 일수는 이어져요.</p>
+    <h2>켜 두기 전에 바꿔 둘 설정</h2>
+    <ul>
+      <li>PC의 화면 꺼짐 시간을 디톡스 시간보다 길게 바꿔요. 화면이 꺼지면 이탈로 기록될 수 있어요.</li>
+      <li>끝날 때 알림 소리가 나지 않아요. 시간을 꼭 지켜야 한다면 주방 타이머를 함께 써요.</li>
+      <li>폰에는 전화만 울리게 하는 방해 금지 모드를 켜요. 가족의 급한 연락을 놓치지 않을 수 있어요.</li>
+      <li>남은 시간은 실제 시각으로 계산돼서, 다른 화면에 다녀와도 타이머는 멈추지 않아요.</li>
+    </ul>
+
     <h2>자주 묻는 질문</h2>
     <div class="faqitem"><div class="q">Q. 이탈 횟수는 어떻게 세나요?</div><div class="a">브라우저가 이 화면이 가려졌는지(다른 탭이나 앱으로 이동, 화면 꺼짐)를 알려주는 기능을 써서, 가려질 때마다 1회로 세고 가려진 시간을 더해요.</div></div>
     <div class="faqitem"><div class="q">Q. 중간에 포기하면 기록은 어떻게 되나요?</div><div class="a">완주한 기록만 누적 시간과 연속 일수에 들어가요. 중단한 기록은 결과 화면에서만 확인할 수 있어요.</div></div>
     <div class="faqitem"><div class="q">Q. 기록은 어디에 저장되나요?</div><div class="a">이 브라우저에만 저장되고 서버로 전송되지 않아요. 사이트 데이터를 지우면 기록도 사라져요.</div></div>
+    <h2>함께 쓰면 좋은 도구와 글</h2>
+    <div class="related">
+      <a href="focus-rpg-timer.html">RPG 레벨업 집중 타이머<span>집중 시간을 게임처럼 채우기</span></a>
+      <a href="mind-blank-timer.html">멍때리기 챌린지<span>짧게 멍하니 쉬고 싶을 때</span></a>
+      <a href="sleep-cycle.html">수면 주기 계산기<span>폰을 내려놓고 몇 시에 잘지</span></a>
+      <a href="guide-study-review.html">영어단어 하루 몇 개가 적당할까: 복습까지 넣은 시험 계획 계산<span>폰 없는 시간에 공부량 정하기</span></a>
+    </div>
   </div>
 
   <footer>

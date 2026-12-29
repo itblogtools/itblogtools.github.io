@@ -70,6 +70,16 @@
   .guide .step .num{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--accent-dim);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
   .guide .step b{color:var(--text);}
   .guide .tip{margin-top:6px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--sub);line-height:1.6;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+  @media (max-width:460px){.infosection th,.infosection td{padding:8px 6px;font-size:13px !important;}}
+  .infosection caption{text-align:left;font-size:12px;color:var(--sub);padding-bottom:6px;}
+  .infosection ol{padding-left:20px;margin:0 0 10px;}
+  .infosection ol li{font-size:13px;line-height:1.85;margin-bottom:6px;}
+  .related{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
+  @media (max-width:460px){.related{grid-template-columns:1fr;}}
+  .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
+  .related a span{display:block;color:var(--sub);font-size:12px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -316,6 +326,42 @@ code,.hashrow .val {
     <h2>IP 위치 정보의 정확도와 개인정보 안내</h2>
     <p>표시되는 위치 정보는 GPS 기반의 정확한 실시간 위치가 아니라, IP 대역이 등록된 통신사 회선 정보를 기반으로 추정한 대략적인 지역입니다. 실제 거주지와 차이가 날 수 있습니다. 또한 공용 와이파이나 회사 네트워크를 사용 중이라면, 표시되는 IP가 개인이 아니라 그 네트워크 전체가 공유하는 IP일 수 있어 위치 정보가 실제 접속 위치와 다르게 나올 수 있습니다. IP 주소 자체는 어떤 웹사이트에 접속하든 이미 자동으로 전달되는 정보이므로, 이 도구를 사용하는 것 자체가 별도의 위험을 추가하지는 않습니다.</p>
 
+    <h2>컴퓨터 설정에 나오는 IP와 다른 이유</h2>
+    <p>공유기를 쓰면 IP 주소가 두 개입니다. 집 안에서만 쓰는 사설 IP와, 인터넷에서 보이는 공인 IP입니다. 이 페이지에 나오는 것은 공인 IP입니다. 같은 와이파이를 쓰는 가족은 보통 같은 공인 IP로 나옵니다.</p>
+    <table>
+      <tr><th>구분</th><th>사설 IP</th><th>공인 IP</th></tr>
+      <tr><td>누가 정하나</td><td>집이나 회사의 공유기</td><td>통신사</td></tr>
+      <tr><td>보이는 범위</td><td>같은 공유기 안</td><td>인터넷 전체</td></tr>
+      <tr><td>생김새</td><td>192.168.x.x, 10.x.x.x, 172.16~31.x.x</td><td>그 밖의 대부분의 주소</td></tr>
+      <tr><td>확인하는 곳</td><td>기기의 와이파이 설정</td><td>이 페이지</td></tr>
+    </table>
+    <p>숫자 네 개가 아니라 콜론(:)이 섞인 긴 주소가 나올 수도 있습니다. 새 방식인 IPv6 주소이며 고장이 아닙니다.</p>
+    <h2>VPN이 켜졌는지 확인하는 순서</h2>
+    <ol>
+      <li>VPN을 끄고 이 페이지를 열어 IP와 통신사를 적어 둡니다.</li>
+      <li>VPN을 연결하고 페이지를 새로고침합니다.</li>
+      <li>IP와 통신사가 모두 바뀌었으면 브라우저가 VPN을 거치고 있는 것입니다.</li>
+      <li>그대로라면 VPN 앱의 연결 상태와 “일부 앱만 VPN 사용” 설정을 확인합니다.</li>
+    </ol>
+    <p>회사 VPN은 회사 시스템에 갈 때만 거치도록 설정된 경우가 많습니다. 이때는 정상으로 연결돼도 이 페이지의 IP가 바뀌지 않을 수 있습니다.</p>
+    <h2>화면에 나온 정보, 이렇게 쓰세요</h2>
+    <table>
+      <tr><th>항목</th><th>쓰임</th></tr>
+      <tr><td>공인 IP</td><td>회사나 서버 관리자가 “접속 IP를 알려 달라”고 할 때</td></tr>
+      <tr><td>ISP (통신사)</td><td>와이파이인지 휴대폰 데이터인지 구분할 때</td></tr>
+      <tr><td>브라우저·운영체제</td><td>사이트 오류를 문의할 때 함께 적기</td></tr>
+      <tr><td>브라우저 창 크기</td><td>화면이 깨져 보인다고 알릴 때</td></tr>
+      <tr><td>기기 픽셀 비율</td><td>화면 캡처 크기가 해상도와 다른 이유를 알고 싶을 때</td></tr>
+    </table>
+    <p>휴대폰의 화면 해상도는 제품 설명보다 작게 나옵니다. 예를 들어 390 × 844에 픽셀 비율이 3x라면 실제 화면은 세 배인 1170 × 2532 픽셀입니다.</p>
+    <h2>IP 주소로 알 수 있는 것과 없는 것</h2>
+    <ul>
+      <li>통신사와 대략적인 지역은 추정할 수 있지만, 이름이나 정확한 집 주소는 알 수 없습니다.</li>
+      <li>가입자 정보는 통신사가 갖고 있으며 일반인이 조회할 수 없습니다.</li>
+      <li>집 인터넷의 IP는 공유기를 다시 켜거나 시간이 지나면 바뀔 수 있습니다. 바뀌지 않는 IP가 필요하면 통신사의 고정 IP 상품을 알아봐야 합니다.</li>
+      <li>공개 게시판에 IP가 보이는 화면을 그대로 올리지 않는 것이 좋습니다.</li>
+    </ul>
+
     <h2>IP 확인 관련 FAQ</h2>
     <div class="faqitem">
       <div class="q">Q. VPN을 켰는데도 IP가 그대로 표시돼요.</div>
@@ -328,6 +374,13 @@ code,.hashrow .val {
     <div class="faqitem">
       <div class="q">Q. 이 정보가 어딘가에 저장되나요?</div>
       <div class="a">아니요. 화면에 조회 결과를 표시만 할 뿐, 조회 기록을 서버에 저장하지 않습니다.</div>
+    </div>
+    <h2>함께 쓰면 좋은 도구와 글</h2>
+    <div class="related">
+      <a href="password-tool.html">비밀번호 생성·강도 확인<span>공유기 비밀번호를 바꿀 때</span></a>
+      <a href="filesize-tool.html">파일 용량·다운로드 시간<span>인터넷 속도로 내려받는 시간 계산</span></a>
+      <a href="hash-tool.html">해시 생성기<span>받은 파일이 원본인지 확인</span></a>
+      <a href="pc-game-check.html">PC 게임 사양 체크<span>게임이 느린 이유가 사양일 때</span></a>
     </div>
   </div>
 </div>
@@ -367,6 +420,13 @@ code,.hashrow .val {
   var ua = navigator.userAgent;
 
   function detectBrowser(ua){
+    if (/KAKAOTALK/i.test(ua)) return '카카오톡 안의 브라우저';
+    if (/NAVER\(/i.test(ua)) return '네이버 앱 안의 브라우저';
+    if (ua.indexOf('SamsungBrowser/') > -1) return '삼성 인터넷';
+    if (ua.indexOf('Whale/') > -1) return '네이버 웨일';
+    if (ua.indexOf('CriOS/') > -1) return 'Google Chrome';
+    if (ua.indexOf('FxiOS/') > -1) return 'Firefox';
+    if (/Edg(A|iOS)\//.test(ua)) return 'Microsoft Edge';
     if (ua.indexOf('Edg/') > -1) return 'Microsoft Edge';
     if (ua.indexOf('Chrome/') > -1 && ua.indexOf('OPR/') === -1) return 'Google Chrome';
     if (ua.indexOf('Safari/') > -1 && ua.indexOf('Chrome/') === -1) return 'Safari';
@@ -376,9 +436,10 @@ code,.hashrow .val {
   }
   function detectOS(ua){
     if (ua.indexOf('Windows NT') > -1) return 'Windows';
+    if (ua.indexOf('iPhone') > -1) return 'iOS';
+    if (ua.indexOf('iPad') > -1 || (ua.indexOf('Macintosh') > -1 && navigator.maxTouchPoints > 1)) return 'iPadOS';
     if (ua.indexOf('Mac OS X') > -1) return 'macOS';
     if (ua.indexOf('Android') > -1) return 'Android';
-    if (ua.indexOf('iPhone') > -1 || ua.indexOf('iPad') > -1) return 'iOS';
     if (ua.indexOf('Linux') > -1) return 'Linux';
     return '알 수 없음';
   }
