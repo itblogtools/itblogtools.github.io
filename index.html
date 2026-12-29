@@ -8,7 +8,7 @@
 <meta name="description" content="퇴사, 이직, 집, 결혼, 장례처럼 상황에 맞는 계산기와 체크리스트를 순서대로 찾아보세요. 생활·개발·놀이까지 무료 웹 도구를 회원가입 없이 씁니다.">
 <link rel="canonical" href="https://itblogtools.github.io/">
 <meta property="og:title" content="IT 도구모음 | 생활 계산기부터 개발자 도구까지"><meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=b355f6b5">
 </head>
 <body>
 <nav aria-label="주 메뉴"><div><a href="index.html" aria-current="page"><b>IT 도구모음</b></a><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div></nav>
@@ -31,8 +31,8 @@
 <details><summary>계산 결과를 그대로 믿어도 되나요?</summary><p>참고용으로 활용하세요. 세금·연금·대출처럼 중요한 결정은 전문가나 공식 기관에서 다시 확인하시길 권합니다.</p></details>
 <details><summary>최근 사용과 즐겨찾기는 어디에 저장되나요?</summary><p>지금 쓰는 브라우저에만 저장되며 외부로 전송하지 않습니다. 다른 기기에서는 보이지 않고, 브라우저의 사이트 데이터를 지우면 함께 사라집니다.</p></details>
 </main>
-<script src="site-data.js"></script>
-<script src="site-home.js"></script>
+<script src="site-data.js?v=32d9120e"></script>
+<script src="site-home.js?v=839a1dc5"></script>
 <script>
 if(location.hash.indexOf('#cat-')===0)location.replace('tools.html'+location.hash);
 (function(){
@@ -45,7 +45,7 @@ if(location.hash.indexOf('#cat-')===0)location.replace('tools.html'+location.has
     $('mine').hidden=!(n||r);T.stars();
   }
   T.onfav=mine;
-  function sit(k){$('sit').querySelectorAll('article').forEach(function(a){a.hidden=a.id!=='sit-'+k});$('sitTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===k)})}
+  function sit(k){var B=[].slice.call($('sitTabs').querySelectorAll('button')),n=B.map(function(b){return b.dataset.t}).indexOf(k);$('sit').querySelectorAll('article').forEach(function(a,i){a.hidden=i!==n});$('sitTabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t===k)})}
   $('sitTabs').hidden=false;$('sit').classList.add('one');$('sitTabs').onclick=function(e){var b=e.target.closest('button');if(b)sit(b.dataset.t)};
   sit($('sitTabs').querySelector('button').dataset.t);
   function tab(k){$('all').className='pick';document.querySelectorAll('#all li').forEach(function(l){l.hidden=k==='r'?!l.hasAttribute('data-r'):l.dataset.c!==k});$('tabs').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===k)})}
