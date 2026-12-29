@@ -79,6 +79,7 @@
   .board.g5{grid-template-columns:repeat(5,1fr);}
   .board.g4{grid-template-columns:repeat(4,1fr);}
   .board.g3{grid-template-columns:repeat(3,1fr);}
+  .board.g6{grid-template-columns:repeat(6,1fr);gap:5px;}
   .board.freefield{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;}
   .board.auto-h{aspect-ratio:auto;}
 
@@ -183,7 +184,16 @@
   .hidden{display:none !important;}
   footer{color:var(--sub);font-size:11px;text-align:center;padding:6px 0 2px;}
 
-  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
+  .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
+  .infosection th,.infosection td{border:1px solid var(--line);padding:8px 6px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
+</style>
 <style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 
 <style id="ittools-unified-theme">
@@ -435,6 +445,7 @@ code,.hashrow .val {
 }
 </style>
 <link rel="stylesheet" href="readability.css">
+<style>.infosection table{min-width:0 !important;font-size:14px !important}.infosection .tblwrap table{min-width:0 !important}</style>
 </head>
 <body>
 <nav class="sitenav">
@@ -459,16 +470,18 @@ code,.hashrow .val {
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
     <div class="body">
-      <div class="step"><span class="num">1</span><span><b>'게임 시작'</b> 버튼을 누르면 20종 중 하나가 무작위로 실행돼요. 어떤 게임이 나올지는 시작해봐야 알 수 있어요.</span></div>
+      <div class="step"><span class="num">1</span><span><b>'게임 시작'</b> 버튼을 누르면 20종 중 하나가 무작위로 실행돼요. 원하는 게임과 난이도를 미리 고를 수도 있어요.</span></div>
       <div class="step"><span class="num">2</span><span>화면 상단 <b>GOAL</b>에 표시된 목표(다음 숫자, 남은 개수 등)를 확인하면서 진행하세요.</span></div>
       <div class="step"><span class="num">3</span><span>목표를 다 채우면 자동으로 <b>완료 시간</b>이 기록되고 결과 화면으로 넘어가요.</span></div>
-      <div class="step"><span class="num">4</span><span><b>'다시 하기'</b>를 누르면 또 다른 게임이 무작위로 나올 수 있어요. 게임별 최고기록은 각각 따로 저장돼요.</span></div>
+      <div class="step"><span class="num">4</span><span><b>'다시 하기'</b>를 누르면 이어서 할 수 있어요. 무작위로 골랐다면 다른 게임이 나올 수 있어요. 최고기록은 게임과 난이도마다 따로 저장돼요.</span></div>
       <div class="tip">💡 오답을 선택하면 빨갛게 흔들리며 표시돼요. 당황하지 말고 다시 정확한 곳을 눌러주세요.</div>
     </div>
   </details>
 
   <div id="startscreen" class="startscreen">
-    <p>숫자맞추기 · 순발력 퀴즈 · 클릭게임 등 20종 중 하나가 무작위로 나와요.<br>어떤 게임이 걸릴지는 시작해봐야 압니다.</p>
+    <p>숫자맞추기 · 순발력 퀴즈 · 클릭게임 등 20종을 무작위로 즐기거나<br>하고 싶은 게임을 골라서 시작해 보세요.</p>
+    <div class="optrow"><label class="optlbl" for="gameSel" style="display:block;">게임 고르기</label><select id="gameSel" style="width:100%;padding:12px;font-size:15px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-family:inherit;"></select></div>
+    <div id="optBox"></div>
     <button class="primary" id="startBtn">게임 시작</button>
   </div>
 
@@ -479,14 +492,17 @@ code,.hashrow .val {
     <div class="big" id="resultLabel">클리어!</div>
     <div class="time" id="finalTime">0.0s</div>
     <div class="best" id="bestLabel"></div>
-    <button class="primary" id="retryBtn">다시 하기 (다른 게임일 수 있어요)</button>
+    <button class="primary" id="retryBtn">다시 하기</button>
+    <button type="button" id="menuBtn" style="background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:11px 18px;font-size:13px;font-family:inherit;cursor:pointer;">게임·난이도 바꾸기</button>
   </div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="adslot" id="ad-bottom">광고 영역 (예: 결과 화면 하단 배너)</div>
 
   <div class="infosection">
     <h2>랜덤 미니게임 20종 소개</h2>
-    <p>랜덤 미니게임은 숫자 순서 터치, 순발력 퀴즈, 카드 짝 맞추기 등 20종의 짧은 게임 중 하나가 매번 무작위로 실행되는 미니게임 모음입니다. '게임 시작' 버튼을 누르면 어떤 게임이 나올지 알 수 없고, 한 판이 보통 1~3분 안에 끝나서 짧게 쉬어가기 좋습니다. 게임별 최고기록은 각각 따로 저장되어, 같은 게임이 다시 나왔을 때 이전 기록과 비교해볼 수 있습니다.</p>
+    <p>랜덤 미니게임은 숫자 순서 터치, 순발력 퀴즈, 카드 짝 맞추기 등 20종의 짧은 게임을 모은 곳입니다. 무작위로 시작하거나 하고 싶은 게임을 직접 고를 수 있고, 난이도도 세 단계로 나뉩니다. 한 판이 보통 1~3분 안에 끝나서 짧게 쉬어가기 좋습니다. 게임별 최고기록은 각각 따로 저장되어, 같은 게임이 다시 나왔을 때 이전 기록과 비교해볼 수 있습니다.</p>
 
     <h2>짧은 쉬는 시간에 즐길 게임이 필요해서</h2>
     <p>업무나 공부 중 잠깐 쉬고 싶을 때, 무거운 게임을 설치하기는 부담스럽고 그렇다고 뭘 할지 고민하는 시간도 아까울 때가 있습니다. 매번 같은 게임만 반복하면 금방 질리기도 합니다. 그래서 짧게 즐길 수 있는 여러 종류의 게임을 하나로 묶고, 무작위로 실행되도록 만들어 매번 새로운 느낌을 받을 수 있도록 설계했습니다. 설치나 로그인 없이 브라우저에서 바로 실행되는 것도 짧은 휴식 시간에 잘 맞는 방식이라고 생각했습니다.</p>
@@ -500,7 +516,7 @@ code,.hashrow .val {
     </ul>
 
     <h2>게임 이용 시 알아둘 점</h2>
-    <p>최고기록은 이 브라우저(이 기기)에만 저장되며, 다른 기기나 브라우저에서는 별도로 기록됩니다. 브라우저의 사이트 데이터를 삭제하면 저장된 최고기록도 함께 사라질 수 있습니다. 게임 종류와 배치는 매판 무작위로 결정되기 때문에, 원하는 특정 게임만 골라서 플레이하는 기능은 제공하지 않습니다. 모든 게임은 브라우저 안에서만 동작하며 별도의 데이터를 서버로 전송하지 않습니다.</p>
+    <p>최고기록은 이 브라우저(이 기기)에만 저장되며, 다른 기기나 브라우저에서는 별도로 기록됩니다. 브라우저의 사이트 데이터를 삭제하면 저장된 최고기록도 함께 사라질 수 있습니다. 숫자와 카드 배치는 매판 무작위로 바뀝니다. 하고 싶은 게임이 정해져 있다면 '게임 고르기'에서 선택하세요. 모든 게임은 브라우저 안에서만 동작하며 별도의 데이터를 서버로 전송하지 않습니다.</p>
 
     <h2>20가지 게임, 무엇을 겨루나요</h2>
 <p>짧은 시간에 끝나는 게임이 모여 있어서, 점심시간이나 이동 중에 가볍게 한두 판 즐기기 좋아요. 게임은 크게 다섯 종류로 나눌 수 있습니다.</p>
@@ -516,10 +532,24 @@ code,.hashrow .val {
 <li><b>기억 게임은 묶어서 외우기</b>: 순서 기억하기는 하나씩이 아니라 두세 개씩 묶어서 외우면 더 긴 순서를 기억할 수 있어요.</li>
 </ul>
 <p>함께 즐기면 좋은 도구: <a href="typing-tool.html" style="color:var(--accent);">타자연습기</a> · <a href="chosung-tool.html" style="color:var(--accent);">초성퀴즈</a> · <a href="vocab-tool.html" style="color:var(--accent);">영어단어 암기장</a></p>
-<h2>미니게임 관련 질문</h2>
+<h2>난이도는 게임마다 이렇게 달라요</h2>
+    <p>보통은 예전과 같은 규칙이에요. 난이도마다 기록을 따로 저장하니 예전 최고기록도 그대로 남아 있어요.</p>
+    <table>
+      <tr><th>게임</th><th>쉬움</th><th>보통</th><th>어려움</th></tr>
+      <tr><td>숫자 순서·역순 터치</td><td>16칸</td><td>25칸</td><td>36칸</td></tr>
+      <tr><td>빠른 계산</td><td>5문제, 9까지</td><td>8문제, 20까지</td><td>15문제, 90까지</td></tr>
+      <tr><td>그 밖의 퀴즈</td><td>5문제</td><td>8~10문제</td><td>15문제</td></tr>
+      <tr><td>빠른 클릭</td><td>큰 과녁 10개</td><td>15개</td><td>작은 과녁 25개</td></tr>
+      <tr><td>카드 짝 맞추기</td><td>6쌍</td><td>8쌍</td><td>10쌍</td></tr>
+      <tr><td>순서 기억하기</td><td>4단계</td><td>6단계</td><td>8단계</td></tr>
+      <tr><td>두더지 잡기</td><td>8마리, 느리게</td><td>12마리</td><td>20마리, 빠르게</td></tr>
+      <tr><td>숫자 밀기 퍼즐</td><td>8칸, 조금 섞음</td><td>8칸</td><td>15칸</td></tr>
+      <tr><td>단어 타이핑</td><td>4개</td><td>6개</td><td>10개</td></tr>
+    </table>
+    <h2>미니게임 관련 질문</h2>
     <div class="faqitem">
       <div class="q">Q. 원하는 게임만 골라서 할 수는 없나요?</div>
-      <div class="a">현재는 20종 중 무작위로 실행되는 방식만 지원합니다. 다시 하기를 눌러 원하는 게임이 나올 때까지 시도해보실 수는 있습니다.</div>
+      <div class="a">고를 수 있어요. 시작 화면의 '게임 고르기'에서 원하는 게임을 선택하고 난이도를 정하면 됩니다. '다시 하기'를 누르면 같은 게임이 이어져요.</div>
     </div>
     <div class="faqitem">
       <div class="q">Q. 최고기록이 갑자기 사라졌어요.</div>
@@ -549,7 +579,9 @@ code,.hashrow .val {
   var startBtn = document.getElementById('startBtn');
   var retryBtn = document.getElementById('retryBtn');
 
-  var mode = null;
+  var mode = null, LV = 'mid';
+  // 난이도에 따라 쉬움·보통·어려움 값 중 하나를 고릅니다
+  function by(e, m, h){ return LV === 'easy' ? e : LV === 'hard' ? h : m; }
   var startTime = 0;
   var timerId = null;
   var running = false;
@@ -600,6 +632,7 @@ code,.hashrow .val {
       resultLabel.textContent = '클리어! (' + mode.label + ')';
       bestLabel.textContent = '최고기록 ' + best.toFixed(1) + 's';
     }
+    if (window.PLAYLOG) PLAYLOG.add({set:mode.label, v:elapsed, low:true, text:elapsed.toFixed(1) + '초'});
     renderBest(mode.storeKey);
 
     setTimeout(function(){
@@ -687,8 +720,8 @@ code,.hashrow .val {
 
   // quiz round builders
   function buildMath(){
-    var a = Math.floor(Math.random()*20)+1;
-    var b = Math.floor(Math.random()*20)+1;
+    var a = Math.floor(Math.random()*by(9, 20, 90))+1;
+    var b = Math.floor(Math.random()*by(9, 20, 90))+1;
     var op = Math.random() < 0.5 ? '+' : '-';
     var answer = op === '+' ? a + b : a - b;
     var opts = [answer, answer + Math.floor(Math.random()*5) + 1, answer - (Math.floor(Math.random()*5) + 1)];
@@ -696,8 +729,8 @@ code,.hashrow .val {
     return { prompt: a + ' ' + op + ' ' + b + ' = ?', options: opts.map(function(n){ return {label:String(n)}; }), correctIndex: opts.indexOf(answer) };
   }
   function buildTrueFalse(){
-    var a = Math.floor(Math.random()*15)+1;
-    var b = Math.floor(Math.random()*15)+1;
+    var a = Math.floor(Math.random()*by(9, 15, 80))+1;
+    var b = Math.floor(Math.random()*by(9, 15, 80))+1;
     var real = a + b;
     var isTrue = Math.random() < 0.5;
     var shown = isTrue ? real : real + (Math.floor(Math.random()*5) + 1) * (Math.random()<0.5?-1:1);
@@ -751,13 +784,13 @@ code,.hashrow .val {
   function initClickTarget(){
     board.className = 'board freefield';
     board.innerHTML = '';
-    var total = 15;
+    var total = by(10, 15, 25);
     var hit = 0;
     goalVal.textContent = total;
 
     function spawn(){
       var rect = board.getBoundingClientRect();
-      var size = 54;
+      var size = by(70, 54, 40);
       var maxX = Math.max(rect.width - size, 10);
       var maxY = Math.max(rect.height - size, 10);
       var x = Math.random() * maxX;
@@ -765,6 +798,7 @@ code,.hashrow .val {
       var t = document.createElement('div');
       t.className = 'target';
       t.textContent = 'TAP';
+      t.style.width = t.style.height = size + 'px';
       t.style.left = x + 'px';
       t.style.top = y + 'px';
       t.addEventListener('click', function(){
@@ -785,7 +819,9 @@ code,.hashrow .val {
     board.className = 'board g4';
     board.innerHTML = '';
     var symbols = ['\ud83c\udf4e','\ud83c\udf4b','\ud83c\udf47','\ud83c\udf49','\ud83c\udf53','\ud83e\udd5d','\ud83c\udf52','\ud83c\udf51'];
+    symbols = symbols.concat(['\ud83e\udd55','\ud83c\udf3d']).slice(0, by(6, 8, 10));
     var deck = shuffle(symbols.concat(symbols));
+    board.classList.toggle('auto-h', LV === 'hard');
     var flipped = [];
     var matched = 0;
     var locked = false;
@@ -797,6 +833,7 @@ code,.hashrow .val {
       card.textContent = '?';
       card.dataset.sym = sym;
       card.dataset.open = '0';
+      if (LV === 'hard') card.style.aspectRatio = '1';
       card.addEventListener('click', function(){
         if (!running || locked) return;
         if (card.dataset.open === '1') return;
@@ -835,7 +872,7 @@ code,.hashrow .val {
   function initReaction(){
     board.className = 'board auto-h';
     board.innerHTML = '';
-    var rounds = 3;
+    var rounds = by(2, 3, 6);
     var round = 0;
     goalVal.textContent = rounds;
 
@@ -881,7 +918,7 @@ code,.hashrow .val {
   function initSimon(){
     board.className = 'board g3';
     board.innerHTML = '';
-    var targetLen = 6;
+    var targetLen = by(4, 6, 8);
     goalVal.textContent = targetLen;
 
     var cells = [];
@@ -940,7 +977,7 @@ code,.hashrow .val {
   function initWhack(){
     board.className = 'board g4';
     board.innerHTML = '';
-    var total = 12;
+    var total = by(8, 12, 20);
     var hit = 0;
     goalVal.textContent = total;
 
@@ -960,7 +997,7 @@ code,.hashrow .val {
       activeIdx = Math.floor(Math.random()*cells.length);
       cells[activeIdx].classList.add('mole-active');
       clearTimeout(moleTimeout);
-      moleTimeout = setTimeout(spawn, 900);
+      moleTimeout = setTimeout(spawn, by(1300, 900, 650));
     }
     cells.forEach(function(c, i){
       c.addEventListener('click', function(){
@@ -980,23 +1017,30 @@ code,.hashrow .val {
 
   // ---------- special: 8-slide puzzle ----------
   function initSlide(){
-    board.className = 'board g3';
+    var N = by(3, 3, 4), LAST = N * N;
+    board.className = 'board g' + N;
     goalVal.textContent = '완성';
 
-    var tiles;
+    var tiles = [];
+    for (var k = 1; k < LAST; k++) tiles.push(k);
+    tiles.push(0);
     function isSolved(t){
-      for (var i=0;i<8;i++) if (t[i] !== i+1) return false;
-      return t[8] === 0;
+      for (var i = 0; i < LAST - 1; i++) if (t[i] !== i + 1) return false;
+      return t[LAST - 1] === 0;
     }
-    function isSolvable(t){
-      var arr = t.filter(function(v){ return v !== 0; });
-      var inv = 0;
-      for (var i=0;i<arr.length;i++) for (var j=i+1;j<arr.length;j++) if (arr[i] > arr[j]) inv++;
-      return inv % 2 === 0;
+    // 완성된 상태에서 빈칸을 움직여 섞으므로 언제나 풀 수 있습니다
+    function scramble(n){
+      var prev = -1;
+      while (n-- > 0){
+        var z = tiles.indexOf(0), r = Math.floor(z / N), c = z % N, near = [];
+        if (r > 0) near.push(z - N); if (r < N - 1) near.push(z + N);
+        if (c > 0) near.push(z - 1); if (c < N - 1) near.push(z + 1);
+        near = near.filter(function(x){ return x !== prev; });
+        var to = near[Math.floor(Math.random() * near.length)];
+        tiles[z] = tiles[to]; tiles[to] = 0; prev = z;
+      }
     }
-    do {
-      tiles = shuffle([1,2,3,4,5,6,7,8,0]);
-    } while (!isSolvable(tiles) || isSolved(tiles));
+    do { scramble(by(10, 120, 240)); } while (isSolved(tiles));
 
     function render(){
       board.innerHTML = '';
@@ -1008,8 +1052,8 @@ code,.hashrow .val {
         c.addEventListener('click', function(){
           if (!running) return;
           var blankIdx = tiles.indexOf(0);
-          var r1 = Math.floor(idx/3), c1 = idx%3;
-          var r2 = Math.floor(blankIdx/3), c2 = blankIdx%3;
+          var r1 = Math.floor(idx/N), c1 = idx%N;
+          var r2 = Math.floor(blankIdx/N), c2 = blankIdx%N;
           if (Math.abs(r1-r2) + Math.abs(c1-c2) === 1){
             tiles[blankIdx] = tiles[idx];
             tiles[idx] = 0;
@@ -1028,7 +1072,7 @@ code,.hashrow .val {
     board.className = 'board auto-h';
     board.innerHTML = '';
     var words = shuffle(['apple','coding','pixel','laptop','wizard','planet','rocket','simple','wonder','cloud']);
-    var rounds = 6;
+    var rounds = by(4, 6, 10);
     var round = 0;
     goalVal.textContent = rounds;
 
@@ -1062,41 +1106,60 @@ code,.hashrow .val {
   // ---------- mode registry ----------
   var MODES = [
     { key:'numtap', label:'숫자 순서 터치', storeKey:'m_numtap', init:function(){
-      var items=[]; for (var i=1;i<=25;i++) items.push(i);
-      initOrderTap(items, items.slice(), 'g5');
+      var items=[]; for (var i=1;i<=by(16, 25, 36);i++) items.push(i);
+      initOrderTap(items, items.slice(), by('g4', 'g5', 'g6'));
     }},
     { key:'reverseorder', label:'숫자 역순 터치', storeKey:'m_reverseorder', init:function(){
-      var items=[]; for (var i=1;i<=25;i++) items.push(i);
-      initOrderTap(items, items.slice().reverse(), 'g5');
+      var items=[]; for (var i=1;i<=by(16, 25, 36);i++) items.push(i);
+      initOrderTap(items, items.slice().reverse(), by('g4', 'g5', 'g6'));
     }},
     { key:'alphaorder', label:'알파벳 순서 터치', storeKey:'m_alphaorder', init:function(){
-      var items = 'ABCDEFGHIJKLMNOPQRST'.split('');
+      var items = by('ABCDEFGHIJKL', 'ABCDEFGHIJKLMNOPQRST', 'ABCDEFGHIJKLMNOPQRSTUVWX').split('');
       initOrderTap(items, items.slice(), 'g4');
     }},
     { key:'evensequence', label:'짝수만 순서대로', storeKey:'m_evenseq', init:function(){
-      var items=[]; for (var i=1;i<=20;i++) items.push(i);
+      var items=[]; for (var i=1;i<=by(10, 20, 30);i++) items.push(i);
       var seq = items.filter(function(n){ return n % 2 === 0; });
       initOrderTap(items, seq, 'g5');
     }},
-    { key:'mathquiz', label:'빠른 계산', storeKey:'m_mathquiz', init:function(){ initQuiz(8, buildMath); }},
-    { key:'truefalse', label:'참/거짓 판별', storeKey:'m_truefalse', init:function(){ initQuiz(8, buildTrueFalse); }},
-    { key:'stroop', label:'색깔 이름 맞추기', storeKey:'m_stroop', init:function(){ initQuiz(8, buildStroop); }},
-    { key:'findbig', label:'큰 수 찾기', storeKey:'m_findbig', init:function(){ initQuiz(8, function(){ return buildFindExtreme('big'); }); }},
-    { key:'findsmall', label:'작은 수 찾기', storeKey:'m_findsmall', init:function(){ initQuiz(8, function(){ return buildFindExtreme('small'); }); }},
-    { key:'signcheck', label:'양수/음수 판별', storeKey:'m_signcheck', init:function(){ initQuiz(10, buildSign); }},
-    { key:'arrowmatch', label:'화살표 맞추기', storeKey:'m_arrowmatch', init:function(){ initQuiz(10, buildArrow); }},
-    { key:'oddone', label:'다른 것 찾기', storeKey:'m_oddone', init:function(){ initQuiz(8, buildOddOne); }},
-    { key:'bigcircle', label:'큰 원 찾기', storeKey:'m_bigcircle', init:function(){ initQuiz(8, buildBigCircle); }},
+    { key:'mathquiz', label:'빠른 계산', storeKey:'m_mathquiz', init:function(){ initQuiz(by(5, 8, 15), buildMath); }},
+    { key:'truefalse', label:'참/거짓 판별', storeKey:'m_truefalse', init:function(){ initQuiz(by(5, 8, 15), buildTrueFalse); }},
+    { key:'stroop', label:'색깔 이름 맞추기', storeKey:'m_stroop', init:function(){ initQuiz(by(5, 8, 15), buildStroop); }},
+    { key:'findbig', label:'큰 수 찾기', storeKey:'m_findbig', init:function(){ initQuiz(by(5, 8, 15), function(){ return buildFindExtreme('big'); }); }},
+    { key:'findsmall', label:'작은 수 찾기', storeKey:'m_findsmall', init:function(){ initQuiz(by(5, 8, 15), function(){ return buildFindExtreme('small'); }); }},
+    { key:'signcheck', label:'양수/음수 판별', storeKey:'m_signcheck', init:function(){ initQuiz(by(5, 10, 15), buildSign); }},
+    { key:'arrowmatch', label:'화살표 맞추기', storeKey:'m_arrowmatch', init:function(){ initQuiz(by(5, 10, 15), buildArrow); }},
+    { key:'oddone', label:'다른 것 찾기', storeKey:'m_oddone', init:function(){ initQuiz(by(5, 8, 15), buildOddOne); }},
+    { key:'bigcircle', label:'큰 원 찾기', storeKey:'m_bigcircle', init:function(){ initQuiz(by(5, 8, 15), buildBigCircle); }},
     { key:'clicktarget', label:'빠른 클릭', storeKey:'m_clicktarget', init:initClickTarget },
     { key:'memory', label:'카드 짝 맞추기', storeKey:'m_memory', init:initMemory },
     { key:'reaction', label:'반응속도 테스트', storeKey:'m_reaction', init:initReaction },
     { key:'simon', label:'순서 기억하기', storeKey:'m_simon', init:initSimon },
     { key:'whack', label:'두더지 잡기', storeKey:'m_whack', init:initWhack },
-    { key:'slide8', label:'8 퍼즐', storeKey:'m_slide8', init:initSlide },
+    { key:'slide8', label:'숫자 밀기 퍼즐', storeKey:'m_slide8', init:initSlide },
     { key:'typing', label:'단어 타이핑', storeKey:'m_typing', init:initTyping }
   ];
 
-  function pickMode(){ return MODES[Math.floor(Math.random() * MODES.length)]; }
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_mini-games-20_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+  var oLv = OPT('lv', '난이도', [['easy','쉬움'],['mid','보통'],['hard','어려움']], 'mid');
+  var sel = document.getElementById('gameSel');
+  sel.innerHTML = '<option value="">무작위로 (20종 중 하나)</option>' + MODES.map(function(m){ return '<option value="' + m.key + '">' + m.label + '</option>'; }).join('');
+  function pickMode(){
+    var m = MODES.filter(function(x){ return x.key === sel.value; })[0] || MODES[Math.floor(Math.random() * MODES.length)];
+    LV = oLv();
+    var name = {easy:' · 쉬움', mid:'', hard:' · 어려움'}[LV];
+    return { key:m.key, label:m.label + name, storeKey:m.storeKey + (LV === 'mid' ? '' : '_' + LV), init:m.init };
+  }
 
   function startGame(){
     mode = pickMode();
@@ -1116,6 +1179,7 @@ code,.hashrow .val {
 
   startBtn.addEventListener('click', startGame);
   retryBtn.addEventListener('click', startGame);
+  document.getElementById('menuBtn').addEventListener('click', function(){ endscreen.classList.add('hidden'); startscreen.classList.remove('hidden'); });
 })();
 </script>
 

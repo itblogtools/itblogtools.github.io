@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>동체 시력 & 클릭 민첩성 측정기 – 순간 포착 테스트 | IT 도구모음</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="화면을 가로지르는 숫자를 읽고 움직이는 과녁을 맞추는 순간 포착 테스트. 통과 시간 8단계와 20초 과녁 클릭으로 내 눈과 손의 민첩성을 재미있게 확인하세요.">
+<meta name="description" content="화면을 가로지르는 숫자를 읽고 움직이는 과녁을 맞추는 순간 포착 테스트. 통과 시간 8단계와 과녁 클릭으로 내 눈과 손의 민첩성을 재미있게 확인하세요.">
 <style>
   :root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#7d8590;--accent:#39ff88;--accent-dim:#1e7a4c;--bad:#ff5c5c;--amber:#ffb454;--dark:#04140b;}
   *{box-sizing:border-box;}
@@ -78,6 +78,13 @@
   .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
   .opt{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:14px 8px;font-size:20px;font-weight:700;font-family:inherit;letter-spacing:3px;}
   .opt:active{transform:scale(.97);}
+
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -279,7 +286,7 @@ code,.hashrow .val {
     <div class="body">
       <div class="step"><span class="num">1</span><span><b>모드(숫자 읽기·과녁 클릭)</b>를 고르고 시작하세요.</span></div>
       <div class="step"><span class="num">2</span><span>숫자 읽기: 화면을 <b>빠르게 지나가는 세 자리 숫자</b>를 보고 보기에서 골라요. 단계마다 더 빨라져요.</span></div>
-      <div class="step"><span class="num">3</span><span>과녁 클릭: <b>20초 동안</b> 튀어 다니는 과녁을 눌러요. 맞출 때마다 작고 빨라져요.</span></div>
+      <div class="step"><span class="num">3</span><span>과녁 클릭: <b>고른 시간(10·20·40초) 동안</b> 튀어 다니는 과녁을 눌러요. 맞출 때마다 작고 빨라져요.</span></div>
       <div class="step"><span class="num">4</span><span>끝나면 <b>통과 단계·정확도·등급</b>이 나와요. 숫자 읽기는 목숨 3개, 한 번 틀려도 같은 단계를 다시 해요.</span></div>
       <div class="tip">💡 숫자는 따라가며 보지 말고 화면 가운데를 보고 있다가 지나갈 때 한 번에 읽어보세요.</div>
     </div>
@@ -289,6 +296,7 @@ code,.hashrow .val {
     <div class="lbl">모드</div>
     <div class="chips" id="chips"></div>
     <div class="note" id="lvNote"></div>
+    <div id="optBox"></div>
     <button class="primary" id="startBtn">시작</button>
     <div class="lbl">내 최고 기록</div>
     <div class="log" id="logBox"></div>
@@ -310,13 +318,15 @@ code,.hashrow .val {
 
   <div class="minote">※ 결과는 재미로 즐기는 참고용이에요.</div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 이 도구는 재미로 즐기는 참고용 게임이에요. 시력·동체시력을 의학적으로 평가하지 않고, 등급은 이 도구가 임의로 정한 가상의 기준이에요. 기기·마우스·화면 주사율·브라우저 상태에 따라 결과가 달라질 수 있고, 의학적 평가나 진단이 아니에요. 기록은 이 브라우저 안에만 저장되고 서버로 전송되지 않아요.
   </div>
 
   <div class="infosection">
     <h2>움직이는 것을 얼마나 잘 읽고 맞출 수 있을까</h2>
-    <p>동체 시력 & 클릭 민첩성 측정기는 두 가지 모드로 움직이는 대상에 대한 반응을 재요. 숫자 읽기 모드는 화면을 빠르게 가로지르는 세 자리 숫자를 보고 무엇이었는지 맞추는 모드로, 통과 시간이 1.6초에서 0.24초까지 8단계로 줄어들어요. 과녁 클릭 모드는 20초 동안 튀어 다니는 과녁을 맞추는데, 맞출 때마다 작고 빨라져서 몇 개까지 맞출 수 있는지 볼 수 있어요.</p>
+    <p>동체 시력 & 클릭 민첩성 측정기는 두 가지 모드로 움직이는 대상에 대한 반응을 재요. 숫자 읽기 모드는 화면을 빠르게 가로지르는 세 자리 숫자를 보고 무엇이었는지 맞추는 모드로, 통과 시간이 1.6초에서 0.24초까지 8단계로 줄어들어요. 과녁 클릭 모드는 10·20·40초 중 고른 시간 동안 튀어 다니는 과녁을 맞추는데, 맞출 때마다 작고 빨라져서 몇 개까지 맞출 수 있는지 볼 수 있어요.</p>
     <h2>만든 이유: 움직이는 대상 앞에서 내 눈과 손은 어떨까</h2>
     <p>정지된 글자를 읽는 시력 검사와 달리 일상과 게임에서는 움직이는 대상을 보고 반응해야 할 때가 많아요. 운전, 스포츠, 슈팅 게임이 그렇죠. 이런 능력이 궁금하지만 따로 재볼 방법은 마땅치 않아서, 브라우저에서 바로 할 수 있는 가벼운 게임으로 만들었어요. 의학적 검사는 아니고, 어제와 오늘의 나를 비교하거나 친구와 단계 수로 겨루는 재미를 위해 만든 도구예요.</p>
     <h2>이런 상황에 유용해요</h2>
@@ -330,6 +340,15 @@ code,.hashrow .val {
     <p>숫자 읽기에서는 숫자가 지나가는 경로 한가운데보다 시작 쪽 가장자리를 가볍게 보고 있다가 나타나는 순간 한 번에 읽는 쪽이 유리해요. 눈을 숫자와 함께 움직이면 오히려 흐릿해져요. 과녁 클릭은 과녁 중심을 쫓지 말고 가는 방향의 조금 앞을 누르면 맞는 경우가 많아요. 눈이 피로하면 단계가 크게 떨어지니 화면 밝기를 적당히 하고 20~30분마다 쉬어가세요. 같은 화면에서 여러 번 해보고 평균 단계를 기록으로 보는 것이 좋아요.</p>
     <h2>기록을 볼 때 알아둘 점</h2>
     <p>숫자가 화면을 지나가는 시간은 화면 폭 기준이라 스마트폰과 PC에서 실제 속도감이 달라요. 주사율이 낮은 화면이나 브라우저가 느린 환경에서는 숫자가 끊겨 보일 수 있어요. 이 테스트는 시력이나 동체시력을 의학적으로 평가하지 않는 재미용이며, 등급은 임의로 정한 가상의 구간이에요. 눈이 피로할 때는 쉬어가고, 시력이 걱정되면 안과 검사를 받으세요. 기록은 이 브라우저에만 저장돼요.</p>
+    <h2>내게 맞게 설정하기</h2>
+    <p>모드를 고른 뒤 속도와 시간을 정할 수 있어요.</p>
+    <ul>
+      <li><b>쉬움:</b> 숫자가 보통보다 1.6배 천천히 지나가요. 첫 단계는 2.56초예요. 과녁은 보통의 60% 속도로 시작해요.</li>
+      <li><b>보통:</b> 첫 단계 1.6초에서 마지막 단계 0.24초까지 빨라져요.</li>
+      <li><b>어려움:</b> 숫자가 보통의 75% 시간에 지나가요. 과녁은 1.5배 속도로 시작해요.</li>
+      <li><b>과녁 클릭 시간:</b> 10초는 가볍게, 40초는 끈기까지 볼 때 좋아요. 등급은 20초 기준으로 환산해 보여줘요.</li>
+    </ul>
+    <p>숫자 읽기 기록은 실제로 지나간 시간(초)이라 난이도가 달라도 그대로 비교할 수 있어요. 과녁 기록은 설정마다 따로 저장돼요.</p>
     <h2>자주 묻는 질문</h2>
     <div class="faqitem"><div class="q">Q. 숫자가 너무 빨라서 안 읽혀요.</div><div class="a">정상이에요. 뒤로 갈수록 사람의 눈으로 읽기 어려운 속도가 되도록 만들었어요. 한 번 틀려도 같은 단계를 다시 시도할 수 있어요(목숨 3개).</div></div>
     <div class="faqitem"><div class="q">Q. 과녁이 작아서 못 누르겠어요.</div><div class="a">맞출 때마다 4%씩 작아지다 26px에서 멈춰요. 과녁 뒤를 쫓지 말고 이동 방향 조금 앞을 눌러보세요.</div></div>
@@ -369,16 +388,33 @@ function renderResult(o){
 
 var DUR = [1.6, 1.2, 0.9, 0.7, 0.55, 0.42, 0.32, 0.24];
 var MODES = {read:{n:'움직이는 숫자 읽기', d:'화면을 가로지르는 숫자를 보고 무엇이었는지 맞춰요. 단계마다 통과 시간이 짧아져요(8단계).'},
-             click:{n:'움직이는 과녁 클릭', d:'20초 동안 튀어 다니는 과녁을 최대한 많이 맞춰요. 맞출 때마다 작고 빨라져요.'}};
+             click:{n:'움직이는 과녁 클릭', d:'정한 시간 동안 튀어 다니는 과녁을 최대한 많이 맞춰요. 맞출 때마다 작고 빨라져요.'}};
 var pick = 'read', g = null, raf = 0;
 var RT = [[0.24,'🦅 매의 눈'],[0.32,'🎯 날카로운 눈'],[0.42,'✨ 빠른 눈'],[0.55,'👍 평균 이상'],[0.7,'🙂 평균 근처'],[1e9,'🌱 연습하면 늘어요']];
 var CT = [[8,'🌱 워밍업'],[14,'🙂 평균 근처'],[20,'👍 민첩한 손'],[26,'🎯 날카로운 손'],[32,'🚀 초고속 반응'],[1e9,'👑 전설의 손(기기 영향 큼)']];
 function tierOf(t, v){ for(var i = 0; i < t.length; i++){ if(v <= t[i][0]) return t[i][1]; } return t[t.length - 1][1]; }
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_moving-eye-test_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+var oSpd = OPT('spd', '난이도 (속도)', [['easy','쉬움 (느리게)'],['mid','보통'],['hard','어려움 (빠르게)']], 'mid', function(){ drawMenu(); });
+var oSec = OPT('sec', '과녁 클릭 시간', [[10,'10초'],[20,'20초'],[40,'40초']], 20, function(){ drawMenu(); });
+var RMUL = {easy:1.6, mid:1, hard:0.75}, CMUL = {easy:0.6, mid:1, hard:1.5};
+function dur(i){ return Math.round(DUR[i] * RMUL[g.spd] * 100) / 100; }
+function ckey(){ return oSec() === '20' && oSpd() === 'mid' ? 'click' : 'click_' + oSec() + '_' + oSpd(); }
 function drawMenu(){
+  oSec.box.classList.toggle('hidden', pick !== 'click');
   $('chips').innerHTML = Object.keys(MODES).map(function(k){ return '<button type="button" class="chip' + (k === pick ? ' on' : '') + '" data-k="' + k + '">' + MODES[k].n + '</button>'; }).join('');
   $('lvNote').textContent = MODES[pick].d;
   var b = load().best || {};
-  $('logBox').innerHTML = '숫자 읽기: ' + (b.read ? b.read + '초 통과까지 성공' : '-') + '<br>과녁 클릭: ' + (b.click ? b.click + '개' : '-');
+  $('logBox').innerHTML = '숫자 읽기: ' + (b.read ? b.read + '초 통과까지 성공' : '-') + '<br>과녁 클릭: ' + (b[ckey()] ? b[ckey()] + '개' : '-') + ' (' + oSec() + '초)';
 }
 window.__menu = drawMenu;
 $('chips').onclick = function(e){ var k = e.target.getAttribute('data-k'); if(k){ pick = k; drawMenu(); } };
@@ -387,21 +423,22 @@ function begin(){ cancelAnimationFrame(raf); showPanel('playBox'); $('fb').textC
 
 /* ----- 움직이는 숫자 읽기 ----- */
 function startRead(){
-  g = {mode:'read', i:0, lives:3, best:null, done:false, t0:Date.now(), tries:0};
+  g = {mode:'read', spd:oSpd(), i:0, lives:3, best:null, done:false, t0:Date.now(), tries:0};
   $('k1').textContent = '단계'; $('k2').textContent = '목숨'; $('k3').textContent = '통과 시간'; hide('opts', true); readHud(); trial();
 }
-function readHud(){ $('h1').textContent = (g.i + 1) + '/' + DUR.length; var h = ''; for(var i = 0; i < g.lives; i++) h += '♥'; $('h2').textContent = h || '-'; $('h3').textContent = DUR[Math.min(g.i, DUR.length - 1)].toFixed(2) + '초'; }
+function readHud(){ $('h1').textContent = (g.i + 1) + '/' + DUR.length; var h = ''; for(var i = 0; i < g.lives; i++) h += '♥'; $('h2').textContent = h || '-'; $('h3').textContent = dur(Math.min(g.i, DUR.length - 1)).toFixed(2) + '초'; }
 function similar(num){ var set = {}; set[num] = 1; var out = []; while(out.length < 3){ var a = num.split(''), i = rnd(3), d = String(rnd(10)); if(i === 0 && d === '0') continue; a[i] = d; var v = a.join(''); if(!set[v]){ set[v] = 1; out.push(v); } } return out; }
-function trial(){
-  if(!g || g.done) return;
+function trial(me){
+  if(!g || g.done || (me && me !== g)) return;
+  me = g;
   var a = $('arena'); a.innerHTML = '<div class="msg">지나가는 숫자를 잘 보세요</div>'; hide('opts', true); $('fb').textContent = '';
   var num = String(100 + rnd(900)); g.num = num;
   setTimeout(function(){
-    if(!g || g.done) return;
+    if(!g || g.done || me !== g) return;
     a.innerHTML = ''; var n = document.createElement('div'); n.className = 'numtxt'; n.textContent = num; n.style.top = (30 + Math.random() * 190) + 'px'; a.appendChild(n);
-    var W = a.clientWidth || 340, tw = n.offsetWidth || 110, dms = DUR[g.i] * 1000, t0 = performance.now();
+    var W = a.clientWidth || 340, tw = n.offsetWidth || 110, dms = dur(g.i) * 1000, t0 = performance.now();
     (function frame(now){
-      if(!g || g.done) return;
+      if(!g || g.done || me !== g) return;
       var p = ((now || performance.now()) - t0) / dms;
       if(p >= 1){ n.remove(); ask(); return; }
       n.style.left = (-tw + (W + tw) * p) + 'px'; raf = requestAnimationFrame(frame);
@@ -417,16 +454,18 @@ $('opts').addEventListener('click', function(e){
   var b = e.target.closest('.opt'); if(!b || !g || g.done || g.mode !== 'read') return;
   hide('opts', true);
   if(b.getAttribute('data-v') === g.num){
-    g.best = DUR[g.i]; g.i++; $('fb').textContent = '정답!'; $('fb').className = 'fb good';
-    if(g.i >= DUR.length){ finishRead(); return; } readHud(); setTimeout(trial, 600);
+    g.best = dur(g.i); g.i++; $('fb').textContent = '정답!'; $('fb').className = 'fb good';
+    if(g.i >= DUR.length){ finishRead(); return; } readHud(); setTimeout(trial, 600, g);
   } else {
     g.lives--; $('fb').textContent = '아쉬워요. 정답은 ' + g.num; $('fb').className = 'fb bad'; readHud();
-    if(g.lives <= 0){ setTimeout(finishRead, 900); return; } setTimeout(trial, 1200);
+    if(g.lives <= 0){ setTimeout(finishRead, 900, g); return; } setTimeout(trial, 1200, g);
   }
 });
-function finishRead(){
+function finishRead(me){
+  if(!g || g.done || (me && me !== g)) return;
   g.done = true; var best = g.best, d = load(); d.best = d.best || {};
   var isBest = best !== null && (!d.best.read || best < d.best.read); if(isBest){ d.best.read = best; save(d); }
+  if (best !== null) if (window.PLAYLOG) PLAYLOG.add({set:'숫자 읽기 · ' + {easy:'쉬움', mid:'보통', hard:'어려움'}[g.spd], v:best, low:true, text:best.toFixed(2) + '초 통과', sub:g.i + '단계'});
   renderResult({title: '움직이는 숫자 읽기 결과' + (isBest ? ' 🏆 최고 기록!' : ''), big: best !== null ? best.toFixed(2) + '초' : '-', tier: best !== null ? tierOf(RT, best) : '한 단계도 못 깼어요. 화면 설정을 확인하고 다시 해보세요.',
     stats: [['통과한 단계', g.i + ' / ' + DUR.length], ['읽어낸 가장 빠른 속도', best !== null ? best.toFixed(2) + '초 통과' : '-'], ['남은 목숨', String(g.lives)], ['걸린 시간', Math.round((Date.now() - g.t0) / 1000) + '초']],
     note: '숫자가 화면을 지나가는 시간이 짧을수록 어려운 단계예요. 숫자를 쫓아가며 보기보다 화면 가운데를 가볍게 보고 있다가 지나갈 때 한 번에 읽는 쪽이 더 잘 읽혀요. 화면 크기와 주사율에 따라 달라지는 재미용 테스트로, 시력이나 동체시력을 의학적으로 평가하지 않아요.',
@@ -436,7 +475,7 @@ function finishRead(){
 /* ----- 움직이는 과녁 클릭 ----- */
 function startClick(){
   var a = $('arena'), W = a.clientWidth || 340, H = a.clientHeight || 300;
-  g = {mode:'click', hits:0, miss:0, size:58, speed:150, x:W / 2, y:H / 2, vx:1, vy:0.6, t0:performance.now(), W:W, H:H, done:false, last:performance.now()};
+  g = {mode:'click', spd:oSpd(), sec:Number(oSec()), key:ckey(), hits:0, miss:0, size:58, speed:150 * CMUL[oSpd()], x:W / 2, y:H / 2, vx:1, vy:0.6, t0:performance.now(), W:W, H:H, done:false, last:performance.now()};
   $('k1').textContent = '명중'; $('k2').textContent = '남은 시간'; $('k3').textContent = '빗나감'; hide('opts', true);
   a.innerHTML = '<div class="ball" id="ball"></div>'; place(); clickHud(); frameClick();
 }
@@ -445,8 +484,8 @@ function clickHud(){ $('h1').textContent = g.hits; $('h3').textContent = g.miss;
 function frameClick(){
   if(!g || g.done || g.mode !== 'click') return;
   var now = performance.now(), dt = Math.min(0.05, (now - g.last) / 1000), el = (now - g.t0) / 1000; g.last = now;
-  $('h2').textContent = Math.max(0, 20 - el).toFixed(1) + 's';
-  if(el >= 20){ finishClick(); return; }
+  $('h2').textContent = Math.max(0, g.sec - el).toFixed(1) + 's';
+  if(el >= g.sec){ finishClick(); return; }
   var n = Math.hypot(g.vx, g.vy); g.x += g.vx / n * g.speed * dt; g.y += g.vy / n * g.speed * dt; var r = g.size / 2;
   if(g.x < r){ g.x = r; g.vx = Math.abs(g.vx); } if(g.x > g.W - r){ g.x = g.W - r; g.vx = -Math.abs(g.vx); }
   if(g.y < r){ g.y = r; g.vy = Math.abs(g.vy); } if(g.y > g.H - r){ g.y = g.H - r; g.vy = -Math.abs(g.vy); }
@@ -463,12 +502,13 @@ $('arena').addEventListener('pointerdown', function(e){
 });
 function finishClick(){
   g.done = true; cancelAnimationFrame(raf);
-  var d = load(); d.best = d.best || {}; var isBest = g.hits > (d.best.click || 0); if(isBest){ d.best.click = g.hits; save(d); }
+  var d = load(); d.best = d.best || {}; var isBest = g.hits > (d.best[g.key] || 0); if(isBest){ d.best[g.key] = g.hits; save(d); }
   var shots = g.hits + g.miss, acc = shots ? Math.round(g.hits / shots * 100) : 0;
-  renderResult({title: '움직이는 과녁 20초 결과' + (isBest ? ' 🏆 최고 기록!' : ''), big: g.hits + '개', tier: tierOf(CT, g.hits),
-    stats: [['정확도', acc + '%'], ['빗나감', g.miss + '번'], ['마지막 과녁 크기', Math.round(g.size) + 'px'], ['내 최고 기록', d.best.click + '개']],
+  if (window.PLAYLOG) PLAYLOG.add({set:'과녁 클릭 · ' + {easy:'쉬움', mid:'보통', hard:'어려움'}[g.spd] + ' · ' + g.sec + '초', v:g.hits, text:g.hits + '개', sub:'정확도 ' + acc + '%'});
+  renderResult({title: '움직이는 과녁 ' + g.sec + '초 결과' + (isBest ? ' 🏆 최고 기록!' : ''), big: g.hits + '개', tier: tierOf(CT, g.hits * 20 / g.sec),
+    stats: [['정확도', acc + '%'], ['빗나감', g.miss + '번'], ['마지막 과녁 크기', Math.round(g.size) + 'px'], ['내 최고 기록', d.best[g.key] + '개']],
     note: '맞출 때마다 과녁이 작아지고 빨라져서 뒤로 갈수록 어려워져요. 과녁 뒤를 쫓기보다 이동 방향의 조금 앞을 눌러보세요. 마우스, 터치패드, 스마트폰은 결과가 많이 달라요.',
-    again: begin, share: '순간 포착 테스트(움직이는 과녁 20초) ' + g.hits + '개 ' + tierOf(CT, g.hits).replace(/^\S+\s/, '') + '!'});
+    again: begin, share: '순간 포착 테스트(움직이는 과녁 ' + g.sec + '초) ' + g.hits + '개 ' + tierOf(CT, g.hits * 20 / g.sec).replace(/^\S+\s/, '') + '!'});
 }
 $('quitBtn').onclick = function(){ if(!g || g.done) return; if(g.mode === 'read') finishRead(); else finishClick(); };
 $('startBtn').onclick = begin;

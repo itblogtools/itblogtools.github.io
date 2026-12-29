@@ -99,7 +99,14 @@
   .faqitem .a{font-size:14px;color:var(--sub);line-height:1.75;}
   .hidden{display:none !important;}
 
-  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
+</style>
 <style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 
 <style id="ittools-unified-theme">
@@ -331,6 +338,7 @@ code,.hashrow .val {
     <div class="setbtn" data-set="quote">명언</div>
     <div class="setbtn" data-set="code">프로그래밍</div>
   </div>
+  <div id="optBox"></div>
 
   <div class="hud">
     <span class="stat">경과시간<span class="val" id="timeVal">0.0초</span></span>
@@ -357,6 +365,8 @@ code,.hashrow .val {
     </div>
   </div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 분당 타수(CPM)는 <b style="color:var(--text);">입력한 전체 글자 수 ÷ 소요 시간(분)</b>으로 계산됩니다. 한글 자모 단위(키보드 실제 타건 수)가 아닌 완성된 글자 수 기준이라, 일부 한글 타자 연습 프로그램의 '타수'와는 계산 방식이 다를 수 있습니다. 최고기록은 이 브라우저에만 저장됩니다.
   </div>
@@ -389,7 +399,15 @@ code,.hashrow .val {
 <h2>속도보다 정확도가 먼저인 이유</h2>
 <p>오타가 나면 지우고 다시 치는 시간이 걸려서, 정확도가 낮으면 겉보기 타수가 높아도 실제 입력 속도는 오히려 느려져요. 먼저 정확도를 높게 유지하는 속도로 연습하다가, 오타가 거의 없을 때 조금씩 속도를 올리는 것이 효율적입니다. 최고 기록은 이 브라우저에만 저장되므로 같은 기기에서 꾸준히 비교해 보세요.</p>
 <p>함께 즐기면 좋은 도구: <a href="char-counter.html" style="color:var(--accent);">글자 수 세기</a> · <a href="mini-games-20.html" style="color:var(--accent);">20종 미니게임</a> · <a href="regex-tool.html" style="color:var(--accent);">정규식 테스터</a></p>
-<h2>타자연습 관련 질문</h2>
+<h2>내게 맞게 설정하기</h2>
+    <p>문장 종류 아래에서 한 번에 이어 칠 문장 수를 고를 수 있어요.</p>
+    <ul>
+      <li><b>1문장:</b> 빠르게 한 번 재 볼 때</li>
+      <li><b>3문장:</b> 평소 속도를 확인할 때. 한 문장보다 결과가 덜 들쭉날쭉해요.</li>
+      <li><b>5문장:</b> 손을 충분히 푸는 연습. 끝나면 다섯 문장을 합친 평균 속도와 정확도가 나와요.</li>
+    </ul>
+    <p>다음 문장은 첫 글자를 칠 때부터 시간을 재므로, 문장을 읽는 시간은 기록에 들어가지 않아요. 고른 설정은 이 브라우저에 남아 다음에도 그대로 나와요. 기록은 설정마다 따로 저장돼서 서로 섞이지 않아요.</p>
+    <h2>타자연습 관련 질문</h2>
     <div class="faqitem">
       <div class="q">Q. 오타가 나면 어떻게 해야 하나요?</div>
       <div class="a">지우고 다시 입력하셔도 되고, 그냥 이어서 입력하셔도 됩니다. 다만 실제 타자 실력을 정확히 측정하고 싶으시다면 오타를 지우지 않고 그대로 진행하시는 걸 추천드려요. 정확도 점수에는 반영됩니다.</div>
@@ -400,7 +418,7 @@ code,.hashrow .val {
     </div>
     <div class="faqitem">
       <div class="q">Q. 입력한 내용이 저장되나요?</div>
-      <div class="a">아니요. 최고기록(숫자)만 브라우저에 저장되며, 실제로 입력하신 텍스트 내용은 어디로도 전송되거나 저장되지 않습니다.</div>
+      <div class="a">아니요. 타수와 정확도 같은 기록만 브라우저에 저장되며, 실제로 입력하신 텍스트 내용은 어디로도 전송되거나 저장되지 않습니다.</div>
     </div>
   </div>
 </div>
@@ -463,18 +481,32 @@ code,.hashrow .val {
   var timerId = null;
   var finished = false;
 
-  function pickText(){
-    var list = TEXT_SETS[currentSet];
-    return list[Math.floor(Math.random()*list.length)];
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_typing-tool_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+  var oNum = OPT('num', '이어서 칠 문장 수', [[1,'1문장'],[3,'3문장'],[5,'5문장']], 1, function(){ startNew(); });
+  var queue = [], sum = {len:0, ok:0, sec:0};
+  function pickTexts(n){
+    var a = TEXT_SETS[currentSet].slice();
+    for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a.slice(0, n);
   }
 
   function loadBest(){
-    var key = 'typing_best_' + currentSet;
+    var key = 'typing_best_' + currentSet + (oNum() === '1' ? '' : '_' + oNum());
     var b = parseFloat(localStorage.getItem(key));
     return isNaN(b) ? null : b;
   }
   function saveBestIfHigher(cpm){
-    var key = 'typing_best_' + currentSet;
+    var key = 'typing_best_' + currentSet + (oNum() === '1' ? '' : '_' + oNum());
     var best = loadBest();
     if (best === null || cpm > best){
       localStorage.setItem(key, cpm.toFixed(1));
@@ -511,7 +543,12 @@ code,.hashrow .val {
   }
 
   function startNew(){
-    targetText = pickText();
+    queue = pickTexts(Number(oNum())); sum = {len:0, ok:0, sec:0};
+    nextText();
+  }
+
+  function nextText(){
+    targetText = queue.shift();
     typeInput.value = '';
     startTime = null;
     finished = false;
@@ -560,7 +597,9 @@ code,.hashrow .val {
     finished = true;
     clearInterval(timerId);
     typeInput.disabled = true;
-    var elapsed = (Date.now() - startTime) / 1000;
+    sum.sec += (Date.now() - startTime) / 1000; sum.len += typedLength; sum.ok += correctCount;
+    if (queue.length){ var left = queue.length; setTimeout(function(){ if (finished && queue.length === left) nextText(); }, 500); return; }
+    var elapsed = sum.sec; typedLength = sum.len; correctCount = sum.ok;
     var elapsedMin = elapsed / 60;
     var cpm = elapsedMin > 0 ? (typedLength / elapsedMin) : 0;
     var acc = typedLength > 0 ? Math.round((correctCount/typedLength)*100) : 100;
@@ -570,7 +609,8 @@ code,.hashrow .val {
     finalTime.textContent = elapsed.toFixed(1) + '초';
 
     var isNewBest = saveBestIfHigher(cpm);
-    finalNote.textContent = isNewBest ? '🎉 이 카테고리 신기록이에요!' : '';
+    if (window.PLAYLOG) PLAYLOG.add({set:document.querySelector('.setbtn.active').textContent + ' · ' + oNum() + '문장', v:cpm, text:Math.round(cpm) + ' 타/분', sub:'정확도 ' + acc + '%'});
+    finalNote.textContent = isNewBest ? '🎉 이 설정의 신기록이에요!' : '';
     renderBest();
     resultArea.classList.remove('hidden');
   }

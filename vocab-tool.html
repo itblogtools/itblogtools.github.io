@@ -106,7 +106,14 @@
   .faqitem .a{font-size:14px;color:var(--sub);line-height:1.75;}
   .hidden{display:none !important;}
 
-  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
+</style>
 <style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 
 <style id="ittools-unified-theme">
@@ -319,14 +326,14 @@ code,.hashrow .val {
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> vocab-trainer --run</div>
   <h1>영어단어 암기장</h1>
-  <p class="desc">플래시카드로 외우고, 4지선다 퀴즈로 바로 점검해보세요.</p>
+  <p class="desc">플래시카드로 외우고, 고르기 퀴즈로 바로 점검해보세요.</p>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
     <div class="body">
       <div class="step"><span class="num">1</span><span>학습할 <b>단어 세트</b>(토익 필수, 일상 회화 등)를 선택하세요.</span></div>
       <div class="step"><span class="num">2</span><span><b>'플래시카드'</b> 탭에서 카드를 눌러 뜻을 확인하고, <b>안다/모른다</b>로 넘어가세요.</span></div>
-      <div class="step"><span class="num">3</span><span>어느 정도 외웠다면 <b>'퀴즈'</b> 탭에서 4지선다 문제로 실력을 점검해보세요.</span></div>
+      <div class="step"><span class="num">3</span><span>어느 정도 외웠다면 <b>'퀴즈'</b> 탭에서 문항 수와 난이도를 고르고 실력을 점검해보세요.</span></div>
       <div class="step"><span class="num">4</span><span>퀴즈 결과에서 <b>정답률</b>을 확인하고 부족한 부분을 다시 복습하세요.</span></div>
       <div class="tip">💡 플래시카드는 뜻을 먼저 유추해보고 카드를 눌러 확인하는 게 훨씬 기억에 오래 남아요.</div>
     </div>
@@ -369,23 +376,26 @@ code,.hashrow .val {
 
   <!-- 퀴즈 모드 -->
   <div id="quizArea" class="hidden">
+    <div id="optBox"></div>
     <div class="progresswrap"><div class="progressfill" id="quizProgressFill"></div></div>
     <div class="progresslabel" id="quizProgressLabel">1 / 10</div>
 
     <div class="quizcard">
-      <div style="font-size:11px;color:var(--sub);">이 단어의 뜻은?</div>
+      <div style="font-size:12px;color:var(--sub);" id="quizAsk">이 단어의 뜻은?</div>
       <div class="word" id="quizWord">word</div>
       <div class="quizopts" id="quizOpts"></div>
     </div>
   </div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
-    ※ 학습 진행 상황(외운 단어, 퀴즈 결과)은 <b style="color:var(--text);">저장되지 않으며</b> 새로고침하면 초기화됩니다. 단어 세트는 자체 제작된 예문과 뜻으로 구성되어 있습니다.
+    ※ 외운 단어 표시는 <b style="color:var(--text);">저장되지 않으며</b> 새로고침하면 초기화됩니다. 퀴즈 점수는 도전 기록으로 이 브라우저에만 남습니다. 단어 세트는 자체 제작된 예문과 뜻으로 구성되어 있습니다.
   </div>
 
   <div class="infosection">
     <h2>영어단어 암기장 학습 방식</h2>
-    <p>영어단어 암기장은 토익 필수 단어, 일상 회화 표현, 비즈니스 영어 등 카테고리별 단어 세트를 플래시카드 형태로 학습하고, 4지선다 퀴즈로 바로 실력을 점검할 수 있는 도구입니다. 플래시카드는 카드를 눌러 뜻과 예문을 확인하는 방식이고, 퀴즈는 학습한 단어를 실전처럼 테스트해볼 수 있는 구조로 되어 있습니다.</p>
+    <p>영어단어 암기장은 토익 필수 단어, 일상 회화 표현, 비즈니스 영어 등 카테고리별 단어 세트를 플래시카드 형태로 학습하고, 고르기 퀴즈로 바로 실력을 점검할 수 있는 도구입니다. 플래시카드는 카드를 눌러 뜻과 예문을 확인하는 방식이고, 퀴즈는 학습한 단어를 실전처럼 테스트해볼 수 있는 구조로 되어 있습니다.</p>
 
     <h2>설치·가입 없이 가볍게 단어를 외우고 싶어서</h2>
     <p>단어장 앱을 여러 개 설치했다가 정작 잘 안 쓰게 되는 경우가 많습니다. 회원가입하고 로그인하는 과정 자체가 번거로워서, 정작 공부는 시작도 못 하고 앱을 지우게 되는 경우도 흔하고요. 브라우저만 열면 바로 시작할 수 있는, 설치나 가입 없는 가벼운 단어 학습 도구가 있으면 훨씬 부담 없이 꾸준히 활용할 수 있겠다고 생각해 만들었습니다. 외우기만 하는 게 아니라 바로 퀴즈로 점검할 수 있게 해서, 학습과 확인을 한 곳에서 끝낼 수 있도록 설계했습니다.</p>
@@ -398,8 +408,8 @@ code,.hashrow .val {
       <li>외운 단어를 퀴즈로 바로 확인해서 제대로 기억하고 있는지 점검하고 싶을 때</li>
     </ul>
 
-    <h2>학습 기록이 저장되지 않는 점 안내</h2>
-    <p>이 도구는 학습 진행 상황을 별도로 저장하지 않기 때문에, 새로고침하거나 브라우저를 닫으면 그날의 학습 기록(외운 단어, 퀴즈 점수)이 초기화됩니다. 한 번의 학습 세션 안에서 집중해서 활용하시는 걸 권장합니다. 또한 이 도구에 수록된 단어 세트는 대표적이고 자주 쓰이는 표현 위주로 자체 구성한 것이라, 특정 시험(토익, 토플 등)의 공식 출제 범위나 최신 기출 경향을 완벽히 반영하지는 않습니다. 실제 시험을 준비 중이시라면 공식 교재나 최신 기출 문제집과 함께 병행하시길 권장합니다.</p>
+    <h2>저장되는 것과 저장되지 않는 것</h2>
+    <p>퀴즈를 끝까지 풀면 점수가 도전 기록에 남아 다음에도 볼 수 있습니다. 어떤 단어를 외웠다고 표시했는지는 저장하지 않아서, 새로고침하거나 브라우저를 닫으면 초기화됩니다. 한 번의 학습 세션 안에서 집중해서 활용하시는 걸 권장합니다. 또한 이 도구에 수록된 단어 세트는 대표적이고 자주 쓰이는 표현 위주로 자체 구성한 것이라, 특정 시험(토익, 토플 등)의 공식 출제 범위나 최신 기출 경향을 완벽히 반영하지는 않습니다. 실제 시험을 준비 중이시라면 공식 교재나 최신 기출 문제집과 함께 병행하시길 권장합니다.</p>
 
     <h2>이 단어장은 이렇게 쓰세요</h2>
 <p>단어를 카드로 하나씩 넘겨 보며 뜻을 떠올리고(플래시카드), 그다음 퀴즈로 실제로 기억하는지 확인하는 순서가 효과적이에요. 이 단어장은 기본 세트를 골라 가볍게 훑고 점검하는 <b>보조 도구</b>입니다. 본격적인 어휘 학습에는 교재나 전용 앱을 함께 쓰시길 권해요. 틀린 단어는 이 페이지에 기록되지 않으니 노트나 메모에 따로 모아 두세요.</p>
@@ -412,10 +422,18 @@ code,.hashrow .val {
 <li>퀴즈에서 틀린 단어만 모아 다시 풀면 학습 효율이 올라가요.</li>
 </ul>
 <p>함께 즐기면 좋은 도구: <a href="typing-tool.html" style="color:var(--accent);">타자연습기</a> · <a href="chosung-tool.html" style="color:var(--accent);">초성퀴즈</a> · <a href="mini-games-20.html" style="color:var(--accent);">20종 미니게임</a></p>
-<h2>영어단어 암기장 FAQ</h2>
+<h2>내게 맞게 설정하기</h2>
+    <p>퀴즈 탭에서 세 가지를 고를 수 있어요. 바꾸면 바로 새 문제가 나와요.</p>
+    <ul>
+      <li><b>문항 수:</b> 5·10·20문제. 한 세트가 20단어라서 20문제를 고르면 세트 전체를 확인해요.</li>
+      <li><b>문제 방향:</b> 영어를 보고 뜻 고르기, 뜻을 보고 영어 고르기. 뜻에서 영어를 떠올리는 쪽이 더 어려워요.</li>
+      <li><b>난이도:</b> 보기가 3개, 4개, 6개로 늘어나요. 보기가 적으면 찍어서 맞힐 확률도 높으니 외운 뒤에는 6개로 확인해 보세요.</li>
+    </ul>
+    <p>끝나면 틀린 단어 목록이 나오고, 틀린 것만 다시 풀 수 있어요.</p>
+    <h2>영어단어 암기장 FAQ</h2>
     <div class="faqitem">
       <div class="q">Q. 학습한 기록이 다음에 접속해도 남아있나요?</div>
-      <div class="a">아니요. 이 도구는 별도의 로그인이나 저장 기능이 없어서, 새로고침하거나 다시 접속하면 처음부터 다시 시작됩니다. 짧은 세션 단위로 집중해서 활용해주세요.</div>
+      <div class="a">퀴즈 점수는 이 브라우저에 최근 50번까지 남습니다. 외운 단어 표시는 저장되지 않아서 새로고침하면 처음부터 다시 시작됩니다. 짧은 세션 단위로 집중해서 활용해주세요.</div>
     </div>
     <div class="faqitem">
       <div class="q">Q. 퀴즈의 오답 선택지는 어떻게 구성되나요?</div>
@@ -559,7 +577,6 @@ code,.hashrow .val {
   var quizOpts = document.getElementById('quizOpts');
   var quizProgressFill = document.getElementById('quizProgressFill');
   var quizProgressLabel = document.getElementById('quizProgressLabel');
-  var QUIZ_TOTAL = 10;
 
   function shuffle(arr){
     var a = arr.slice();
@@ -570,51 +587,67 @@ code,.hashrow .val {
     return a;
   }
 
-  function startQuiz(){
-    quizIdx = 0;
-    quizWords = shuffle(words()).slice(0, QUIZ_TOTAL);
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_vocab-tool_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+  var oNum = OPT('num', '문항 수', [[5,'5문제'],[10,'10문제'],[20,'20문제']], 10, function(){ startQuiz(); });
+  var oDir = OPT('dir', '문제 방향', [['en','영어 → 뜻'],['ko','뜻 → 영어']], 'en', function(){ startQuiz(); });
+  var oOpt = OPT('opt', '난이도 (보기 개수)', [[3,'쉬움 3개'],[4,'보통 4개'],[6,'어려움 6개']], 4, function(){ startQuiz(); });
+  function optName(o){ var b = o.box.querySelector('[aria-pressed=true]'); return b ? b.textContent : ''; }
+  var quizOnly = false, quizOk = 0, quizMiss = [], quizTimer = null;
+
+  function startQuiz(only){
+    clearTimeout(quizTimer);
+    quizIdx = 0; quizOk = 0; quizMiss = []; quizOnly = !!(only && only.length);
+    quizWords = shuffle(only && only.length ? only : words()).slice(0, only && only.length ? only.length : Number(oNum()));
     renderQuiz();
   }
 
   function renderQuiz(){
+    var en = oDir() === 'en', ask = document.getElementById('quizAsk');
     if (quizIdx >= quizWords.length){
-      quizWord.textContent = '퀴즈 완료! 🎉';
-      quizOpts.innerHTML = '<div style="font-size:13px;color:var(--sub);text-align:center;">상단 세트를 바꾸거나 퀴즈 탭을 다시 눌러 재도전해보세요.</div>';
+      var pct = Math.round(quizOk / quizWords.length * 100), miss = quizMiss.slice();
+      ask.textContent = '퀴즈 결과';
+      if (!quizOnly) if (window.PLAYLOG) PLAYLOG.add({set:[document.querySelector('.setbtn.active').textContent, quizWords.length + '문제', optName(oDir), '보기 ' + oOpt() + '개'].join(' · '), v:quizOk, text:quizOk + ' / ' + quizWords.length, sub:pct + '%'});
+      quizWord.textContent = quizOk + ' / ' + quizWords.length + ' (' + pct + '%)';
+      quizOpts.innerHTML = '<div style="font-size:14px;color:var(--sub);text-align:center;line-height:1.8;">' + (miss.length ? '다시 볼 단어<br>' + miss.map(function(x){ return '<b>' + x.w + '</b> ' + x.m; }).join('<br>') : '모두 맞혔어요! 문항 수나 난이도를 올려 보세요.') + '</div>';
+      if (miss.length) quizOpts.appendChild(endBtn('틀린 단어만 다시 풀기', function(){ startQuiz(miss); }));
+      quizOpts.appendChild(endBtn('새 문제로 다시 풀기', function(){ startQuiz(); }));
       quizProgressFill.style.width = '100%';
       return;
     }
-    var w = quizWords[quizIdx];
-    quizWord.textContent = w.w;
+    var w = quizWords[quizIdx], right = en ? w.m : w.w, locked = false;
+    ask.textContent = en ? '이 단어의 뜻은?' : '이 뜻의 영어 단어는?';
+    quizWord.textContent = en ? w.w : w.m;
     quizProgressFill.style.width = (quizIdx/quizWords.length*100) + '%';
-    quizProgressLabel.textContent = (quizIdx+1) + ' / ' + quizWords.length;
-
-    var otherMeanings = shuffle(words().filter(function(x){ return x.w !== w.w; })).slice(0,3).map(function(x){ return x.m; });
-    var options = shuffle([w.m].concat(otherMeanings));
-
+    quizProgressLabel.textContent = (quizIdx+1) + ' / ' + quizWords.length + ' · 맞힌 문제 ' + quizOk;
+    var others = shuffle(words().filter(function(x){ return x.w !== w.w; })).slice(0, Number(oOpt()) - 1).map(function(x){ return en ? x.m : x.w; });
     quizOpts.innerHTML = '';
-    options.forEach(function(opt){
+    shuffle([right].concat(others)).forEach(function(opt){
       var div = document.createElement('div');
       div.className = 'quizopt';
       div.textContent = opt;
       div.addEventListener('click', function(){
-        if (div.classList.contains('correct') || div.classList.contains('wrong')) return;
-        var allOpts = quizOpts.querySelectorAll('.quizopt');
-        if (opt === w.m){
-          div.classList.add('correct');
-        } else {
-          div.classList.add('wrong');
-          allOpts.forEach(function(o){
-            if (o.textContent === w.m) o.classList.add('correct');
-          });
+        if (locked) return; locked = true;
+        if (opt === right){ div.classList.add('correct'); quizOk++; }
+        else {
+          div.classList.add('wrong'); quizMiss.push(w);
+          [].forEach.call(quizOpts.querySelectorAll('.quizopt'), function(o){ if (o.textContent === right) o.classList.add('correct'); });
         }
-        setTimeout(function(){
-          quizIdx++;
-          renderQuiz();
-        }, 700);
+        quizTimer = setTimeout(function(){ quizIdx++; renderQuiz(); }, opt === right ? 700 : 1400);
       });
       quizOpts.appendChild(div);
     });
   }
+  function endBtn(t, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'primary'; b.style.cssText = 'width:100%;margin-top:10px;padding:13px;border:none;border-radius:8px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer;background:var(--accent);color:var(--dark)'; b.textContent = t; b.addEventListener('click', fn); return b; }
 
   // ---------- set & tab switching ----------
   setBtns.forEach(function(btn){

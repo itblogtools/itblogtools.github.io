@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>마우스 조준 정확도 테스트 – 과녁 맞추기 게임 | IT 도구모음</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="화면에 나타나는 과녁 30개를 맞추며 평균 반응 시간과 정확도를 재는 에임 테스트. 쉬움·보통·어려움 3단계로 내 반사신경을 재미있게 확인하세요.">
+<meta name="description" content="화면에 나타나는 과녁을 맞추며 평균 반응 시간과 정확도를 재는 에임 테스트. 쉬움·보통·어려움 3단계로 내 반사신경을 재미있게 확인하세요.">
 <style>
   :root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#7d8590;--accent:#39ff88;--accent-dim:#1e7a4c;--bad:#ff5c5c;--amber:#ffb454;--dark:#04140b;}
   *{box-sizing:border-box;}
@@ -74,6 +74,13 @@
   .arena{position:relative;width:100%;height:340px;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;}
   .arena .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;text-align:center;padding:16px;pointer-events:none;}
   .tg{position:absolute;border-radius:50%;background:radial-gradient(circle,#ff5c5c 0 18%,#fff 18% 36%,#ff5c5c 36% 56%,#fff 56% 76%,#ff5c5c 76% 100%);transform:translate(-50%,-50%);}
+
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -268,7 +275,7 @@ code,.hashrow .val {
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> aim-trainer --run</div>
   <h1>마우스 조준 정확도 테스트</h1>
-  <p class="desc">나타나는 과녁 30개를 빠르고 정확하게 맞춰보세요. 평균 반응 시간과 정확도로 내 반사신경을 확인해요.</p>
+  <p class="desc">나타나는 과녁을 빠르고 정확하게 맞춰보세요. 평균 반응 시간과 정확도로 내 반사신경을 확인해요.</p>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -276,7 +283,7 @@ code,.hashrow .val {
       <div class="step"><span class="num">1</span><span><b>난이도(쉬움·보통·어려움)</b>를 고르고 시작 버튼을 누르세요.</span></div>
       <div class="step"><span class="num">2</span><span>검은 영역에 <b>과녁이 하나씩</b> 나타나요. 최대한 빠르고 정확하게 눌러주세요.</span></div>
       <div class="step"><span class="num">3</span><span>과녁이 아닌 곳을 누르면 <b>빗나감</b>으로 기록되고, 어려움에서는 <b>1.2초 안에 못 누르면 사라져요</b>.</span></div>
-      <div class="step"><span class="num">4</span><span>30개가 끝나면 <b>평균 반응 시간, 정확도, 가장 빠른 한 발</b>이 나와요.</span></div>
+      <div class="step"><span class="num">4</span><span>고른 과녁이 끝나면 <b>평균 반응 시간, 정확도, 가장 빠른 한 발</b>이 나와요.</span></div>
       <div class="tip">💡 처음에는 쉬움으로 감을 잡고, 정확도 90% 이상이 나오면 단계를 올려보세요.</div>
     </div>
   </details>
@@ -285,6 +292,7 @@ code,.hashrow .val {
     <div class="lbl">난이도</div>
     <div class="chips" id="chips"></div>
     <div class="note" id="lvNote"></div>
+    <div id="optBox"></div>
     <button class="primary" id="startBtn">과녁 30개 시작</button>
     <div class="lbl">난이도별 최고 기록 (평균 반응 시간)</div>
     <div class="log" id="logBox"></div>
@@ -305,13 +313,15 @@ code,.hashrow .val {
 
   <div class="minote">※ 결과는 재미로 즐기는 참고용이에요.</div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 이 도구는 재미로 즐기는 참고용 게임이에요. 등급 구간은 이 도구가 임의로 정한 가상의 기준이에요. 기기·마우스·화면 주사율·브라우저 상태에 따라 결과가 달라질 수 있고, 의학적 평가나 진단이 아니에요. 기록은 이 브라우저 안에만 저장되고 서버로 전송되지 않아요.
   </div>
 
   <div class="infosection">
     <h2>나타나는 과녁을 얼마나 빨리, 정확히 맞출 수 있을까</h2>
-    <p>에임 프리시전은 화면에 하나씩 나타나는 과녁을 클릭하거나 터치해서 맞추는 반사신경 테스트예요. 과녁 30개를 맞추는 동안 평균 반응 시간, 정확도, 가장 빠른 한 발을 재서 결과로 보여줘요. 쉬움은 큰 과녁이 기다려주고, 보통은 작은 과녁에 빗나감도 기록되며, 어려움은 아주 작은 과녁이 1.2초 안에 사라져서 집중력이 필요해요.</p>
+    <p>에임 프리시전은 화면에 하나씩 나타나는 과녁을 클릭하거나 터치해서 맞추는 반사신경 테스트예요. 10·30·50개 중 고른 수의 과녁을 맞추는 동안 평균 반응 시간, 정확도, 가장 빠른 한 발을 재서 결과로 보여줘요. 쉬움은 큰 과녁이 기다려주고, 보통은 작은 과녁에 빗나감도 기록되며, 어려움은 아주 작은 과녁이 1.2초 안에 사라져서 집중력이 필요해요.</p>
     <h2>만든 이유: 감이 아니라 숫자로 에임을 확인하고 싶어서</h2>
     <p>슈팅 게임이나 모바일 게임을 하는 사람들은 "내 에임이 어느 정도일까?"를 자주 궁금해해요. 하지만 게임 안에서는 상황과 상대에 따라 결과가 달라져서 비교하기 어려워요. 같은 조건에서 같은 개수를 맞추는 간단한 테스트로 만들면 어제의 나와 오늘의 나, 친구와 나를 숫자로 비교할 수 있어요. 마우스를 바꾸거나 감도를 조절했을 때 변화도 확인할 수 있고, 설치 없이 브라우저에서 바로 할 수 있어요.</p>
     <h2>이런 상황에 유용해요</h2>
@@ -323,6 +333,14 @@ code,.hashrow .val {
     </ul>
     <h2>기록을 볼 때 알아둘 점</h2>
     <p>평균 반응 시간에는 눈으로 과녁을 찾는 시간과 손이 움직이는 시간, 기기의 입력 지연이 모두 들어 있어요. 화면 크기와 주사율, 마우스 종류에 따라 같은 사람도 결과가 달라지니 같은 기기끼리 비교하세요. 이 테스트는 실제 게임 실력이나 반응 능력을 평가하지 않는 재미용이고, 등급 구간도 임의로 정한 가상의 기준이에요. 눈이나 손목이 피곤할 때는 쉬어가세요. 기록은 이 브라우저에만 저장돼요.</p>
+    <h2>내게 맞게 설정하기</h2>
+    <p>난이도와 과녁 수를 함께 고를 수 있어요.</p>
+    <ul>
+      <li><b>10개:</b> 손을 풀거나 친구와 짧게 겨룰 때. 한 번의 실수가 평균에 크게 반영돼요.</li>
+      <li><b>30개:</b> 기본 설정이에요. 평소 기록을 비교하기 좋아요.</li>
+      <li><b>50개:</b> 집중력이 끝까지 이어지는지 볼 때. 손목이 아프면 쉬었다 하세요.</li>
+    </ul>
+    <p>고른 설정은 이 브라우저에 남아 다음에도 그대로 나와요. 기록은 설정마다 따로 저장돼서 서로 섞이지 않아요. 최고 기록은 과녁의 3분의 1 이상을 맞혀야 남아요.</p>
     <h2>자주 묻는 질문</h2>
     <div class="faqitem"><div class="q">Q. 정확도는 어떻게 계산하나요?</div><div class="a">명중 수를 (명중 + 빗나감 + 놓친 과녁)으로 나눈 값이에요. 과녁이 아닌 곳을 누르면 빗나감으로 기록돼요.</div></div>
     <div class="faqitem"><div class="q">Q. 빠르게 누르면 정확도가 떨어져요.</div><div class="a">정상이에요. 평균 기록은 정확도가 70% 이상일 때 의미가 있어서, 빠르기와 정확도 균형을 찾는 연습이 필요해요.</div></div>
@@ -364,35 +382,50 @@ var LV = {easy:{n:'쉬움', size:68, limit:0, d:'큰 과녁이 사라지지 않�
 var ORDER = ['easy','mid','hard'], pick = 'easy', g = null, TOTAL = 30;
 var TIERS = [[420,'🦅 에이밍 장인'],[560,'🎯 날카로운 눈'],[760,'👍 평균 이상'],[1000,'🙂 평균 근처'],[1e9,'🌱 연습하면 늘어요']];
 function tierIdx(ms){ for(var i = 0; i < TIERS.length; i++){ if(ms <= TIERS[i][0]) return i; } return TIERS.length - 1; }
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_aim-trainer_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+var oNum = OPT('num', '과녁 수', [[10,'10개'],[30,'30개'],[50,'50개']], 30, function(){ drawMenu(); });
+function bkey(k){ return oNum() === '30' ? k : k + '_' + oNum(); }
 function drawMenu(){
+  TOTAL = Number(oNum()); $('startBtn').textContent = '과녁 ' + TOTAL + '개 시작';
   $('chips').innerHTML = ORDER.map(function(k){ return '<button type="button" class="chip' + (k === pick ? ' on' : '') + '" data-k="' + k + '">' + LV[k].n + '</button>'; }).join('');
   $('lvNote').textContent = LV[pick].d;
   var b = load().best || {};
-  $('logBox').innerHTML = ORDER.map(function(k){ return LV[k].n + ': ' + (b[k] ? b[k].ms + 'ms · 정확도 ' + b[k].acc + '%' : '-'); }).join('<br>');
+  $('logBox').innerHTML = ORDER.map(function(k){ return LV[k].n + ': ' + (b[bkey(k)] ? b[bkey(k)].ms + 'ms · 정확도 ' + b[bkey(k)].acc + '%' : '-'); }).join('<br>');
 }
 window.__menu = drawMenu;
 $('chips').onclick = function(e){ var k = e.target.getAttribute('data-k'); if(k){ pick = k; drawMenu(); } };
 function begin(){
-  g = {lv:LV[pick], key:pick, spawned:0, hits:0, miss:0, expired:0, times:[], cur:null, tt:null, done:false, t0:Date.now(), last:null};
+  g = {lv:LV[pick], key:bkey(pick), spawned:0, hits:0, miss:0, expired:0, times:[], cur:null, tt:null, done:false, t0:Date.now(), last:null};
   showPanel('playBox'); $('arena').innerHTML = '<div class="msg" id="amsg">잠시 후 첫 과녁이 나타나요</div>'; hud(); $('fb').textContent = '';
-  setTimeout(spawn, 900);
+  setTimeout(spawn, 900, g);
 }
 function hud(){ $('hLeft').textContent = Math.max(0, TOTAL - g.spawned + (g.cur ? 1 : 0)); $('hHit').textContent = g.hits; $('hMiss').textContent = g.miss + g.expired; }
-function spawn(){
-  if(!g || g.done) return;
+function spawn(me){
+  if(!g || g.done || (me && me !== g)) return;
+  me = g;
   if(g.spawned >= TOTAL){ finish(); return; }
   var a = $('arena'), W = a.clientWidth || 340, H = a.clientHeight || 340, s = g.lv.size, m = s / 2 + 6, x, y, tries = 0;
   do { x = m + Math.random() * (W - 2 * m); y = m + Math.random() * (H - 2 * m); tries++; } while(g.last && Math.hypot(x - g.last[0], y - g.last[1]) < 90 && tries < 30);
   g.last = [x, y]; g.spawned++;
   var t = document.createElement('div'); t.className = 'tg'; t.style.cssText = 'width:' + s + 'px;height:' + s + 'px;left:' + x + 'px;top:' + y + 'px;';
   a.innerHTML = ''; a.appendChild(t); g.cur = t; g.born = performance.now(); hud();
-  if(g.lv.limit){ g.tt = setTimeout(function(){ if(g.cur === t){ g.expired++; g.cur = null; a.innerHTML = ''; $('fb').textContent = '놓쳤어요!'; $('fb').className = 'fb bad'; hud(); setTimeout(spawn, 350); } }, g.lv.limit); }
+  if(g.lv.limit){ g.tt = setTimeout(function(){ if(me === g && g.cur === t){ g.expired++; g.cur = null; a.innerHTML = ''; $('fb').textContent = '놓쳤어요!'; $('fb').className = 'fb bad'; hud(); setTimeout(spawn, 350, me); } }, g.lv.limit); }
 }
 $('arena').addEventListener('pointerdown', function(e){
   e.preventDefault(); if(!g || g.done) return;
   if(g.cur && (e.target === g.cur)){
     var rt = performance.now() - g.born; g.times.push(rt); g.hits++; clearTimeout(g.tt); g.cur = null; $('arena').innerHTML = '';
-    $('fb').textContent = Math.round(rt) + 'ms'; $('fb').className = 'fb good'; hud(); setTimeout(spawn, 250 + Math.random() * 250);
+    $('fb').textContent = Math.round(rt) + 'ms'; $('fb').className = 'fb good'; hud(); setTimeout(spawn, 250 + Math.random() * 250, g);
   } else if(g.cur){ g.miss++; $('fb').textContent = '빗나갔어요'; $('fb').className = 'fb bad'; hud(); }
 });
 $('quitBtn').onclick = function(){ if(g && !g.done) finish(true); };
@@ -401,7 +434,8 @@ function finish(quit){
   var n = g.times.length, avg = n ? g.times.reduce(function(a, b){ return a + b; }, 0) / n : 0;
   var shots = g.hits + g.miss + g.expired, acc = shots ? Math.round(g.hits / shots * 100) : 0;
   var ti = n ? tierIdx(avg) : TIERS.length - 1; if(acc < 70 && ti < TIERS.length - 1) ti++;
-  var d = load(); d.best = d.best || {}; var pb = d.best[g.key], isBest = n >= 10 && (!pb || avg < pb.ms); if(isBest){ d.best[g.key] = {ms: Math.round(avg), acc: acc}; save(d); }
+  var d = load(); d.best = d.best || {}; var pb = d.best[g.key], isBest = n >= Math.ceil(TOTAL / 3) && (!pb || avg < pb.ms); if(isBest){ d.best[g.key] = {ms: Math.round(avg), acc: acc}; save(d); }
+  if (!quit && n) if (window.PLAYLOG) PLAYLOG.add({set:g.lv.n + ' · 과녁 ' + TOTAL + '개', v:avg, low:true, text:'평균 ' + Math.round(avg) + 'ms', sub:'정확도 ' + acc + '%'});
   var fast = n ? Math.round(Math.min.apply(null, g.times)) : 0, sec = Math.round((Date.now() - g.t0) / 100) / 10;
   renderResult({title: g.lv.n + ' 과녁 ' + TOTAL + '개 결과' + (isBest ? ' 🏆 최고 기록!' : '') + (quit ? ' (중간 종료)' : ''), big: n ? Math.round(avg) + 'ms' : '-', tier: TIERS[ti][1],
     stats: [['정확도', acc + '%'], ['명중 / 전체', g.hits + ' / ' + Math.min(g.spawned, TOTAL)], ['가장 빠른 한 발', fast ? fast + 'ms' : '-'], ['총 시간', sec + '초']],

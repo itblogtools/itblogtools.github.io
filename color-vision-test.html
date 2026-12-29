@@ -99,6 +99,13 @@
   @media (max-width:460px){.related{grid-template-columns:1fr;}}
   .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--text);text-decoration:none;line-height:1.6;}
   .related a span{display:block;color:var(--sub);font-size:12px;}
+
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -282,6 +289,7 @@ code,.hashrow .val {
 }
 </style>
 <link rel="stylesheet" href="readability.css">
+<style>.panel table{min-width:0 !important}.panel td,.panel th{padding:8px 4px !important}</style>
 </head>
 <body>
 <nav class="sitenav">
@@ -293,7 +301,7 @@ code,.hashrow .val {
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> color-vision-test --run</div>
   <h1>색맹 테스트 · 색각 퀴즈</h1>
-  <p class="desc">색깔 점 속에 숨은 숫자·한글·도형·알파벳을 찾아보세요. 하·중·상 3단계로 10문제씩, 별을 모으며 즐기는 재미용 색각 퀴즈예요.</p>
+  <p class="desc">색깔 점 속에 숨은 숫자·한글·도형·알파벳을 찾아보세요. 하·중·상 3단계로 5·10·20문제 중에 골라, 별을 모으며 즐기는 재미용 색각 퀴즈예요.</p>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -301,7 +309,7 @@ code,.hashrow .val {
       <div class="step"><span class="num">1</span><span><b>카테고리</b>(숫자·한글·도형·알파벳·섞어서)와 <b>단계</b>(하·중·상)를 고르고 '시작'을 누르세요.</span></div>
       <div class="step"><span class="num">2</span><span>색깔 점들 사이에 <b>다른 색으로 숨은 글자나 모양</b>이 있어요. 보이는 대로 아래 보기에서 골라주세요.</span></div>
       <div class="step"><span class="num">3</span><span>그림이 애매하면 <b>'새로 그리기'</b>(문제당 3번)를, 안 보이면 <b>'잘 안 보여요'</b>를 누르세요. 틀려도 감점은 없고 정답을 바로 알려줘요.</span></div>
-      <div class="step"><span class="num">4</span><span>10문제를 마치면 정확도에 따라 <b>별 1~3개</b>를 받고, 카테고리×단계 <b>별 도감</b>을 채워갈 수 있어요.</span></div>
+      <div class="step"><span class="num">4</span><span>고른 문제를 모두 마치면 정확도에 따라 <b>별 1~3개</b>를 받고, 카테고리×단계 <b>별 도감</b>을 채워갈 수 있어요.</span></div>
       <div class="tip">💡 화면 밝기를 중간 이상으로 올리고, 야간 모드·블루라이트 필터·색상 보정 기능은 끄고 하세요. 같은 화면에서도 설정에 따라 점 색이 달라 보여요.</div>
     </div>
   </details>
@@ -311,6 +319,7 @@ code,.hashrow .val {
     <div class="chips" id="catChips"></div>
     <div class="lbl">단계</div>
     <div class="chips" id="lvChips"></div>
+    <div id="optBox"></div>
     <button class="primary" id="startBtn">시작 (10문제)</button>
     <div class="lbl">별 도감 <span id="totalLine"></span></div>
     <div class="table-responsive" aria-label="별 도감 표, 좌우로 스크롤할 수 있습니다"><div class="table-responsive" aria-label="별 도감 표, 좌우로 스크롤할 수 있습니다"><div class="table-responsive" aria-label="별 도감 표, 좌우로 스크롤할 수 있습니다"><table class="dex" id="dexTable"></table></div></div></div>
@@ -337,13 +346,15 @@ code,.hashrow .val {
 
   <div class="minote">※ 이 결과는 재미로 즐기는 참고용이며 의학적 진단이 아니에요.</div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 이 도구는 재미로 즐기는 참고용 퀴즈예요. 색맹·색약(색각 이상) 여부를 진단하거나 대신할 수 없고, 정식 색각 검사표나 의료기기와 방식이 달라요. 모니터 종류, 밝기, 야간 모드, 주변 조명에 따라 색이 다르게 보이므로 결과가 정확하지 않을 수 있어요. 색을 구분하는 데 불편이 계속된다면 안과 전문의에게 정식 검사를 받아보세요. 입력과 기록은 이 브라우저 안에서만 처리·저장됩니다.
   </div>
 
   <div class="infosection">
     <h2>점 속에 숨은 글자를 찾는 색각 퀴즈</h2>
-    <p>색맹 테스트·색각 퀴즈는 크기와 색이 제각각인 수백 개의 점으로 만든 그림 속에서, 다른 색으로 숨어 있는 숫자·한글·도형·알파벳을 찾아내는 게임이에요. 하·중·상 3단계는 숨은 글자와 배경 점의 색 차이가 점점 줄어들도록 만들었고, 한 판은 10문제로 보통 2~3분이면 끝납니다. 정확도에 따라 별을 받고 카테고리×단계 도감을 채워가는 구조라, 한 번 시작하면 여러 판을 이어서 하게 되도록 구성했어요.</p>
+    <p>색맹 테스트·색각 퀴즈는 크기와 색이 제각각인 수백 개의 점으로 만든 그림 속에서, 다른 색으로 숨어 있는 숫자·한글·도형·알파벳을 찾아내는 게임이에요. 하·중·상 3단계는 숨은 글자와 배경 점의 색 차이가 점점 줄어들도록 만들었고, 기본 10문제는 보통 2~3분이면 끝납니다. 정확도에 따라 별을 받고 카테고리×단계 도감을 채워가는 구조라, 한 번 시작하면 여러 판을 이어서 하게 되도록 구성했어요.</p>
 
     <h2>만든 이유: 궁금하지만 검사받기엔 애매해서</h2>
     <p>"혹시 나도 색을 남들과 다르게 보는 건 아닐까?" 한 번쯤 궁금해도 일부러 병원을 찾아가 검사받기는 애매할 때가 많아요. 학교나 취업 때 받는 색각 검사표는 평생 몇 번 보지 못하고, 인터넷에는 같은 숫자 그림 몇 장이 전부인 페이지도 흔합니다. 그래서 정식 검사를 대신하려는 목적이 아니라, 색의 차이를 눈으로 느껴보는 놀이처럼 즐기면서 내 화면에서는 어느 단계부터 헷갈리는지 가볍게 확인할 수 있도록 만들었어요. 문제가 매번 새로 그려지고 카테고리도 여러 가지라 같은 그림을 외워서 맞히는 일도 없습니다.</p>
@@ -362,13 +373,13 @@ code,.hashrow .val {
 
     <h2>별은 이렇게 받아요</h2>
     <table>
-      <tr><th>맞힌 문제</th><th>별</th><th>다음에 해볼 것</th></tr>
-      <tr><td>9~10개</td><td>★★★</td><td>한 단계 올려 보기</td></tr>
-      <tr><td>7~8개</td><td>★★☆</td><td>같은 단계를 카테고리만 바꿔 보기</td></tr>
-      <tr><td>5~6개</td><td>★☆☆</td><td>화면 설정을 확인하고 다시 하기</td></tr>
-      <tr><td>4개 이하</td><td>☆☆☆</td><td>한 단계 내려서 천천히 하기</td></tr>
+      <tr><th>맞힌 비율</th><th>별</th><th>다음에 해볼 것</th></tr>
+      <tr><td>90% 이상</td><td>★★★</td><td>한 단계 올려 보기</td></tr>
+      <tr><td>70% 이상</td><td>★★☆</td><td>같은 단계를 카테고리만 바꿔 보기</td></tr>
+      <tr><td>50% 이상</td><td>★☆☆</td><td>화면 설정을 확인하고 다시 하기</td></tr>
+      <tr><td>50% 미만</td><td>☆☆☆</td><td>한 단계 내려서 천천히 하기</td></tr>
     </table>
-    <p>시간이 오래 걸려도 별은 줄지 않아요. 별은 맞힌 비율로만 정해요. 10문제를 다 풀지 않고 그만두면 별을 받을 수 없어요.</p>
+    <p>시간이 오래 걸려도 별은 줄지 않아요. 별은 맞힌 비율로만 정해요. 고른 문제를 다 풀지 않고 그만두면 별을 받을 수 없어요.</p>
     <h2>하기 전에 화면부터 확인하세요</h2>
     <table>
       <tr><th>확인할 것</th><th>왜 필요한가요</th></tr>
@@ -388,6 +399,14 @@ code,.hashrow .val {
     </ul>
     <p>색각 이상은 빨강과 초록 계열을 구분하기 어려운 경우가 가장 흔하고, 유전 때문인 경우는 남성에게 더 많아요. 하지만 전과 다르게 갑자기 색이 달라 보이거나 한쪽 눈만 다르게 보인다면 다른 원인이 있을 수 있으니 미루지 말고 안과에 가세요.</p>
 
+    <h2>내게 맞게 설정하기</h2>
+    <p>카테고리와 단계 아래에서 문항 수를 고를 수 있어요.</p>
+    <ul>
+      <li><b>5문제:</b> 화면 설정을 확인하거나 아이와 가볍게 할 때. 연습용이라 별은 보이지만 도감에는 올라가지 않아요.</li>
+      <li><b>10문제:</b> 기본 설정이에요.</li>
+      <li><b>20문제:</b> 찍어서 맞힌 영향이 줄어서 단계별 차이를 더 잘 볼 수 있어요. 눈이 피로하면 중간에 쉬세요.</li>
+    </ul>
+    <p>보기가 네 개라서 하나도 안 보여도 넷 중 하나는 우연히 맞힐 수 있어요. 문항 수가 많을수록 이런 우연이 줄어들어요.</p>
     <h2>자주 묻는 질문</h2>
     <div class="faqitem">
       <div class="q">Q. 하 단계가 잘 안 보이면 색맹인가요?</div>
@@ -447,7 +466,20 @@ code,.hashrow .val {
   function starStr(n){ return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
 
   /* ---------- 메뉴 ---------- */
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_color-vision-test_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+  var oNum = OPT('num', '문항 수', [[5,'5문제'],[10,'10문제'],[20,'20문제']], 10, function(){ drawMenu(); });
   function drawMenu(){
+    N = Number(oNum()); $('startBtn').textContent = '시작 (' + N + '문제)';
     $('catChips').innerHTML = CATS.map(function(c){ return '<button type="button" class="chip' + (c[0] === pickCat ? ' on' : '') + '" data-c="' + c[0] + '">' + c[2] + ' ' + c[1] + '</button>'; }).join('');
     $('lvChips').innerHTML = LVS.map(function(l){ return '<button type="button" class="chip' + (l[0] === pickLv ? ' on' : '') + '" data-l="' + l[0] + '">' + l[1] + '<small>' + l[2] + '</small></button>'; }).join('');
     var d = load(), st = d.stars || {};
@@ -564,7 +596,8 @@ code,.hashrow .val {
     clearInterval(timer); timer = setInterval(function(){ if(g && !g.locked) $('hTime').textContent = ((Date.now() - g.t0) / 1000).toFixed(1) + 's'; }, 100);
   }
   function hud(){ $('hNo').textContent = Math.min(g.no, N) + '/' + N; $('hScore').textContent = g.score; $('hCombo').textContent = g.combo; $('progFill').style.width = ((g.no - 1) / N * 100) + '%'; }
-  function next(){
+  function next(me){
+    if(me && (me !== g || g.quit)) return;
     g.no++;
     if(g.no > N){ finish(); return; }
     var cat = g.cat === 'mix' ? ['num','han','shp','abc'][rnd(4)] : g.cat;
@@ -599,7 +632,7 @@ code,.hashrow .val {
       $('fb').textContent = (i < 0 ? '괜찮아요. ' : '아쉬워요. ') + '정답은 "' + q.answer + '"'; $('fb').className = 'fb bad';
     }
     hud();
-    setTimeout(next, right ? 700 : 1500);
+    setTimeout(next, right ? 700 : 1500, g);
   });
   $('quitBtn').addEventListener('click', function(){ if(g){ g.locked = true; g.no = N + 1; clearInterval(timer); g.quit = true; finish(); } });
 
@@ -608,14 +641,16 @@ code,.hashrow .val {
     var done = g.times.length, acc = done ? g.ok / done : 0;
     var stars = acc >= 0.9 ? 3 : (acc >= 0.7 ? 2 : (acc >= 0.5 ? 1 : 0));
     if(g.quit && done < N) stars = 0;
+    var forDex = N >= 10, bk = N === 10 ? g.lv : g.lv + '_' + N;
     var d = load(); d.stars = d.stars || {}; d.stars[g.cat] = d.stars[g.cat] || {}; d.best = d.best || {}; d.best[g.cat] = d.best[g.cat] || {};
-    var prev = d.stars[g.cat][g.lv] || 0, newStar = stars > prev;
+    var prev = d.stars[g.cat][g.lv] || 0, newStar = forDex && stars > prev;
     if(newStar) d.stars[g.cat][g.lv] = stars;
-    var prevBest = d.best[g.cat][g.lv] || 0, newBest = g.score > prevBest && done >= N;
-    if(newBest) d.best[g.cat][g.lv] = g.score;
+    var prevBest = d.best[g.cat][bk] || 0, newBest = g.score > prevBest && done >= N;
+    if(newBest) d.best[g.cat][bk] = g.score;
     d.total = d.total || {p:0, c:0}; d.total.p += done; d.total.c += g.ok; save(d);
     var avg = done ? (g.times.reduce(function(a, b){ return a + b; }, 0) / done).toFixed(1) : '-';
     var lvName = LVS.filter(function(l){ return l[0] === g.lv; })[0][1], catName = CATS.filter(function(c){ return c[0] === g.cat; })[0][1];
+    if (done >= N) if (window.PLAYLOG) PLAYLOG.add({set:catName + ' · ' + lvName + ' · ' + N + '문제', v:g.score, text:g.ok + ' / ' + done, sub:g.score + '점, 평균 ' + avg + '초'});
     var msg;
     if(acc >= 0.9) msg = '대부분 또렷하게 찾았어요. 다음 단계에 도전해 보세요.';
     else if(g.lv === 'low' && acc < 0.6 && done >= 5) msg = '하 단계에서 여러 개가 안 보이거나 헷갈렸다면 화면 밝기를 올리고 야간 모드·색상 보정을 끈 뒤 한 번 더 해보세요. 이 퀴즈로는 색각 이상 여부를 알 수 없어요. 계속 불편하다면 안과에서 정식 검사를 받아보세요.';
@@ -624,7 +659,7 @@ code,.hashrow .val {
     var r = $('resultBox');
     $('playBox').classList.add('hidden'); r.classList.remove('hidden');
     r.innerHTML = '<div class="ttl">' + catName + ' · ' + lvName + '단계 결과' + (newBest ? ' 🏆 최고 점수!' : '') + '</div>' +
-      '<div class="stars">' + starStr(stars) + '</div>' + (newStar ? '<div class="note" style="text-align:center;color:var(--amber);">새 별을 도감에 올렸어요!</div>' : '') +
+      '<div class="stars">' + starStr(stars) + '</div>' + (!forDex && stars ? '<div class="note" style="text-align:center;">5문제는 연습용이라 도감에는 올리지 않아요.</div>' : '') + (newStar ? '<div class="note" style="text-align:center;color:var(--amber);">새 별을 도감에 올렸어요!</div>' : '') +
       '<div class="rgrid"><div class="rcard"><div class="k">정답</div><div class="v">' + g.ok + ' / ' + done + '</div></div>' +
       '<div class="rcard"><div class="k">점수</div><div class="v">' + g.score + '</div></div>' +
       '<div class="rcard"><div class="k">평균 시간</div><div class="v">' + avg + '초</div></div>' +

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>색 차이 구분 능력 테스트 – 나는 색 감각 상위 몇 % | IT 도구모음</title>
 <meta name="robots" content="noindex, follow">
-<meta name="description" content="비슷한 색 타일 속에서 색이 다른 한 칸을 찾는 색 감각 테스트. 점점 어려워지는 40단계로 내가 구분할 수 있는 최소 색 차이(ΔE)와 추정 상위 구간을 재미로 확인해보세요.">
+<meta name="description" content="비슷한 색 타일 속에서 색이 다른 한 칸을 찾는 색 감각 테스트. 점점 어려워지는 20단계 또는 40단계로 내가 구분할 수 있는 최소 색 차이(ΔE)와 추정 상위 구간을 재미로 확인해보세요.">
 <style>
   :root{
     --bg:#0d1117; --panel:#151b23; --line:#2b3440; --text:#e6edf3; --sub:#7d8590;
@@ -83,6 +83,13 @@
   footer{color:var(--sub);font-size:11px;text-align:center;padding:20px 0 4px;border-top:1px dashed var(--line);margin-top:10px;}
   footer a{color:var(--sub);text-decoration:underline;} footer a:hover{color:var(--accent);}
   footer .links{margin-top:8px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -277,7 +284,7 @@ code,.hashrow .val {
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> color-sense-test --run</div>
   <h1>색 차이 구분 능력 테스트</h1>
-  <p class="desc">비슷한 색 타일 속에서 색이 다른 한 칸을 찾으세요. 점점 어려워지는 40단계로 내가 구분하는 최소 색 차이를 재고, 추정 상위 구간을 재미로 확인해보세요.</p>
+  <p class="desc">비슷한 색 타일 속에서 색이 다른 한 칸을 찾으세요. 점점 어려워지는 20단계 또는 40단계로 내가 구분하는 최소 색 차이를 재고, 추정 상위 구간을 재미로 확인해보세요.</p>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -285,7 +292,7 @@ code,.hashrow .val {
       <div class="step"><span class="num">1</span><span>색 영역(<b>전체·명도·빨강·초록·파랑</b>)을 고르고 '테스트 시작'을 누르세요.</span></div>
       <div class="step"><span class="num">2</span><span>타일 중 <b>색이 살짝 다른 한 칸</b>을 눌러요. 단계가 올라갈수록 차이가 작아지고 칸 수가 늘어나요(3×3 → 5×5).</span></div>
       <div class="step"><span class="num">3</span><span>한 단계마다 <b>제한 시간(10~12초)</b>이 있어요. 틀리거나 시간이 지나면 목숨이 1개 줄고(총 3개), 정답 칸을 흰 테두리로 알려줘요.</span></div>
-      <div class="step"><span class="num">4</span><span>목숨이 다하거나 40단계를 모두 깨면 끝나요. <b>구분한 최소 색 차이(ΔE)</b>와 <b>추정 상위 구간</b>이 나와요.</span></div>
+      <div class="step"><span class="num">4</span><span>목숨이 다하거나 고른 단계를 모두 깨면 끝나요. <b>구분한 최소 색 차이(ΔE)</b>와 <b>추정 상위 구간</b>이 나와요.</span></div>
       <div class="tip">💡 화면 밝기는 중간 이상으로 두고, 야간 모드·블루라이트 필터·색상 보정은 꺼주세요. 같은 화면, 같은 자리에서 해야 기록을 비교할 수 있어요.</div>
     </div>
   </details>
@@ -293,9 +300,8 @@ code,.hashrow .val {
   <div class="panel" id="menuBox">
     <div class="lbl">색 영역</div>
     <div class="chips" id="modeChips"></div>
+    <div id="optBox"></div>
     <button class="primary" id="startBtn">테스트 시작</button>
-    <div class="lbl">내 최근 기록</div>
-    <div class="log" id="logBox">아직 기록이 없어요.</div>
   </div>
 
   <div class="panel hidden" id="playBox">
@@ -314,6 +320,8 @@ code,.hashrow .val {
 
   <div class="minote">※ 추정 상위 구간은 임의로 정한 가상의 기준표로 보여주는 재미용 참고 결과예요.</div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 이 도구는 재미로 즐기는 참고용 테스트예요. "추정 상위 %"는 실제 사람들의 측정 통계가 아니라, 이 도구가 임의로 정한 가상의 기준표(색 차이 ΔE 기준)로 보여주는 값이므로 친구와 비교하는 용도로만 보세요. 모니터 종류·밝기·야간 모드·주변 조명·시청 각도에 따라 결과가 크게 달라질 수 있고, 색각 이상을 진단하거나 대신하지 못해요. 색 구분이 계속 불편하다면 안과에서 정식 검사를 받아보세요. 기록은 이 브라우저 안에만 저장되고 서버로 전송되지 않습니다.
   </div>
@@ -337,6 +345,14 @@ code,.hashrow .val {
     <h2>점수를 볼 때 알아둘 점</h2>
     <p>"추정 상위 몇 %"는 이 도구가 임의로 정한 가상의 기준표로 나오는 값이고, 실제 사람들의 측정 데이터가 아니에요. 같은 사람도 모니터의 밝기와 색 설정, 방의 조명, 피로도에 따라 몇 단계씩 차이가 나는 것이 정상이라 한 번의 결과로 자신의 색 감각을 판단하지는 마세요. 화면이 8비트 색으로 표현되기 때문에 ΔE 1 안팎의 아주 작은 차이는 기기에 따라 구분 자체가 어려울 수 있어요. 이 테스트는 색맹·색약 같은 색각 이상을 진단하지 못하며, 불편이 계속되면 안과 검사를 받는 것이 정확해요. 기록은 이 브라우저에만 저장됩니다.</p>
 
+    <h2>내게 맞게 설정하기</h2>
+    <p>색 영역 아래에서 단계 수와 제한 시간을 고를 수 있어요.</p>
+    <ul>
+      <li><b>짧게 20단계:</b> 한 칸씩 건너뛰며 어려워져서 절반의 시간에 같은 마지막 난이도까지 가요.</li>
+      <li><b>기본 40단계:</b> 조금씩 어려워져서 내가 구분하는 차이를 더 촘촘하게 잴 수 있어요.</li>
+      <li><b>제한 시간:</b> 넉넉히는 두 배(24초, 뒤로 가면 20초), 기본은 12초와 10초, 빠르게는 7초와 6초예요.</li>
+    </ul>
+    <p>친구와 비교할 때는 두 사람이 같은 설정으로 해야 공평해요. 도전 기록에는 단계 수와 시간 설정이 함께 표시돼요.</p>
     <h2>자주 묻는 질문</h2>
     <div class="faqitem">
       <div class="q">Q. ΔE가 뭔가요?</div>
@@ -380,6 +396,22 @@ code,.hashrow .val {
   var $ = function(id){ return document.getElementById(id); };
   var pick = 'all', g = null, timer = null;
 
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_color-sense-test_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+  var oStage = OPT('stage', '단계 수', [[20,'짧게 20단계'],[40,'기본 40단계']], 40);
+  var oTime = OPT('time', '제한 시간', [['slow','넉넉히'],['mid','기본'],['fast','빠르게']], 'mid');
+  var TMUL = {slow:2, mid:1, fast:0.6};
+  // 20단계는 40단계를 한 칸씩 건너뛰며 같은 난이도까지 올라갑니다
+  function kOf(i){ return Math.round(i * 39 / (STAGES - 1)); }
   function dEFor(k){ return Math.max(1.0, 22 * Math.pow(0.92, k)); }
   function gridFor(k){ return k < 6 ? 3 : (k < 14 ? 4 : 5); }
   function timeFor(k){ return k < 10 ? 12 : 10; }
@@ -438,12 +470,14 @@ code,.hashrow .val {
   function drawMenu(){
     $('modeChips').innerHTML = MODES.map(function(m){ return '<button type="button" class="chip' + (m[0] === pick ? ' on' : '') + '" data-m="' + m[0] + '">' + m[2] + ' ' + m[1] + '</button>'; }).join('');
     var d = load(), log = d.log || [];
-    $('logBox').innerHTML = log.length ? log.map(function(r){ return r.date + ' · ' + modeName(r.mode) + ' · ' + r.cleared + '단계 · 최소 ΔE ' + (r.de ? r.de.toFixed(1) : '-'); }).join('<br>') : '아직 기록이 없어요.';
+    // 예전 최근 기록 5개를 도전 기록으로 옮깁니다
+    if (window.PLAYLOG) PLAYLOG.seed(log.map(function(r){ return {set:csSet(r), v:r.cleared, text:r.cleared + '단계', sub:'최소 ΔE ' + (r.de ? r.de.toFixed(1) : '-'), when:r.date}; }));
   }
   $('modeChips').addEventListener('click', function(e){ var m = e.target.getAttribute('data-m'); if(m){ pick = m; drawMenu(); } });
 
   function start(){
-    g = {mode:pick, k:0, lives:LIVES, cleared:0, minDe:null, locked:false, t0:Date.now(), odd:0, tTotal:12, tLeft:12, last:0};
+    STAGES = Number(oStage());
+    g = {tm:oTime(), mode:pick, k:0, lives:LIVES, cleared:0, minDe:null, locked:false, t0:Date.now(), odd:0, tTotal:12, tLeft:12, last:0};
     $('menuBox').classList.add('hidden'); $('resultBox').classList.add('hidden'); $('playBox').classList.remove('hidden');
     stage();
     clearInterval(timer); timer = setInterval(tick, 50);
@@ -453,9 +487,9 @@ code,.hashrow .val {
     var h = ''; for(var i = 0; i < g.lives; i++) h += '♥'; $('hLives').textContent = h || '-';
   }
   function stage(){
-    var n = gridFor(g.k), dE = dEFor(g.k), cols = makeColors(g.mode, dE);
+    var k = kOf(g.k), n = gridFor(k), dE = dEFor(k), cols = makeColors(g.mode, dE);
     g.cols = cols; g.odd = Math.floor(Math.random() * n * n); g.locked = false;
-    g.tTotal = g.tLeft = timeFor(g.k); g.last = Date.now();
+    g.tTotal = g.tLeft = timeFor(k) * TMUL[g.tm]; g.last = Date.now();
     var grid = $('grid'); grid.style.gridTemplateColumns = 'repeat(' + n + ',1fr)'; grid.style.gridTemplateRows = 'repeat(' + n + ',1fr)';
     var a = 'rgb(' + cols.a.join(',') + ')', b = 'rgb(' + cols.b.join(',') + ')', h = '';
     for(var i = 0; i < n * n; i++) h += '<button type="button" class="tile" data-i="' + i + '" aria-label="타일" style="background:' + (i === g.odd ? b : a) + '"></button>';
@@ -475,7 +509,7 @@ code,.hashrow .val {
   function miss(msg){
     g.locked = true; g.lives--; showOdd(); hud();
     $('fb').textContent = msg + ' 흰 테두리가 정답이에요.'; $('fb').className = 'fb bad';
-    setTimeout(function(){ if(g.lives <= 0) finish(); else stage(); }, 1200);
+    var me = g; setTimeout(function(){ if(me !== g || g.over) return; if(g.lives <= 0) finish(); else stage(); }, 1200);
   }
   $('grid').addEventListener('click', function(e){
     var t = e.target.closest('.tile'); if(!t || !g || g.locked) return;
@@ -485,17 +519,20 @@ code,.hashrow .val {
     if(g.minDe === null || g.cols.de < g.minDe) g.minDe = g.cols.de;
     g.k++;
     $('fb').textContent = '정답!'; $('fb').className = 'fb good';
-    setTimeout(function(){ if(g.k >= STAGES) finish(); else stage(); }, 250);
+    var me = g; setTimeout(function(){ if(me !== g || g.over) return; if(g.k >= STAGES) finish(); else stage(); }, 250);
   });
   $('quitBtn').addEventListener('click', function(){ if(g && g.cleared >= 0){ g.locked = true; finish(); } });
 
   function tierOf(de){ for(var i = 0; i < TIERS.length; i++){ if(de <= TIERS[i][0]) return TIERS[i]; } return TIERS[TIERS.length - 1]; }
+  function csSet(r){ return modeName(r.mode) + ' · ' + (r.total || 40) + '단계 · 시간 ' + {slow:'넉넉히', mid:'기본', fast:'빠르게'}[r.tm || 'mid']; }
   function finish(){
+    if(g.over) return; g.over = true;
     clearInterval(timer); g.locked = true;
     var sec = Math.round((Date.now() - g.t0) / 1000), tier = g.minDe === null ? null : tierOf(g.minDe);
     var d = load(); d.log = d.log || [];
     if(g.cleared > 0){
-      var dt = new Date(); d.log.unshift({date:(dt.getMonth() + 1) + '/' + dt.getDate(), mode:g.mode, cleared:g.cleared, de:g.minDe});
+      if (window.PLAYLOG) PLAYLOG.add({set:csSet({mode:g.mode, total:STAGES, tm:g.tm}), v:g.cleared, text:g.cleared + '단계', sub:'최소 ΔE ' + (g.minDe ? g.minDe.toFixed(1) : '-')});
+      var dt = new Date(); d.log.unshift({date:(dt.getMonth() + 1) + '/' + dt.getDate(), mode:g.mode, total:STAGES, tm:g.tm, cleared:g.cleared, de:g.minDe});
       d.log = d.log.slice(0, 5); save(d);
     }
     var pos = g.minDe === null ? 0 : Math.max(0, Math.min(100, (1 - Math.log(g.minDe / 1.0) / Math.log(22)) * 100));
@@ -512,7 +549,7 @@ code,.hashrow .val {
       '<div class="note">추정 구간은 이 도구가 임의로 정한 가상의 기준표예요. 실제 통계가 아니고 화면·조명에 따라 크게 달라지니 재미로만 봐주세요. 같은 조건에서 여러 번 해본 평균이 더 믿을 만해요.</div>' +
       '<button class="primary" id="againBtn" type="button">다시 도전</button>' +
       '<button class="ghost" id="copyBtn" type="button">결과 문구 복사</button>' +
-      '<button class="ghost" id="menuBtn" type="button">색 영역 바꾸기</button>' +
+      '<button class="ghost" id="menuBtn" type="button">설정 바꾸기</button>' +
       '<div class="minote">※ 재미로 즐기는 참고용 결과예요.</div>';
     $('againBtn').addEventListener('click', start);
     $('copyBtn').addEventListener('click', function(){ if(navigator.clipboard) navigator.clipboard.writeText(copyText).then(function(){ $('copyBtn').textContent = '복사됨!'; }); });

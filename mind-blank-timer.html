@@ -301,6 +301,8 @@ code,.hashrow .val {
 
   <div class="minote">※ 결과는 재미로 즐기는 참고용이에요.</div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 이 도구는 재미로 즐기는 참고용 게임이에요. 버틴 시간은 입력이 없었던 시간일 뿐 뇌 휴식을 측정하지 않아요. 기기·마우스·화면 주사율·브라우저 상태에 따라 결과가 달라질 수 있고, 의학적 평가나 진단이 아니에요. 기록은 이 브라우저 안에만 저장되고 서버로 전송되지 않아요.
   </div>
@@ -395,6 +397,7 @@ document.addEventListener('visibilitychange', function(){ if(document.hidden) on
 function end(ok, why){
   clearInterval(tmr); var s = (performance.now() - g.t0) / 1000; if(g.tgt && s > g.tgt) s = g.tgt; g.state = 'over'; g.done = true;
   var d = load(); d.best = d.best || {}; var isBest = s > (d.best[g.tgt] || 0); if(isBest){ d.best[g.tgt] = Math.floor(s); save(d); }
+  if (window.PLAYLOG && s >= 1) PLAYLOG.add({set:label(g.tgt), v:s, text:mmss(s), sub:ok ? '달성' : '중간에 멈춤'});
   renderResult({title: label(g.tgt) + (ok ? ' 달성!' : ' 결과') + (isBest ? ' 🏆 최고 기록!' : ''), big: mmss(s), tier: tier(s),
     stats: [['끝난 이유', ok ? '목표 시간 달성' : why + '이 감지됐어요'], ['도전 목표', label(g.tgt)], ['내 최고 기록', mmss(d.best[g.tgt] || s)], ['가장 비슷한 등급', tier(s).replace(/^\S+\s/, '')]],
     note: '이 기록은 입력 없이 화면 앞에서 버틴 시간이에요. 뇌가 실제로 쉬었는지는 알 수 없고, 휴식의 질을 측정하는 것도 아니에요. 오래 앉아 있었다면 일어나서 스트레칭을 하고 눈을 쉬어주세요.',

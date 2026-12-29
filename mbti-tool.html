@@ -5,7 +5,7 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="description" content="24개 질문으로 알아보는 16가지 MBTI 성격유형 테스트입니다. 결과와 함께 성향 그래프를 제공합니다. 재미용 테스트입니다.">
+<meta name="description" content="12개 또는 24개 질문으로 알아보는 16가지 MBTI 성격유형 테스트입니다. 결과와 함께 성향 그래프를 제공합니다. 재미용 테스트입니다.">
 <link rel="canonical" href="https://itblogtools.github.io/mbti-tool.html">
 <title>MBTI 성격유형 테스트</title>
 <style>
@@ -101,7 +101,14 @@
   .faqitem .a{font-size:14px;color:var(--sub);line-height:1.75;}
   .hidden{display:none !important;}
 
-  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
+</style>
 <style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 
 <style id="ittools-unified-theme">
@@ -314,21 +321,22 @@ code,.hashrow .val {
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> mbti-test --run</div>
   <h1>MBTI 성격유형 테스트</h1>
-  <p class="desc">24개 질문에 답하면 나의 성격유형(16가지 중 하나)과 성향 그래프를 바로 확인할 수 있어요.</p>
+  <p class="desc">12개 또는 24개 질문에 답하면 나의 성격유형(16가지 중 하나)과 성향 그래프를 바로 확인할 수 있어요.</p>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
     <div class="body">
       <div class="step"><span class="num">1</span><span><b>'테스트 시작'</b> 버튼을 누르면 질문이 하나씩 나와요.</span></div>
       <div class="step"><span class="num">2</span><span>각 질문마다 <b>더 가깝게 느껴지는 문장</b>을 골라 누르세요. 정답은 없으니 편하게 답하시면 돼요.</span></div>
-      <div class="step"><span class="num">3</span><span>24개 질문이 끝나면 <b>나의 성격유형(4글자)</b>과 각 성향의 비율이 그래프로 나와요.</span></div>
+      <div class="step"><span class="num">3</span><span>질문이 끝나면 <b>나의 성격유형(4글자)</b>과 각 성향의 비율이 그래프로 나와요.</span></div>
       <div class="step"><span class="num">4</span><span>결과가 마음에 안 들면 <b>'다시 하기'</b>로 언제든 재도전할 수 있어요.</span></div>
       <div class="tip">💡 이 테스트는 재미로 즐기는 약식 성격유형 테스트예요. 공식 MBTI 검사와는 문항 수·검증 방식이 다르니, 참고용으로만 즐겨주세요.</div>
     </div>
   </details>
 
   <div id="startscreen" class="startscreen">
-    <p>24개의 간단한 질문에 답하면 나의 성격유형을 확인할 수 있어요.<br>솔직하게, 첫 느낌대로 답해보세요!</p>
+    <p>간단한 질문에 답하면 나의 성격유형을 확인할 수 있어요.<br>솔직하게, 첫 느낌대로 답해보세요!</p>
+    <div id="optBox"></div>
     <button class="primary" id="startBtn">테스트 시작</button>
   </div>
 
@@ -362,7 +370,7 @@ code,.hashrow .val {
 
   <div class="infosection">
     <h2>MBTI 테스트 구성과 결과 보는 법</h2>
-    <p>MBTI 성격유형 테스트는 24개의 간단한 양자택일 질문에 답하면, 외향-내향(E/I), 감각-직관(S/N), 사고-감정(T/F), 판단-인식(J/P)이라는 네 가지 축을 기준으로 16가지 성격유형 중 하나를 알려주는 재미용 테스트입니다. 결과와 함께 각 성향이 어느 쪽으로 얼마나 기울어져 있는지 막대그래프로도 확인할 수 있습니다.</p>
+    <p>MBTI 성격유형 테스트는 12개 또는 24개의 간단한 양자택일 질문에 답하면, 외향-내향(E/I), 감각-직관(S/N), 사고-감정(T/F), 판단-인식(J/P)이라는 네 가지 축을 기준으로 16가지 성격유형 중 하나를 알려주는 재미용 테스트입니다. 결과와 함께 각 성향이 어느 쪽으로 얼마나 기울어져 있는지 막대그래프로도 확인할 수 있습니다.</p>
 
     <h2>가볍게 즐길 약식 테스트가 필요해서</h2>
     <p>MBTI는 몇 년째 꾸준히 사랑받는 성격유형 테스트로, 친구들과 서로의 유형을 비교하며 이야기 나누는 재미가 쏠쏠합니다. 다만 정식 검사는 시간이 오래 걸리거나 유료인 경우가 많아서, 짧고 가볍게 즐길 수 있는 약식 버전이 있으면 좋겠다고 생각해 만들었습니다. 회원가입이나 이메일 입력 없이, 그냥 편하게 질문에 답하고 바로 결과를 확인할 수 있도록 설계했습니다.</p>
@@ -390,7 +398,14 @@ code,.hashrow .val {
 <li>같은 유형이라도 사람마다 성격과 행동은 크게 다릅니다.</li>
 </ul>
 <p>함께 즐기면 좋은 도구: <a href="mindcolor-tool.html" style="color:var(--accent);">마음 색깔 테스트</a> · <a href="menu-tool.html" style="color:var(--accent);">오늘 뭐 먹지?</a> · <a href="mini-games-20.html" style="color:var(--accent);">20종 미니게임</a></p>
-<h2>MBTI 테스트 궁금증 풀이</h2>
+<h2>내게 맞게 설정하기</h2>
+    <p>시작하기 전에 문항 수를 고를 수 있어요.</p>
+    <ul>
+      <li><b>간단히 12문항:</b> 네 가지 성향마다 3문항씩 나와요. 24문항 가운데 무작위로 골라서 할 때마다 질문이 조금 달라요.</li>
+      <li><b>자세히 24문항:</b> 성향마다 6문항씩 나와요. 답이 더 많이 쌓여 그래프가 세밀해요.</li>
+    </ul>
+    <p>12문항은 한 문항만 다르게 답해도 글자가 바뀔 수 있어요. 결과가 평소 생각과 다르면 24문항으로 다시 해 보세요.</p>
+    <h2>MBTI 테스트 궁금증 풀이</h2>
     <div class="faqitem">
       <div class="q">Q. 이 결과가 정식 MBTI 검사 결과와 같나요?</div>
       <div class="a">정확히 같다고 보장할 수 없습니다. 이 테스트는 문항 수가 적은 약식 버전이라, 정식 검사와 결과가 다르게 나올 수 있습니다. 정확한 검사를 원하신다면 공인된 전문기관의 정식 검사를 이용해주세요.</div>
@@ -482,10 +497,29 @@ code,.hashrow .val {
 
   var shuffledQuestions = [];
 
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_mbti-tool_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+  var oNum = OPT('num', '문항 수', [[12,'간단히 12문항'],[24,'자세히 24문항']], 24);
+  function pickQ(){
+    if (oNum() === '24') return shuffle(QUESTIONS);
+    var out = [];
+    ['EI','SN','TF','JP'].forEach(function(x){ out = out.concat(shuffle(QUESTIONS.filter(function(q){ return q.axis === x; })).slice(0, 3)); });
+    return shuffle(out);
+  }
+
   function startQuiz(){
     current = 0;
     scores = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
-    shuffledQuestions = shuffle(QUESTIONS);
+    shuffledQuestions = pickQ();
     startscreen.classList.add('hidden');
     resultArea.classList.add('hidden');
     quizArea.classList.remove('hidden');

@@ -82,6 +82,13 @@
   .pal button small{display:block;font-size:9px;color:var(--sub);font-weight:400;}
   .pal button:disabled{opacity:.35;}
   .ans{min-height:40px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:18px;font-weight:700;color:var(--amber);}
+
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
 </style>
 <style id="ittools-adsense-refresh-theme">
 /* IT 도구모음 공통 외곽 테마: 게임 보드·타일·점수판의 고유 색상은 유지 */
@@ -293,6 +300,7 @@ code,.hashrow .val {
     <div class="lbl">모드</div>
     <div class="chips" id="chips"></div>
     <div class="note" id="lvNote"></div>
+    <div id="optBox"></div>
     <button class="primary" id="startBtn">챌린지 시작</button>
     <div class="lbl">내 최고 기록</div>
     <div class="log" id="logBox"></div>
@@ -316,13 +324,15 @@ code,.hashrow .val {
 
   <div class="minote">※ 결과는 재미로 즐기는 참고용이에요.</div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 이 도구는 재미로 즐기는 참고용 게임이에요. 기억력·인지 능력을 의학적으로 평가하지 않고, 등급은 이 도구가 임의로 정한 가상의 기준이에요. 기기·마우스·화면 주사율·브라우저 상태에 따라 결과가 달라질 수 있고, 의학적 평가나 진단이 아니에요. 기록은 이 브라우저 안에만 저장되고 서버로 전송되지 않아요.
   </div>
 
   <div class="infosection">
     <h2>잠깐 본 숫자와 원소 기호를 얼마나 기억할 수 있을까</h2>
-    <p>숫자의 신 암기 테스트는 잠깐 보여주는 숫자나 원소 기호를 기억했다가 그대로 입력하는 기억력 게임이에요. 숫자 모드는 3자리에서 시작해 성공할 때마다 한 자리씩 늘어나고, 원소 모드는 주기율표 1~20번 원소 기호가 무작위 순서로 나타나서 기억한 순서대로 골라야 해요. 목숨 3개가 다할 때까지 몇 자리, 몇 개까지 성공하는지가 기록으로 남아요.</p>
+    <p>숫자의 신 암기 테스트는 잠깐 보여주는 숫자나 원소 기호를 기억했다가 그대로 입력하는 기억력 게임이에요. 숫자 모드는 3·5·7자리 중 고른 길이에서 시작해 성공할 때마다 한 자리씩 늘어나고, 원소 모드는 주기율표 1~20번 원소 기호가 무작위 순서로 나타나서 기억한 순서대로 골라야 해요. 목숨 3개가 다할 때까지 몇 자리, 몇 개까지 성공하는지가 기록으로 남아요.</p>
     <h2>만든 이유: 암기 실력이 늘어나는 걸 눈으로 보고 싶어서</h2>
     <p>전화번호나 비밀번호, 시험 공부에서 숫자와 기호를 외우는 일은 누구에게나 필요해요. 하지만 내 단기 기억이 어느 정도인지, 연습하면 정말 늘어나는지는 확인하기 어려워요. 한 판이 2~3분이면 끝나는 챌린지로 만들어 며칠 동안 반복하면서 기록이 올라가는 걸 보도록 했어요. 원소 기호 모드는 학생들이 주기율표 앞부분을 놀이처럼 익힐 수 있도록 넣었고, 원소 이름과 번호가 함께 보여서 외우는 데 도움이 돼요.</p>
     <h2>이런 상황에 유용해요</h2>
@@ -336,6 +346,15 @@ code,.hashrow .val {
     <p>숫자는 한 자리씩 외우기보다 2~3자리씩 묶고, 묶음마다 나이나 날짜처럼 의미를 붙이면 훨씬 오래 남아요. 소리 내어 읽는 것처럼 마음속으로 리듬을 붙여 읽는 방법도 효과적이에요. 원소 기호는 번호, 이름, 기호를 한 세트로 떠올리면(6번 탄소 C) 순서를 기억하기 쉬워요. 보여주는 시간이 끝나기 전에 마음속으로 한 번 반복하고, 틀렸을 때는 어디서 헷갈렸는지 정답과 비교해보세요. 졸리거나 피곤할 때는 기록이 크게 떨어지니 컨디션이 좋을 때 해보세요.</p>
     <h2>기록을 볼 때 알아둘 점</h2>
     <p>이 테스트는 재미로 즐기는 단기 기억 게임이고, 기억력이나 인지 능력을 의학적으로 평가하지 않아요. 졸림, 소음, 피로에 따라 결과가 크게 달라지는 게 정상이에요. 등급은 이 도구가 임의로 정한 가상의 구간이고 실제 평균과는 달라요. 원소 기호는 1~20번만 쓰며, 기록은 이 브라우저에만 저장돼요. 기억력 저하가 걱정된다면 이 게임이 아니라 의료기관의 상담을 받으세요.</p>
+    <h2>내게 맞게 설정하기</h2>
+    <p>모드를 고른 뒤 두 가지를 더 정할 수 있어요.</p>
+    <ul>
+      <li><b>시작 길이:</b> 3개, 5개, 7개 중에 골라요. 이미 익숙하다면 5개나 7개부터 시작해 쉬운 단계를 건너뛰세요.</li>
+      <li><b>쉬움:</b> 보여주는 시간이 1.6배예요. 숫자 5자리라면 약 4.9초 동안 보여요.</li>
+      <li><b>보통:</b> 숫자 5자리에 약 3.1초예요.</li>
+      <li><b>어려움:</b> 보통의 60%로 줄어요. 5자리에 약 1.8초예요.</li>
+    </ul>
+    <p>고른 설정은 이 브라우저에 남아 다음에도 그대로 나와요. 기록은 설정마다 따로 저장돼서 서로 섞이지 않아요.</p>
     <h2>자주 묻는 질문</h2>
     <div class="faqitem"><div class="q">Q. 숫자를 보여주는 시간이 너무 짧아요.</div><div class="a">자릿수가 늘어날수록 보여주는 시간도 함께 늘어나지만 한 자리당 약 0.45초라서 빠르게 느껴질 수 있어요. 2~3자리씩 묶어서 보면 훨씬 쉬워요.</div></div>
     <div class="faqitem"><div class="q">Q. 원소 기호는 왜 1~20번만 나오나요?</div><div class="a">처음 외우기 좋은 구간이라 1~20번(수소~칼슘)만 넣었어요. 알려드린 원소 이름과 번호는 주기율표와 같은 순서예요.</div></div>
@@ -380,35 +399,51 @@ var pick = 'digit', g = null;
 var DT = [[4,'🌱 워밍업'],[6,'🙂 평균 근처'],[8,'👍 평균 이상'],[10,'🧠 좋은 기억력'],[13,'✨ 암기 고수'],[1e9,'🏆 숫자의 신']];
 var ET = [[4,'🌱 워밍업'],[5,'🙂 평균 근처'],[6,'👍 평균 이상'],[7,'🧠 좋은 기억력'],[8,'✨ 암기 고수'],[1e9,'🏆 주기율표의 신']];
 function tierOf(t, v){ for(var i = 0; i < t.length; i++){ if(v <= t[i][0]) return t[i][1]; } return t[t.length - 1][1]; }
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_memory-challenge_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+var oLen = OPT('len', '시작 길이', [[3,'3개부터'],[5,'5개부터'],[7,'7개부터']], 3);
+var oSee = OPT('see', '난이도 (보여주는 시간)', [['easy','쉬움 (길게)'],['mid','보통'],['hard','어려움 (짧게)']], 'mid', function(){ drawMenu(); });
+var SEE = {easy:1.6, mid:1, hard:0.6};
+function bkey(m){ return oSee() === 'mid' ? m : m + '_' + oSee(); }
 function drawMenu(){
   $('chips').innerHTML = Object.keys(MODES).map(function(k){ return '<button type="button" class="chip' + (k === pick ? ' on' : '') + '" data-k="' + k + '">' + MODES[k].n + '</button>'; }).join('');
   $('lvNote').textContent = MODES[pick].d;
   var b = load().best || {};
-  $('logBox').innerHTML = '숫자 암기: ' + (b.digit ? b.digit + '자리' : '-') + '<br>원소 기호: ' + (b.elem ? b.elem + '개' : '-');
+  $('logBox').innerHTML = '숫자 암기: ' + (b[bkey('digit')] ? b[bkey('digit')] + '자리' : '-') + '<br>원소 기호: ' + (b[bkey('elem')] ? b[bkey('elem')] + '개' : '-');
 }
 window.__menu = drawMenu;
 $('chips').onclick = function(e){ var k = e.target.getAttribute('data-k'); if(k){ pick = k; drawMenu(); } };
 function hide(id, on){ $(id).classList.toggle('hidden', !!on); }
 function hud(){ $('h1').textContent = g.n; var h = ''; for(var i = 0; i < g.lives; i++) h += '♥'; $('h2').textContent = h || '-'; $('h3').textContent = g.cleared ? g.cleared : '-'; }
 function begin(){
-  g = {mode:pick, n:3, lives:3, cleared:0, done:false, t0:Date.now(), seq:null, input:[], ready:false};
+  g = {mode:pick, key:bkey(pick), from:oLen(), lvn:{easy:'쉬움', mid:'보통', hard:'어려움'}[oSee()], see:SEE[oSee()], n:Number(oLen()), lives:3, cleared:0, done:false, t0:Date.now(), seq:null, input:[], ready:false};
   $('k1').textContent = pick === 'digit' ? '자릿수' : '원소 개수';
   showPanel('playBox'); $('fb').textContent = ''; hud(); round();
 }
-function round(){
-  if(!g || g.done) return;
+function round(me){
+  if(!g || g.done || (me && me !== g)) return;
+  me = g;
   hide('inrow', true); hide('pal', true); hide('ans', true); g.ready = false; $('fb').textContent = '';
   var s = $('seq'); s.className = 'seq dim'; s.textContent = '준비… 곧 나타나요';
   setTimeout(function(){
-    if(!g || g.done) return;
+    if(!g || g.done || me !== g) return;
     if(g.mode === 'digit'){
       var str = ''; for(var i = 0; i < g.n; i++) str += (i === 0 ? 1 + rnd(9) : rnd(10)); g.seq = str;
       s.className = 'seq'; s.textContent = str;
-      setTimeout(function(){ if(!g || g.done) return; s.className = 'seq dim'; s.textContent = '방금 본 숫자를 입력하세요'; hide('inrow', false); $('inp').value = ''; $('inp').focus(); g.ready = true; }, 800 + g.n * 450);
+      setTimeout(function(){ if(!g || g.done || me !== g) return; s.className = 'seq dim'; s.textContent = '방금 본 숫자를 입력하세요'; hide('inrow', false); $('inp').value = ''; $('inp').focus(); g.ready = true; }, (800 + g.n * 450) * g.see);
     } else {
       var idx = shuffle(EL.map(function(x, i){ return i; })).slice(0, g.n); g.seq = idx; g.input = [];
       s.className = 'seq'; s.style.fontSize = g.n > 7 ? '24px' : '34px'; s.textContent = idx.map(function(i){ return EL[i][0]; }).join('  ');
-      setTimeout(function(){ if(!g || g.done) return; s.className = 'seq dim'; s.style.fontSize = ''; s.textContent = '순서대로 ' + g.n + '개를 골라주세요'; drawPal(); hide('pal', false); hide('ans', false); g.ready = true; }, 1000 + g.n * 700);
+      setTimeout(function(){ if(!g || g.done || me !== g) return; s.className = 'seq dim'; s.style.fontSize = ''; s.textContent = '순서대로 ' + g.n + '개를 골라주세요'; drawPal(); hide('pal', false); hide('ans', false); g.ready = true; }, (1000 + g.n * 700) * g.see);
     }
   }, 800);
 }
@@ -426,15 +461,17 @@ $('okBtn').onclick = submitDigit;
 $('inp').addEventListener('keydown', function(e){ if(e.key === 'Enter') submitDigit(); });
 function judge(ok){
   var ans = g.mode === 'digit' ? g.seq : g.seq.map(function(i){ return EL[i][0]; }).join(' → ');
-  if(ok){ g.cleared = g.n; g.n++; $('fb').textContent = '정답!'; $('fb').className = 'fb good'; hud(); if(g.mode === 'elem' && g.n > 10){ finish(); return; } if(g.mode === 'digit' && g.n > 20){ finish(); return; } setTimeout(round, 900); }
-  else { g.lives--; $('fb').textContent = '아쉬워요. 정답은 ' + ans; $('fb').className = 'fb bad'; hud(); if(g.lives <= 0){ setTimeout(finish, 1500); return; } setTimeout(round, 1800); }
+  if(ok){ g.cleared = g.n; g.n++; $('fb').textContent = '정답!'; $('fb').className = 'fb good'; hud(); if(g.mode === 'elem' && g.n > 10){ finish(); return; } if(g.mode === 'digit' && g.n > 20){ finish(); return; } setTimeout(round, 900, g); }
+  else { g.lives--; $('fb').textContent = '아쉬워요. 정답은 ' + ans; $('fb').className = 'fb bad'; hud(); if(g.lives <= 0){ setTimeout(finish, 1500, g); return; } setTimeout(round, 1800, g); }
 }
 $('quitBtn').onclick = function(){ if(g && !g.done) finish(); };
-function finish(){
-  g.done = true; var d = load(); d.best = d.best || {}; var key = g.mode;
+function finish(me){
+  if(!g || g.done || (me && me !== g)) return;
+  g.done = true; var d = load(); d.best = d.best || {}; var key = g.key;
   var isBest = g.cleared > (d.best[key] || 0); if(isBest){ d.best[key] = g.cleared; save(d); }
   var t = g.cleared ? tierOf(g.mode === 'digit' ? DT : ET, g.cleared) : '🌱 다음엔 꼭 해낼 수 있어요';
   var unit = g.mode === 'digit' ? '자리' : '개';
+  if (window.PLAYLOG) PLAYLOG.add({set:MODES[g.mode].n + ' · ' + g.from + '개부터 · ' + g.lvn, v:g.cleared, text:g.cleared ? g.cleared + unit : '성공 못 함', sub:Math.round((Date.now() - g.t0) / 1000) + '초'});
   renderResult({title: MODES[g.mode].n + ' 결과' + (isBest ? ' 🏆 최고 기록!' : ''), big: g.cleared ? g.cleared + unit : '-', tier: t,
     stats: [['성공한 최대 길이', g.cleared ? g.cleared + unit : '-'], ['남은 목숨', String(g.lives)], ['걸린 시간', Math.round((Date.now() - g.t0) / 1000) + '초'], ['내 최고 기록', (d.best[key] || '-') + (d.best[key] ? unit : '')]],
     note: g.mode === 'digit' ? '숫자는 낱개로 외우기보다 2~3자리씩 묶어서(예: 47-92-1) 외우면 훨씬 오래 기억돼요. 등급은 이 도구가 임의로 정한 가상의 기준이에요.' : '원소 기호는 이름과 번호를 함께 떠올리면 잘 외워져요(예: 6번 C 탄소). 등급은 이 도구가 임의로 정한 가상의 기준이에요.',

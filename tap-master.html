@@ -305,6 +305,8 @@ code,.hashrow .val {
 
   <div class="minote">※ 결과는 재미로 즐기는 참고용이에요.</div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
     ※ 이 도구는 재미로 즐기는 참고용 게임이에요. 초당 횟수 등급은 이 도구가 임의로 정한 가상의 기준이에요. 기기·마우스·화면 주사율·브라우저 상태에 따라 결과가 달라질 수 있고, 의학적 평가나 진단이 아니에요. 기록은 이 브라우저 안에만 저장되고 서버로 전송되지 않아요.
   </div>
@@ -395,6 +397,7 @@ function finish(){
   clearInterval(st.timer); st.done = true;
   var cps = st.n / dur, d = load(); d.best = d.best || {};
   var isBest = st.n > (d.best[dur] || 0); if(isBest){ d.best[dur] = st.n; save(d); }
+  if (window.PLAYLOG) PLAYLOG.add({set:dur + '초', v:st.n, text:st.n + '회', sub:'초당 ' + cps.toFixed(1) + '회'});
   var max = Math.max.apply(null, st.sec.concat([1])), bars = '';
   for(var i = 0; i < dur; i++) bars += '<span style="height:' + Math.round(((st.sec[i] || 0) / max) * 100) + '%"></span>';
   setTimeout(function(){

@@ -5,7 +5,7 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="description" content="초성만 보고 단어를 맞히는 10문제 초성퀴즈 게임입니다. 최고 기록은 내 브라우저에 저장됩니다.">
+<meta name="description" content="초성만 보고 단어를 맞히는 초성퀴즈. 동물, 음식, 사자성어 등 11가지 주제와 난이도, 5~30문제, 1~6명까지 골라 즐길 수 있습니다.">
 <link rel="canonical" href="https://itblogtools.github.io/chosung-tool.html">
 <title>초성퀴즈 게임</title>
 <style>
@@ -95,7 +95,31 @@
   .faqitem .a{font-size:14px;color:var(--sub);line-height:1.75;}
   .hidden{display:none !important;}
 
-  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}</style>
+  .titlebar,.brand,code,pre{font-family:'JetBrains Mono','Courier New',monospace;}  .startscreen{align-items:stretch;}
+  .turnbar{text-align:center;font-size:17px;font-weight:700;color:var(--accent);margin-bottom:10px;}
+  .whobox{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+  .whobox .optlbl{width:100%;margin:0;}
+  .whobox button{flex:1 1 30%;background:var(--panel);color:var(--text);border:1px solid var(--accent);border-radius:8px;padding:12px 8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;}
+  .namebox input{width:calc(33.3% - 6px);margin:0 6px 6px 0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:9px 10px;font-size:14px;font-family:inherit;box-sizing:border-box;}
+  .ranklist{list-style:none;margin:10px 0;padding:0;width:100%;}
+  .ranklist li{display:flex;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px;color:var(--text);}
+  .ranklist span{flex:1;text-align:left;}
+  .ranklist em{font-style:normal;font-weight:700;color:var(--accent);}
+  .ownbox{border:1px solid #2446e8;border-radius:10px;padding:12px;margin-top:8px;background:var(--panel);}
+  .ownbox p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--text);text-align:center;}
+  .ownbtns{display:flex;gap:8px;}
+  .ownbtns button{flex:1;padding:12px 8px;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;background:var(--panel) !important;color:var(--text) !important;border:1px solid var(--line) !important;}
+  .ownbtns #ownBtn{background:#2446e8 !important;color:#fff !important;border-color:#2446e8 !important;}
+  #talkArea{margin-top:12px;}
+  .quitbtn{display:block;width:100%;margin-top:10px;background:none;border:1px solid var(--line);color:var(--sub);border-radius:8px;padding:11px;font-size:13px;font-family:inherit;cursor:pointer;}
+
+  .optrow{margin:0 0 14px;text-align:left;}
+  .optlbl{font-size:13px;font-weight:700;color:var(--sub);margin-bottom:7px;text-align:left;}
+  .optchips{display:flex;flex-wrap:wrap;gap:7px;}
+  .optchips button{background:var(--panel) !important;border:1px solid var(--line) !important;color:var(--text) !important;box-shadow:none !important;border-radius:8px;padding:10px 13px;font-size:14px;font-family:inherit;cursor:pointer;}
+  .optchips button[aria-pressed=true]{background:#2446e8 !important;border-color:#2446e8 !important;color:#fff !important;font-weight:700;}
+  .optnote{font-size:13px;color:var(--sub);line-height:1.7;text-align:left;margin:0 0 10px;}
+</style>
 <style>.tblwrap{overflow-x:auto;margin:0 0 12px;} .infosection table{width:100%;border-collapse:collapse;font-size:13px;min-width:420px;} .infosection th,.infosection td{border:1px solid var(--line);padding:8px 10px;text-align:left;color:var(--text);} .infosection th{background:var(--panel);color:var(--sub);} .infosection code{background:var(--panel);padding:1px 6px;border-radius:4px;color:var(--accent);font-size:13px;}</style>
 
 <style id="ittools-unified-theme">
@@ -358,61 +382,83 @@ code,.hashrow .val {
 <div class="wrap">
   <div class="titlebar"><span class="prompt">$</span> chosung-quiz --run</div>
   <h1>초성퀴즈 게임</h1>
-  <p class="desc">초성만 보고 단어를 맞혀보세요. 총 10문제, 힌트도 볼 수 있어요.</p>
+  <p class="desc">초성만 보고 단어를 맞혀보세요. 주제, 난이도, 문항 수를 고르고 혼자 또는 6명까지 함께 즐길 수 있어요.</p>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
     <div class="body">
-      <div class="step"><span class="num">1</span><span><b>'게임 시작'</b> 버튼을 누르면 초성 문제가 나와요.</span></div>
+      <div class="step"><span class="num">1</span><span><b>주제, 난이도, 인원, 문항 수, 제한 시간</b>을 고르고 '게임 시작'을 누르세요. 고른 설정은 다음에도 그대로 남아요.</span></div>
       <div class="step"><span class="num">2</span><span>초성을 보고 떠오르는 단어를 <b>입력창에 입력</b>한 뒤 정답 확인을 누르세요.</span></div>
-      <div class="step"><span class="num">3</span><span>모르겠으면 <b>'힌트 보기'</b>로 카테고리 힌트를 볼 수 있고, <b>'다음 문제'</b>로 건너뛸 수도 있어요.</span></div>
-      <div class="step"><span class="num">4</span><span>10문제가 끝나면 <b>정답 개수</b>와 <b>최고기록</b>을 확인할 수 있어요.</span></div>
-      <div class="tip">💡 띄어쓰기 없이 붙여서 입력해주세요. 예: 'ㅅㄱㅁㅊ' → '스크린타임'이 아니라 실제 답은 붙여쓴 단어예요.</div>
+      <div class="step"><span class="num">3</span><span>모르겠으면 <b>'힌트 보기'</b>로 첫 글자를 볼 수 있고, <b>'다음 문제'</b>로 건너뛸 수도 있어요. 어려움에서는 주제 힌트가 먼저 나와요.</span></div>
+      <div class="step"><span class="num">4</span><span>끝나면 혼자 할 때는 <b>정답 개수와 최고기록</b>, 여럿이 할 때는 <b>순위</b>가 나와요.</span></div>
+      <div class="tip">💡 띄어쓰기 없이 붙여서 입력해주세요. 예: 'ㄱㅊㅉㄱ' → 김치찌개</div>
     </div>
   </details>
 
   <div class="hud">
-    <span class="stat">문제<span class="val" id="qNumVal">0/10</span></span>
-    <span class="stat">정답<span class="val" id="correctVal">0</span></span>
-    <span class="stat">최고기록<span class="val" id="bestVal">--</span></span>
+    <span class="stat">문제<span class="val" id="qNumVal">-</span></span>
+    <span class="stat"><span id="scoreLbl">정답</span><span class="val" id="correctVal">0</span></span>
+    <span class="stat" id="bestStat">최고기록<span class="val" id="bestVal">--</span></span>
+    <span class="stat hidden" id="timeStat">남은 시간<span class="val" id="timeVal">-</span></span>
   </div>
 
   <div id="startscreen" class="startscreen">
-    <p>동물, 음식, 나라, 직업 등 다양한 카테고리의 초성 문제 10개가 무작위로 나와요.</p>
+    <div id="optBox"></div>
+    <div class="optnote" id="optNote"></div>
     <button class="primary" id="startBtn">게임 시작</button>
   </div>
 
   <div id="quizArea" class="hidden">
+    <div class="turnbar hidden" id="turnBar"></div>
     <div class="qcard">
-      <div class="catbadge" id="catBadge">카테고리</div>
+      <div class="catbadge" id="catBadge">주제</div>
       <div class="cho" id="choText">ㄱㅅㅎ</div>
       <div class="hintbox" id="hintBox"></div>
     </div>
-    <div class="inputrow">
-      <input type="text" id="answerInput" placeholder="정답을 입력하세요" autocomplete="off">
+    <div id="typeArea">
+      <div class="inputrow">
+        <input type="text" id="answerInput" placeholder="정답을 입력하세요" autocomplete="off">
+      </div>
+      <div class="actionrow">
+        <button id="hintBtn">💡 힌트 보기</button>
+        <button id="skipBtn">⏭️ 다음 문제</button>
+        <button class="submit" id="submitBtn">정답 확인</button>
+      </div>
     </div>
-    <div class="actionrow">
-      <button id="hintBtn">💡 힌트 보기</button>
-      <button id="skipBtn">⏭️ 다음 문제</button>
-      <button class="submit" id="submitBtn">정답 확인</button>
+    <div id="talkArea" class="hidden">
+      <div class="actionrow">
+        <button id="hintBtn2">💡 힌트 보기</button>
+        <button class="submit" id="revealBtn">정답 보기</button>
+      </div>
+      <div id="whoBox" class="whobox hidden"></div>
     </div>
-    <div class="feedback" id="feedback"></div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div id="ownBox" class="ownbox hidden">
+      <p id="ownText"></p>
+      <div class="ownbtns"><button type="button" id="ownBtn">정답으로 인정</button><button type="button" id="ownNo">다시 풀기</button></div>
+    </div>
+    <button class="quitbtn" id="quitBtn" type="button">그만하고 결과 보기</button>
   </div>
 
   <div id="endscreen" class="endscreen hidden">
     <div style="font-size:15px;color:var(--text);">게임 종료!</div>
     <div style="font-size:34px;font-weight:700;color:var(--accent);" id="finalScore">0 / 10</div>
-    <div style="font-size:12px;color:var(--amber);" id="bestLabel"></div>
-    <button class="primary" id="retryBtn">다시 하기</button>
+    <div style="font-size:13px;color:var(--amber);" id="bestLabel"></div>
+    <div id="rankBox"></div>
+    <div id="missBox" class="optnote"></div>
+    <button class="primary" id="retryBtn">같은 설정으로 다시 하기</button>
+    <button class="quitbtn" id="menuBtn" type="button">설정 바꾸기</button>
   </div>
 
+  <div id="playLog"></div>
+  <script src="play-log.js?v=1"></script>
   <div class="disclaimer">
-    ※ 최고기록은 이 브라우저에만 저장됩니다. 문제는 무작위로 출제되며, 같은 단어가 다시 나올 수 있습니다.
+    ※ 최고기록은 이 브라우저에만 저장됩니다. 설정마다 기록이 따로 남아요. 문제는 무작위로 나오며, 다음 판에는 같은 단어가 다시 나올 수 있습니다.
   </div>
 
   <div class="infosection">
     <h2>초성퀴즈 게임 규칙과 진행 방식</h2>
-    <p>초성퀴즈 게임은 단어의 초성(첫 자음)만 보고 원래 단어가 무엇인지 맞히는 게임입니다. 동물, 음식, 나라, 직업, 물건 등 다양한 카테고리의 단어 중 10문제가 무작위로 출제되며, 모르겠으면 카테고리 힌트를 보거나 다음 문제로 건너뛸 수 있습니다. 게임이 끝나면 몇 개를 맞혔는지 점수로 확인할 수 있고, 최고기록은 브라우저에 저장됩니다.</p>
+    <p>초성퀴즈 게임은 단어의 초성(첫 자음)만 보고 원래 단어가 무엇인지 맞히는 게임입니다. 동물, 음식, 나라, 사자성어 등 10가지 주제의 단어 329개에서 문제가 무작위로 나옵니다. 한 판에 5문제부터 30문제까지 고를 수 있고, 제한 시간을 켜면 더 긴장감 있게 즐길 수 있습니다. 혼자 하면 최고기록이, 여럿이 하면 순위가 나옵니다.</p>
 
     <h2>혼자서도 초성퀴즈를 즐기고 싶어서</h2>
     <p>초성퀴즈는 단체 채팅방이나 카카오톡 오픈채팅에서도 자주 즐기는 국민 게임인데, 막상 문제를 낼 사람이 없거나 혼자 심심할 때 즐길 수 있는 곳은 마땅치 않았습니다. 짧은 시간에 두뇌를 자극하면서 재미있게 즐길 수 있는 게임을 별도 설치나 앱 다운로드 없이 바로 웹에서 즐길 수 있도록 만들면 좋겠다고 생각해 제작했습니다.</p>
@@ -439,8 +485,22 @@ code,.hashrow .val {
 <li><b>흔한 받침 후보 먼저</b>: 두 글자 단어는 ㄴ, ㅇ, ㄱ, ㄹ 받침이 많은 편이라 이 받침들을 먼저 대입해 보세요.</li>
 <li><b>막히면 넘기기</b>: 오래 붙잡기보다 다음 문제로 넘어가는 편이 점수와 흐름에 유리합니다.</li>
 </ul>
+<h2>난이도는 이렇게 달라요</h2>
+<div class="tblwrap"><table><tr><th>난이도</th><th>단어 수</th><th>예시</th><th>주제 표시</th></tr><tr><td>쉬움</td><td>102개</td><td>토끼, 김밥, 우산</td><td>보임</td></tr><tr><td>보통</td><td>112개</td><td>캥거루, 비빔밥, 선풍기</td><td>보임</td></tr><tr><td>어려움</td><td>115개</td><td>나무늘보, 해물파전, 멀티탭</td><td>숨김 (힌트로 확인)</td></tr></table></div>
+<p>아이나 어르신과 함께라면 쉬움에 제한 시간 없음, 모임에서 내기할 때는 보통에 20초를 권해요. 처음에는 짧게 5문제로 맞춰 보고 늘리면 부담이 적습니다.</p>
 <h2>친구들과 같이 즐기는 방법</h2>
-<p>모임에서 쓸 때는 한 문제를 화면에 띄워 놓고 먼저 맞히는 사람이 점수를 얻는 방식이 좋아요. 정답 외에도 "그럴듯한 다른 정답"을 인정할지 미리 정해 두면 말다툼이 줄어듭니다. 10문제가 한 판이고, 개인 최고 점수는 이 브라우저에만 저장됩니다.</p>
+<ul>
+<li><b>돌아가며 입력하기</b>: 휴대폰 하나를 돌려 가며 한 문제씩 풉니다. 모두 같은 수의 문제를 풀기 때문에 공평합니다. 문항 수는 한 사람 기준이라 4명이 5문제를 고르면 모두 20문제가 나옵니다.</li>
+<li><b>먼저 말하면 점수</b>: 화면을 함께 보고 먼저 외친 사람이 점수를 얻습니다. 진행자가 '정답 보기'를 누른 뒤 맞힌 사람의 이름을 누르면 됩니다. TV나 노트북 화면에 띄우면 좋습니다.</li>
+</ul>
+<p>여럿이 한 결과도 아래 도전 기록에 순위와 점수로 남아서, 여러 판의 승패를 이어서 볼 수 있습니다.</p>
+<h2>다른 단어를 떠올렸다면</h2>
+<p>초성 하나에 정답이 여러 개일 수 있습니다. 예를 들어 음식 주제의 'ㄱㅂ'은 김밥도 되고 국밥도 됩니다. 그래서 주제별로 모두 2,700개가 넘는 단어를 정답으로 인정하고, 준비한 답이 무엇이었는지도 함께 알려 줍니다.</p>
+<ul>
+<li><b>목록에 없는 단어:</b> 초성과 글자 수가 맞으면 '정답으로 인정' 버튼이 나옵니다. 주제에 맞는 단어라면 눌러서 점수를 받고 넘어가세요.</li>
+<li><b>여럿이 할 때:</b> 버튼을 누르기 전에 함께 하는 사람들에게 물어보면 공평합니다. 직접 인정한 단어는 결과 화면에 따로 표시됩니다.</li>
+<li><b>어려움에서 주제가 숨겨져 있을 때:</b> 힌트를 보기 전이라면 다른 주제의 단어도 정답으로 봅니다.</li>
+</ul>
 <p>함께 즐기면 좋은 도구: <a href="mini-games-20.html" style="color:var(--accent);">20종 미니게임</a> · <a href="vocab-tool.html" style="color:var(--accent);">영어단어 암기장</a> · <a href="typing-tool.html" style="color:var(--accent);">타자연습기</a></p>
 <h2>초성퀴즈 이용 중 궁금한 점</h2>
     <div class="faqitem">
@@ -460,187 +520,215 @@ code,.hashrow .val {
 
 <script>
 (function(){
-  var WORDS = [
-    {word:'호랑이', cat:'동물'}, {word:'코끼리', cat:'동물'}, {word:'기린', cat:'동물'},
-    {word:'고양이', cat:'동물'}, {word:'강아지', cat:'동물'}, {word:'토끼', cat:'동물'},
-    {word:'다람쥐', cat:'동물'}, {word:'하마', cat:'동물'}, {word:'사자', cat:'동물'},
-    {word:'펭귄', cat:'동물'}, {word:'부엉이', cat:'동물'}, {word:'고슴도치', cat:'동물'},
-    {word:'김치찌개', cat:'음식'}, {word:'된장찌개', cat:'음식'}, {word:'비빔밥', cat:'음식'},
-    {word:'삼겹살', cat:'음식'}, {word:'떡볶이', cat:'음식'}, {word:'짜장면', cat:'음식'},
-    {word:'초밥', cat:'음식'}, {word:'라면', cat:'음식'}, {word:'김밥', cat:'음식'},
-    {word:'치킨', cat:'음식'}, {word:'피자', cat:'음식'}, {word:'냉면', cat:'음식'},
-    {word:'대한민국', cat:'나라'}, {word:'일본', cat:'나라'}, {word:'중국', cat:'나라'},
-    {word:'미국', cat:'나라'}, {word:'프랑스', cat:'나라'}, {word:'독일', cat:'나라'},
-    {word:'이탈리아', cat:'나라'}, {word:'베트남', cat:'나라'}, {word:'태국', cat:'나라'},
-    {word:'캐나다', cat:'나라'}, {word:'호주', cat:'나라'}, {word:'스페인', cat:'나라'},
-    {word:'선생님', cat:'직업'}, {word:'의사', cat:'직업'}, {word:'간호사', cat:'직업'},
-    {word:'경찰관', cat:'직업'}, {word:'소방관', cat:'직업'}, {word:'요리사', cat:'직업'},
-    {word:'디자이너', cat:'직업'}, {word:'프로그래머', cat:'직업'}, {word:'변호사', cat:'직업'},
-    {word:'가수', cat:'직업'}, {word:'배우', cat:'직업'}, {word:'농부', cat:'직업'},
-    {word:'컴퓨터', cat:'물건'}, {word:'스마트폰', cat:'물건'}, {word:'냉장고', cat:'물건'},
-    {word:'세탁기', cat:'물건'}, {word:'우산', cat:'물건'}, {word:'자전거', cat:'물건'},
-    {word:'배낭', cat:'물건'}, {word:'안경', cat:'물건'}, {word:'시계', cat:'물건'},
-    {word:'키보드', cat:'물건'}, {word:'헤드폰', cat:'물건'}, {word:'선풍기', cat:'물건'},
-    {word:'설날', cat:'명절'}, {word:'추석', cat:'명절'}, {word:'크리스마스', cat:'명절'},
-    {word:'어린이날', cat:'명절'}, {word:'광복절', cat:'명절'}, {word:'현충일', cat:'명절'},
-    {word:'서울', cat:'도시'}, {word:'부산', cat:'도시'}, {word:'제주도', cat:'도시'},
-    {word:'인천', cat:'도시'}, {word:'대구', cat:'도시'}, {word:'경주', cat:'도시'},
-    {word:'축구', cat:'운동'}, {word:'농구', cat:'운동'}, {word:'야구', cat:'운동'},
-    {word:'수영', cat:'운동'}, {word:'배드민턴', cat:'운동'}, {word:'탁구', cat:'운동'}
-  ];
+  // 단어: 주제별로 [쉬움, 보통, 어려움]
+  var DATA = {
+    '동물':['사자 토끼 기린 하마 여우 늑대 거북이 고양이 강아지 코끼리 호랑이 원숭이 오리 돼지', '다람쥐 펭귄 부엉이 고래 악어 얼룩말 캥거루 너구리 수달 참새 비둘기 독수리 코알라 낙타', '고슴도치 하이에나 카멜레온 오랑우탄 나무늘보 미어캣 두루미 오소리 청둥오리 딱따구리 바다사자 북극곰'],
+    '음식':['라면 김밥 피자 치킨 냉면 초밥 우동 만두 떡국 어묵 국수 카레', '비빔밥 삼겹살 떡볶이 짜장면 불고기 탕수육 돈가스 갈비탕 잡채 칼국수 순두부 햄버거', '김치찌개 된장찌개 해물파전 콩나물국밥 닭볶음탕 크림파스타 부대찌개 감자옹심이 도토리묵 오므라이스 샤브샤브 메밀소바'],
+    '과일·채소':['사과 포도 수박 딸기 참외 감자 당근 오이 양파 바나나 배추 마늘', '복숭아 고구마 토마토 자두 호박 상추 시금치 가지 파인애플 블루베리 옥수수 레몬', '브로콜리 파프리카 아스파라거스 양배추 콜리플라워 라즈베리 자몽 비트 석류 무화과 청경채 고사리'],
+    '나라':['한국 일본 중국 미국 영국 독일 호주 태국 인도 몽골', '프랑스 캐나다 베트남 스페인 브라질 이집트 스위스 그리스 필리핀 멕시코 덴마크 핀란드', '이탈리아 아르헨티나 네덜란드 뉴질랜드 노르웨이 인도네시아 포르투갈 말레이시아 우크라이나 아이슬란드 룩셈부르크 콜롬비아'],
+    '도시':['서울 부산 대구 인천 광주 대전 울산 제주 경주 전주 수원', '강릉 춘천 속초 여수 포항 창원 파리 런던 도쿄 로마 뉴욕', '바르셀로나 암스테르담 이스탄불 샌프란시스코 부다페스트 블라디보스토크 코펜하겐 스톡홀름 프라하 리스본 시드니'],
+    '직업':['의사 가수 배우 농부 교사 경찰 화가 군인 기자 어부', '간호사 소방관 요리사 변호사 미용사 약사 판사 운동선수 조종사 우체부 사진사 번역가', '프로그래머 디자이너 물리치료사 건축가 사회복지사 아나운서 회계사 수의사 큐레이터 소믈리에 통역사 세무사'],
+    '물건':['우산 안경 시계 가방 의자 책상 거울 칫솔 연필 수건 컵 모자', '컴퓨터 냉장고 세탁기 자전거 키보드 선풍기 청소기 휴대폰 텔레비전 지우개 손톱깎이 냄비', '스마트폰 전자레인지 헤드폰 공기청정기 형광펜 멀티탭 빨래건조대 리모컨 돋보기 손목시계 보조배터리 줄자'],
+    '운동':['축구 농구 야구 수영 탁구 배구 스키 태권도 유도 골프', '배드민턴 테니스 볼링 권투 양궁 펜싱 씨름 하키 마라톤 줄넘기 등산 체조', '스노보드 리듬체조 스피드스케이팅 봅슬레이 역도 핸드볼 암벽등반 철인삼종 컬링 싱크로나이즈드스위밍 장대높이뛰기 크로스컨트리'],
+    '명절·기념일':['설날 추석 성탄절 생일 어린이날', '크리스마스 광복절 현충일 어버이날 한글날 개천절 스승의날', '정월대보름 단오 제헌절 삼일절 동지 근로자의날 식목일 한식'],
+    '사자성어':['일석이조 작심삼일 유비무환 고진감래 동문서답 대기만성', '다다익선 이심전심 우왕좌왕 과유불급 새옹지마 역지사지 자업자득 전화위복', '청출어람 사면초가 와신상담 결초보은 각주구검 온고지신 주경야독 토사구팽 괄목상대 타산지석 오리무중 풍전등화']
+  };
+  // 문제로는 내지 않지만 입력하면 정답으로 인정하는 단어
+  var EXTRA = {
+    '동물':'개 소 말 닭 양 쥐 뱀 곰 벌 학 게 매 이 용 염소 산양 사슴 노루 고라니 멧돼지 표범 치타 재규어 퓨마 살쾡이 삵 스라소니 침팬지 고릴라 개코원숭이 긴팔원숭이 여왕벌 꿀벌 말벌 나비 나방 잠자리 매미 메뚜기 사마귀 개미 거미 모기 파리 바퀴벌레 무당벌레 장수풍뎅이 사슴벌레 귀뚜라미 여치 방아깨비 소금쟁이 지네 지렁이 달팽이 개구리 두꺼비 맹꽁이 도롱뇽 도마뱀 이구아나 자라 구렁이 살모사 코브라 상어 가오리 돌고래 범고래 물개 물범 바다표범 바다코끼리 해달 해마 해파리 문어 오징어 낙지 주꾸미 꽃게 새우 가재 랍스터 조개 굴 전복 소라 불가사리 성게 해삼 멍게 고등어 갈치 연어 참치 광어 우럭 도미 붕어 잉어 메기 송어 금붕어 열대어 미꾸라지 뱀장어 장어 복어 명태 대구 가자미 멸치 꽁치 청어 까치 까마귀 제비 꿩 메추라기 거위 기러기 갈매기 백조 고니 공작 앵무새 잉꼬 카나리아 타조 황새 왜가리 백로 올빼미 소쩍새 뻐꾸기 꾀꼬리 종달새 박새 솔개 송골매 물총새 비버 햄스터 기니피그 친칠라 두더지 박쥐 족제비 밍크 담비 들쥐 생쥐 시궁쥐 청설모 스컹크 라쿤 판다 레서판다 불곰 흑곰 반달곰 당나귀 노새 조랑말 망아지 송아지 젖소 황소 물소 들소 버팔로 병아리 수탉 암탉 칠면조 알파카 라마 영양 가젤 누 코뿔소 하늘다람쥐 날다람쥐 개미핥기 아르마딜로 주머니쥐 웜뱃 오리너구리 바다거북 남생이 전갈 하루살이 반딧불이 진드기 벼룩 풍뎅이 누에 애벌레 피라냐 개복치 산천어 쏘가리 진돗개 삽살개 푸들 치와와 말티즈 비글 불도그 시바견 사막여우 북극여우 흰수염고래 향유고래 혹등고래 코요테 자칼 바다뱀 방울뱀 아나콘다 쇠똥구리 하늘소 노린재 집게벌레 펠리컨 플라밍고 홍학 딱새 참매 원앙 논병아리 가마우지',
+    '음식':'밥 국 죽 떡 전 회 탕 찜 묵 김 국밥 갈비 갈비찜 곰탕 감자탕 김치 깍두기 계란 계란말이 계란찜 계란국 고기 고기국수 곱창 곱창전골 골뱅이 골뱅이무침 과자 과일 구이 군만두 군고구마 굴비 간장 간장게장 게장 게살 고추장 고등어구이 갈치조림 갈치구이 감자전 감자튀김 감자조림 감자국 경단 겉절이 김말이 김치전 김치볶음밥 김치볶음 김치국 김칫국 김치말이국수 꼬막 꼬막비빔밥 꼬치 꼬리곰탕 꽃게탕 꿀떡 꽈배기 꿔바로우 깐풍기 깻잎 나물 낙지 낙지볶음 낫토 냉국 누룽지 누룽지탕 단무지 단팥빵 단팥죽 달걀 닭갈비 닭강정 닭발 닭꼬치 닭죽 닭개장 닭가슴살 닭도리탕 닭한마리 닭튀김 당면 덮밥 도넛 도시락 돌솥비빔밥 동그랑땡 동태찌개 동치미 돼지갈비 돼지국밥 돼지불백 된장 된장국 두부 두부김치 두부조림 두루치기 들깨칼국수 등갈비 등심 딤섬 떡갈비 떡만둣국 떡라면 떡꼬치 라볶이 라자냐 리조또 리소토 마늘빵 마라탕 마라샹궈 막국수 막걸리 만둣국 만두국 매운탕 메밀국수 메밀전병 명란젓 멸치볶음 멸치국수 모둠회 무국 뭇국 무침 묵은지 묵사발 물냉면 물회 물만두 미역국 미음 믹스커피 미트볼 바게트 반찬 밥버거 배추김치 백김치 백반 백숙 백설기 볶음밥 볶음우동 부침개 부추전 북엇국 분짜 붕어빵 비빔국수 비빔냉면 비빔면 빈대떡 빙수 빵 빼빼로 뼈해장국 뻥튀기 사골국 사탕 산낙지 산적 삼각김밥 삼계탕 삼치구이 새우튀김 새우볶음밥 샌드위치 샐러드 생선 생선구이 생선가스 생선회 설렁탕 소고기 소시지 소금 소금빵 소떡소떡 소바 솜사탕 송편 수육 수제비 수정과 수프 순대 순대국 순댓국 순대볶음 숭늉 스테이크 스파게티 스프 시래기국 식빵 식혜 쌀국수 쌀밥 쌈밥 쌈장 아구찜 아귀찜 아이스크림 알밥 알탕 약과 약식 양꼬치 양념치킨 양념게장 어묵탕 어묵볶음 에그타르트 연어 연어초밥 열무김치 열무국수 엿 오뎅 오돌뼈 오징어볶음 오징어순대 오징어튀김 오징어덮밥 오리고기 오믈렛 오코노미야키 와플 완자 우거지국 우육면 우유 유부초밥 유린기 육개장 육전 육회 육포 월남쌈 인절미 잔치국수 잡곡밥 잡채밥 장어구이 장조림 전골 전병 전복죽 절편 젓갈 제육볶음 제육덮밥 조개구이 조개탕 족발 주먹밥 주꾸미볶음 쫄면 짬뽕 짬뽕밥 짜장밥 짜파게티 찌개 찐빵 찐만두 찜닭 차돌박이 차돌된장찌개 찹쌀떡 채소볶음 청국장 초코파이 초콜릿 총각김치 추어탕 춘권 치즈 치즈볼 치즈돈가스 치킨너겟 치킨마요 카레라이스 카레우동 카스텔라 케밥 케이크 케첩 콩국수 콩나물국 콩나물무침 콩밥 쿠키 크로켓 고로케 크루아상 크림빵 크림스프 타코 타코야키 탄탄면 탕후루 토스트 튀김 통닭 파전 파스타 파김치 팟타이 팥빙수 팥죽 팬케이크 편육 포케 푸딩 피클 핫도그 핫케이크 함박스테이크 해물탕 해물찜 해장국 호떡 호빵 홍합탕 화채 황태국 황탯국 회덮밥 회냉면 후라이드치킨 훈제오리 훠궈 휘낭시에 마카롱 머핀 베이글 부리토 부대볶음 소갈비 소곱창 육사시미 충무김밥 참치김밥 치즈김밥 참치회 참치마요 콩자반 두부전골 버섯전골 불닭 불닭볶음면 불족발 간짜장 고추잡채 깐쇼새우 팔보채 양장피 멘보샤 마파두부 동파육 볶음면 우동볶이 나시고렌 똠얌꿍 바비큐 스튜 뇨끼 감바스 퐁듀 젤리 껌 시리얼 요거트 요구르트 컵라면 컵밥 어묵국 토란국 근대국 콩비지찌개 비지찌개 순두부찌개 참치찌개 고추장찌개 고추튀김 김부각 가래떡 시루떡 무지개떡 개떡 증편 꽃빵 곰장어 가지볶음 가지튀김 갓김치 고들빼기 고구마튀김 고구마맛탕 맛탕 계란빵 계란볶음밥 계란프라이 굴국밥 굴전 굴밥 김치만두 고기만두 갈비만두 갈비구이 갈비덮밥 규동 가츠동 텐동 가락국수 골동면 곤약 구절판 궁중떡볶이',
+    '과일·채소':'감 배 귤 밤 무 파 콩 팥 쑥 마 앵두 살구 매실 체리 망고 키위 멜론 라임 오렌지 한라봉 천혜향 레드향 유자 대추 모과 다래 머루 오디 산딸기 복분자 크랜베리 블랙베리 용과 두리안 망고스틴 리치 람부탄 코코넛 구아바 아보카도 올리브 파파야 패션프루트 샤인머스캣 청포도 거봉 단감 홍시 곶감 연시 천도복숭아 백도 황도 방울토마토 대추토마토 애호박 단호박 늙은호박 주키니 고추 풋고추 청양고추 피망 쪽파 대파 생강 부추 미나리 쑥갓 깻잎 케일 겨자잎 치커리 양상추 로메인 루콜라 적상추 봄동 얼갈이 열무 총각무 알타리 순무 콜라비 래디시 토란 우엉 연근 도라지 더덕 마늘쫑 달래 냉이 씀바귀 취나물 참나물 콩나물 숙주 숙주나물 두릅 고들빼기 근대 아욱 비름 돌나물 방풍나물 곰취 머위 셀러리 파슬리 고수 바질 버섯 표고버섯 새송이버섯 팽이버섯 느타리버섯 양송이 양송이버섯 목이버섯 완두콩 강낭콩 검은콩 땅콩 껍질콩 호두 잣 은행 아몬드 갓 감귤 금귤 낑깡 개구리참외 꽈리고추 자색고구마 자색양파 적양파 적양배추 방울양배추 시래기 우거지 죽순 인삼 홍당무 비타민 라디치오 엔다이브 으름 푸룬 산수유 구기자 오미자 아로니아 감말랭이 햇감자 돼지감자 참마 하귤',
+    '나라':'북한 대한민국 남한 조선 대만 홍콩 터키 튀르키예 러시아 이란 이라크 이스라엘 요르단 레바논 시리아 예멘 오만 카타르 쿠웨이트 바레인 아랍에미리트 사우디아라비아 아프가니스탄 파키스탄 네팔 부탄 방글라데시 스리랑카 몰디브 미얀마 라오스 캄보디아 싱가포르 브루나이 동티모르 카자흐스탄 우즈베키스탄 키르기스스탄 타지키스탄 투르크메니스탄 조지아 아르메니아 아제르바이잔 스웨덴 에스토니아 라트비아 리투아니아 벨라루스 폴란드 체코 슬로바키아 헝가리 오스트리아 슬로베니아 크로아티아 세르비아 보스니아헤르체고비나 몬테네그로 코소보 알바니아 북마케도니아 불가리아 루마니아 몰도바 벨기에 아일랜드 모나코 안도라 산마리노 바티칸 리히텐슈타인 몰타 키프로스 모로코 알제리 튀니지 리비아 수단 남수단 에티오피아 에리트레아 지부티 소말리아 케냐 우간다 탄자니아 르완다 부룬디 콩고 가봉 카메룬 나이지리아 니제르 차드 말리 가나 토고 베냉 부르키나파소 코트디부아르 라이베리아 시에라리온 기니 적도기니 기니비사우 감비아 세네갈 모리타니 카보베르데 앙골라 잠비아 짐바브웨 말라위 모잠비크 나미비아 보츠와나 남아프리카공화국 레소토 에스와티니 마다가스카르 모리셔스 세이셸 코모로 중앙아프리카공화국 과테말라 벨리즈 온두라스 엘살바도르 니카라과 코스타리카 파나마 쿠바 자메이카 아이티 도미니카공화국 도미니카 바하마 바베이도스 그레나다 베네수엘라 가이아나 수리남 에콰도르 페루 볼리비아 파라과이 우루과이 칠레 피지 통가 사모아 투발루 바누아투 솔로몬제도 파푸아뉴기니 팔라우 나우루 키리바시 마셜제도 미크로네시아 팔레스타인 그린란드 오스트레일리아 도이칠란트',
+    '도시':'세종 용인 성남 고양 화성 부천 남양주 안산 안양 평택 시흥 파주 의정부 김포 광명 군포 하남 오산 이천 안성 의왕 양주 구리 포천 여주 동두천 과천 원주 동해 태백 삼척 청주 충주 제천 천안 공주 보령 아산 서산 논산 계룡 당진 군산 익산 정읍 남원 김제 목포 순천 나주 광양 김천 안동 구미 영주 영천 상주 문경 경산 진주 통영 사천 김해 밀양 거제 양산 서귀포 평양 개성 신의주 함흥 원산 남포 청진 해주 베이징 북경 상하이 상해 광저우 선전 칭다오 하얼빈 시안 항저우 난징 충칭 텐진 다롄 옌지 연길 홍콩 마카오 타이베이 타이페이 가오슝 타이중 오사카 교토 나고야 후쿠오카 삿포로 고베 요코하마 나라 히로시마 나가사키 오키나와 센다이 가나자와 구마모토 가고시마 벳푸 하코다테 방콕 치앙마이 푸켓 파타야 하노이 호치민 다낭 나트랑 하이퐁 달랏 호이안 마닐라 세부 자카르타 발리 싱가포르 쿠알라룸푸르 코타키나발루 프놈펜 비엔티안 양곤 델리 뉴델리 뭄바이 콜카타 방갈로르 카트만두 콜롬보 다카 카라치 테헤란 바그다드 두바이 아부다비 도하 리야드 예루살렘 텔아비브 앙카라 카이로 카사블랑카 나이로비 케이프타운 요하네스버그 라고스 베를린 뮌헨 프랑크푸르트 함부르크 쾰른 드레스덴 하이델베르크 빈 비엔나 잘츠부르크 취리히 제네바 베른 루체른 인터라켄 바젤 니스 마르세유 리옹 스트라스부르 칸 보르도 밀라노 베네치아 베니스 피렌체 나폴리 토리노 볼로냐 마드리드 세비야 그라나다 발렌시아 말라가 포르투 브뤼셀 헤이그 로테르담 맨체스터 리버풀 에든버러 옥스퍼드 케임브리지 버밍엄 더블린 오슬로 베르겐 헬싱키 레이캬비크 바르샤바 크라쿠프 부쿠레슈티 소피아 아테네 자그레브 두브로브니크 베오그라드 모스크바 상트페테르부르크 키이우 키예프 워싱턴 로스앤젤레스 엘에이 라스베이거스 시카고 보스턴 시애틀 마이애미 필라델피아 휴스턴 댈러스 애틀랜타 덴버 디트로이트 호놀룰루 하와이 올랜도 포틀랜드 토론토 밴쿠버 몬트리올 오타와 퀘벡 캘거리 멕시코시티 칸쿤 아바나 상파울루 리우데자네이루 부에노스아이레스 산티아고 리마 보고타 멜버른 브리즈번 퍼스 캔버라 골드코스트 케언즈 애들레이드 오클랜드 웰링턴 퀸스타운 울란바토르 타슈켄트 알마티 하바롭스크 사이판 괌',
+    '직업':'강사 감독 가정부 가이드 간병인 감정평가사 개발자 개그맨 검사 검찰 건축사 경호원 경비원 경찰관 계산원 공무원 공인중개사 과학자 관세사 관광가이드 광부 교수 교장 구급대원 국회의원 군무원 기관사 기사 기술자 기획자 기상캐스터 네일아티스트 노무사 농구선수 농사꾼 대통령 댄서 도배사 도예가 도선사 동시통역사 디제이 레이서 로봇공학자 리포터 마술사 마케터 만화가 매니저 모델 목사 목수 무용가 무용수 무당 물리학자 미화원 바리스타 바텐더 발레리나 방사선사 배관공 배달원 배달기사 버스기사 법무사 변리사 보육교사 보험설계사 비서 비행사 사서 사업가 사육사 사장 사회자 상담사 상인 생물학자 선생님 선장 성악가 성우 셰프 소설가 소방사 수녀 수리공 수학자 순경 스님 스턴트맨 스타일리스트 승무원 시인 신부 심리상담사 심판 아이돌 아르바이트생 안경사 안무가 안마사 애니메이터 야구선수 약제사 어업인 언론인 언어치료사 엔지니어 여행가이드 역무원 연구원 연기자 연예인 연주자 영양사 영화감독 외교관 용접공 우주비행사 운전기사 운전사 웨이터 웹툰작가 유튜버 유치원교사 은행원 음악가 음향기사 의상디자이너 이발사 인테리어디자이너 일러스트레이터 임상병리사 작가 작곡가 작사가 잠수부 장의사 재단사 전기기사 정비사 정원사 정치인 정치가 제빵사 조각가 조경사 조련사 조리사 주부 주방장 중개사 지휘자 집배원 청소부 청소원 축구선수 치과의사 치위생사 카레이서 캐디 캐스터 코미디언 코치 크리에이터 택배기사 택시기사 트레이너 특파원 파일럿 판매원 패션디자이너 편집자 평론가 프로게이머 프로듀서 플로리스트 피디 피아니스트 학원강사 한의사 항해사 해경 해녀 해양경찰 해설가 행정사 헤어디자이너 형사 호텔리어 화학자 환경미화원 회사원 회계원 직장인 장례지도사 요양보호사 보석세공사 메이크업아티스트 쇼호스트 천문학자 고고학자 대장장이 나무꾼 사냥꾼 경매사 관제사 항공관제사 손해사정사 응급구조사 간호조무사 어린이집교사',
+    '물건':'가위 가스레인지 가습기 건전지 건조기 걸레 게임기 계산기 고무줄 고무장갑 골프채 공 공책 국자 그릇 그네 기타 기저귀 깔때기 꽃병 나침반 낚싯대 난로 냄비받침 넥타이 노트 노트북 눈사람 다리미 다이어리 달력 담요 도마 도장 동전 뒤집개 드라이기 드라이버 드라이어 드론 등산화 라디오 라이터 랜턴 램프 렌즈 로봇청소기 마스크 마우스 마이크 망치 망원경 매트 매트리스 머그컵 머리끈 머리띠 면도기 면봉 모기장 모니터 목걸이 목도리 못 물감 물병 물티슈 믹서기 바구니 바늘 바지 반지 반창고 방석 배낭 베개 벨트 벽시계 변기 병따개 보온병 보드마카 보석함 볼펜 봉투 부채 붓 비누 비닐봉지 빗 빗자루 빨대 사다리 사진기 사진첩 삼각자 삽 상자 색연필 색종이 샤프 샤워기 샴푸 서랍장 선글라스 세면대 소파 소화기 손거울 손전등 손수건 수건걸이 수저 수첩 숟가락 슬리퍼 스캐너 스피커 스케치북 스탠드 스테이플러 식탁 신발 신발장 실 실내화 싱크대 쌍안경 쓰레기통 쓰레받기 악기 안대 앞치마 액자 양말 양산 양초 양동이 에어컨 에어프라이어 연습장 열쇠 열쇠고리 옷걸이 옷장 온도계 와이퍼 요강 욕조 우비 우체통 운동화 유모차 유리컵 이불 이어폰 이쑤시개 인형 일기장 자 자명종 자물쇠 자석 장갑 장난감 장롱 저울 전구 전등 전화기 전기장판 전기밥솥 접시 접착제 젓가락 정수기 제습기 조명 종이컵 종이 주걱 주머니 주전자 줄넘기 지갑 지팡이 진공청소기 집게 쪽지 찻잔 창문 책 책가방 책꽂이 책장 체온계 체중계 충전기 치마 치약 침대 카드 카메라 칼 칼라 커튼 커피포트 컴퍼스 컵받침 크레파스 크레용 클립 타이어 탁자 태블릿 테이프 텀블러 텐트 토스터 토스터기 튜브 티셔츠 파우치 팔찌 페트병 펜 편지지 포크 포스트잇 풀 프라이팬 프린터 피아노 필통 핀셋 하모니카 핸드폰 향수 헤어드라이어 형광등 호루라기 화분 화이트보드 화장지 화장품 화장대 확성기 후라이팬 후추통 휠체어 휴지 휴지통 휴대전화 현관문 행거 해먹 가마솥 각도기 고데기 구급상자 구두 구둣주걱 귀걸이 귀마개 기름통 깃발 다이얼 도어락 돗자리 면도칼 바둑판 배터리 비데 식칼 수세미 손톱깎기 안마기 안마의자 유에스비 외장하드 전동칫솔 전자시계 전자사전 지구본 지퍼백 쿠션 킥보드 티브이 필름 헬멧',
+    '운동':'달리기 걷기 조깅 요가 필라테스 헬스 검도 합기도 복싱 킥복싱 무에타이 레슬링 주짓수 격투기 종합격투기 가라데 우슈 쿵푸 택견 이종격투기 당구 포켓볼 족구 발야구 피구 풋살 럭비 미식축구 크리켓 소프트볼 비치발리볼 스쿼시 라켓볼 정구 세팍타크로 게이트볼 파크골프 다트 사격 승마 경마 사이클 자전거 인라인스케이트 롤러스케이트 스케이트보드 스케이트 빙상 피겨스케이팅 피겨 쇼트트랙 아이스하키 루지 스켈레톤 스키점프 바이애슬론 알파인스키 썰매 눈썰매 수상스키 웨이크보드 서핑 윈드서핑 카이트서핑 스킨스쿠버 스쿠버다이빙 프리다이빙 다이빙 수구 조정 카누 카약 요트 래프팅 낚시 패러글라이딩 스카이다이빙 번지점프 행글라이딩 육상 높이뛰기 멀리뛰기 세단뛰기 투포환 포환던지기 창던지기 원반던지기 해머던지기 허들 계주 이어달리기 경보 기계체조 에어로빅 크로스핏 스피닝 줄다리기 제기차기 윗몸일으키기 팔굽혀펴기 턱걸이 스쿼트 플랭크 훌라후프 트램펄린 근대오종 트라이애슬론 클라이밍 실내클라이밍 암벽타기 하이킹 트레킹 산책 발레 댄스 탭댄스 브레이킹 스트레칭 국궁 활쏘기 팔씨름 닭싸움 비보잉 치어리딩 플라잉디스크 라크로스 넷볼 철봉 뜀틀 평행봉 링 안마 마루운동 도마 배영 접영 평영 자유형 아쿠아로빅 버피 런지 데드리프트 벤치프레스 파워리프팅 보디빌딩 폴댄스 오리엔티어링 노르딕스키 모굴스키 봉술 태극권 국선도 소림권',
+    '명절·기념일':'한가위 구정 신정 새해 대보름 부럼 칠석 백중 유두 중양절 초파일 부처님오신날 석가탄신일 입춘 하지 춘분 추분 국군의날 국경일 노동절 부부의날 성년의날 입양의날 장애인의날 과학의날 환경의날 바다의날 경찰의날 소방의날 학생의날 여성의날 노인의날 유엔의날 밸런타인데이 발렌타인데이 화이트데이 블랙데이 로즈데이 빼빼로데이 핼러윈 할로윈 만우절 추수감사절 부활절 송년회 결혼기념일 창립기념일 개교기념일 돌잔치 돌 백일 환갑 칠순 팔순 회갑 납세자의날 정월초하루 섣달그믐 크리스마스이브 새해첫날 독도의날 물의날 지구의날 임시정부수립기념일 상공의날 법의날 발명의날 체육의날 문화의날 무역의날 저축의날 철도의날 보건의날',
+    '사자성어':'가담항설 가렴주구 가화만사성 각골난망 각골통한 각양각색 각자도생 간담상조 갈이천정 감언이설 감탄고토 갑남을녀 갑론을박 강구연월 개과천선 거두절미 거안사위 건곤일척 격세지감 격물치지 견강부회 견리사의 견마지로 견물생심 견원지간 견토지쟁 결자해지 경거망동 경국지색 경천동지 계란유골 계륵지탄 고군분투 고립무원 고식지계 고장난명 곡학아세 골육상쟁 공중누각 공평무사 과대망상 과전이하 관포지교 교각살우 교언영색 구사일생 구우일모 구절양장 군계일학 군웅할거 권모술수 권불십년 권선징악 권토중래 궁여지책 금과옥조 금란지교 금상첨화 금석맹약 금수강산 금시초문 금의야행 금의환향 금지옥엽 기고만장 기사회생 기상천외 기세등등 기암괴석 기호지세 낙락장송 낙화유수 난공불락 난형난제 남가일몽 남녀노소 남부여대 남존여비 낭중지추 내우외환 노심초사 녹의홍상 논공행상 누란지위 능소능대 다사다난 다재다능 단기지계 단도직입 단사표음 담대심소 당구풍월 당랑거철 대경실색 대동소이 대의명분 대서특필 도원결의 도탄지고 독불장군 독수공방 동가홍상 동고동락 동병상련 동분서주 동상이몽 두문불출 등하불명 등화가친 마이동풍 막상막하 막역지우 만고불변 만사형통 만수무강 만시지탄 만장일치 망년지교 망양보뢰 망연자실 맥수지탄 맹모삼천 면종복배 멸사봉공 명실상부 명약관화 명경지수 목불식정 목불인견 무릉도원 무미건조 무용지물 무위도식 무위자연 문방사우 문전성시 문전옥답 물아일체 미사여구 미풍양속 박장대소 박학다식 반신반의 반포지효 발본색원 배수지진 배은망덕 백골난망 백년가약 백년대계 백년해로 백발백중 백전백승 백절불굴 백척간두 부전자전 부지기수 부화뇌동 분골쇄신 불가사의 불문가지 불문곡직 불철주야 불치하문 붕우유신 비일비재 빙산일각 사고무친 사리사욕 사방팔방 사상누각 사생결단 사시사철 사통팔달 사필귀정 산전수전 산해진미 살신성인 삼고초려 삼라만상 삼삼오오 삼위일체 삼척동자 상부상조 상전벽해 생면부지 생사고락 선견지명 선공후사 선남선녀 설상가상 설왕설래 성동격서 소탐대실 속수무책 솔선수범 송구영신 수구초심 수불석권 수수방관 수어지교 수주대토 숙맥불변 순망치한 승승장구 시기상조 시시비비 시종일관 식자우환 신상필벌 신출귀몰 신토불이 실사구시 심기일전 심사숙고 십시일반 십중팔구 아비규환 아전인수 악전고투 안분지족 안하무인 애지중지 약육강식 양두구육 양상군자 양자택일 어두육미 어부지리 어불성설 언감생심 언중유골 언행일치 엄동설한 여리박빙 역지개연 연목구어 염량세태 영고성쇠 오매불망 오비이락 오십보백보 오월동주 오합지졸 옥석혼효 외유내강 요산요수 요지부동 용두사미 용호상박 우공이산 우문현답 우유부단 우이독경 우후죽순 욱일승천 원앙지계 위기일발 위풍당당 유구무언 유명무실 유아독존 유언비어 유유상종 유유자적 은인자중 음풍농월 의기소침 의기양양 의기투합 이구동성 이실직고 이열치열 이왕지사 이율배반 인과응보 인산인해 인생무상 인지상정 일거양득 일거일동 일구이언 일망타진 일맥상통 일목요연 일문일답 일벌백계 일사불란 일사천리 일심동체 일언반구 일언지하 일장춘몽 일진일퇴 일촉즉발 일취월장 일편단심 일필휘지 일확천금 임기응변 임전무퇴 입신양명 자격지심 자문자답 자수성가 자승자박 자포자기 자화자찬 장삼이사 재기발랄 적반하장 적재적소 전광석화 전대미문 전전긍긍 전전반측 전인미답 절차탁마 절치부심 점입가경 정문일침 정정당당 조강지처 조령모개 조삼모사 조변석개 조족지혈 종횡무진 좌불안석 좌정관천 좌지우지 좌충우돌 주객전도 주마간산 주마가편 죽마고우 중과부적 중구난방 중언부언 지록위마 지리멸렬 지성감천 지피지기 진수성찬 진퇴양난 차일피일 천고마비 천방지축 천생연분 천신만고 천우신조 천인공노 천재일우 천재지변 천진난만 천차만별 천편일률 철두철미 청천벽력 초지일관 촌철살인 추풍낙엽 춘하추동 충언역이 측은지심 칠전팔기 침소봉대 쾌도난마 탁상공론 탐관오리 태연자약 태평성대 파란만장 파죽지세 팔방미인 표리부동 풍비박산 풍수지탄 필부필부 학수고대 함흥차사 허송세월 허심탄회 허장성세 현모양처 혈혈단신 형설지공 호가호위 호사다마 호시탐탐 호연지기 호의호식 호형호제 혼비백산 홍일점 화룡점정 화중지병 환골탈태 황당무계 회자정리 횡설수설 후생가외 후회막급 흥망성쇠 흥진비래 희로애락 희희낙락'
+  };
+  var WORDS = [];
+  Object.keys(DATA).forEach(function(c){ DATA[c].forEach(function(t, i){ t.split(' ').forEach(function(w){ WORDS.push({word:w, cat:c, lv:i + 1}); }); }); });
+
+  // 주제별 인정 단어를 초성으로 찾을 수 있게 묶어 둡니다
+  var OKS = {};
 
   var CHO_LIST = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
-
   function getChosung(str){
-    var result = '';
-    for (var i=0;i<str.length;i++){
-      var code = str.charCodeAt(i) - 0xAC00;
-      if (code < 0 || code > 11171){
-        result += str[i];
-        continue;
-      }
-      var choIdx = Math.floor(code / 588);
-      result += CHO_LIST[choIdx];
-    }
-    return result;
+    return str.split('').map(function(ch){ var c = ch.charCodeAt(0) - 0xAC00; return c < 0 || c > 11171 ? ch : CHO_LIST[Math.floor(c / 588)]; }).join('');
+  }
+  Object.keys(DATA).forEach(function(c){
+    var m = OKS[c] = {};
+    (DATA[c].join(' ') + ' ' + EXTRA[c]).split(' ').forEach(function(w){ var k = getChosung(w); (m[k] = m[k] || []).push(w); });
+  });
+  function answers(w){ return OKS[w.cat][getChosung(w.word)] || [w.word]; }
+  function others(w){ var a = answers(w).filter(function(x){ return x !== w.word; }).slice(0, 3); return a.length ? ' (' + a.join(', ') + '도 정답)' : ''; }
+  function normalize(str){ return str.replace(/\s/g, ''); }
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function $(id){ return document.getElementById(id); }
+  function show(id, on){ $(id).classList.toggle('hidden', !on); }
+  function shuffle(arr){ var a = arr.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function getLS(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function setLS(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+
+  // 선택 버튼 한 줄을 만들고, 고른 값을 이 브라우저에 기억합니다
+  function OPT(id, label, list, def, cb){
+    var K = 'opt_chosung-tool_' + id, v = String(def);
+    try{ var old = localStorage.getItem(K); if (list.some(function(o){ return String(o[0]) === old; })) v = old; }catch(e){}
+    var box = document.createElement('div'); box.className = 'optrow';
+    box.innerHTML = '<div class="optlbl">' + label + '</div><div class="optchips" role="group" aria-label="' + label + '">' + list.map(function(o){ return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('') + '</div>';
+    function draw(){ [].forEach.call(box.querySelectorAll('button'), function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-v') === v); }); }
+    box.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; v = b.getAttribute('data-v'); try{ localStorage.setItem(K, v); }catch(x){} draw(); if (cb) cb(v); });
+    document.getElementById('optBox').appendChild(box); draw();
+    var get = function(){ return v; }; get.box = box; return get;
+  }
+  var oCat = OPT('cat', '주제', [['all','전체']].concat(Object.keys(DATA).map(function(c){ return [c, c]; })), 'all', note);
+  var oLv = OPT('lv', '난이도', [[0,'섞어서'],[1,'쉬움'],[2,'보통'],[3,'어려움']], 0, note);
+  var oPl = OPT('pl', '인원', [[1,'혼자'],[2,'2명'],[3,'3명'],[4,'4명'],[5,'5명'],[6,'6명']], 1, note);
+  var oWay = OPT('way', '진행 방식', [['turn','돌아가며 입력하기'],['talk','먼저 말하면 점수']], 'turn', note);
+  var oNum = OPT('num', '문항 수', [[5,'5문제'],[10,'10문제'],[20,'20문제'],[30,'30문제']], 10, note);
+  var oTime = OPT('time', '한 문제 제한 시간', [[0,'없음'],[10,'10초'],[20,'20초'],[30,'30초']], 0, note);
+  var nameBox = document.createElement('div'); nameBox.className = 'namebox hidden';
+  nameBox.innerHTML = '<div class="optlbl">이름 (적지 않아도 돼요)</div>' + [1,2,3,4,5,6].map(function(n){ return '<input type="text" maxlength="8" autocomplete="off" aria-label="' + n + '번 이름" placeholder="' + n + '번">'; }).join('');
+  oWay.box.parentNode.insertBefore(nameBox, oWay.box);
+  function optName(o){ var b = o.box.querySelector('[aria-pressed=true]'); return b ? b.textContent : ''; }
+  var g = null, timer = null, wait = null;
+
+  function pool(){ var c = oCat(), l = Number(oLv()); return WORDS.filter(function(w){ return (c === 'all' || w.cat === c) && (!l || w.lv === l); }); }
+  // 돌아가며 할 때는 모두 같은 수의 문제를 풀도록 맞춥니다
+  function plan(){
+    var p = Number(oPl()), turn = p > 1 && oWay() === 'turn', n = Number(oNum()), have = pool().length;
+    var each = Math.min(n, turn ? Math.floor(have / p) : have);
+    return {players:p, turn:turn, talk:p > 1 && !turn, each:each, total:turn ? each * p : each, short:each < n, have:have};
+  }
+  function note(){
+    if (!oTime) return;
+    var p = plan(), multi = p.players > 1;
+    oWay.box.classList.toggle('hidden', !multi); nameBox.classList.toggle('hidden', !multi);
+    [].forEach.call(nameBox.querySelectorAll('input'), function(x, i){ x.classList.toggle('hidden', i >= p.players); });
+    oNum.box.querySelector('.optlbl').textContent = p.turn ? '문항 수 (한 사람당)' : '문항 수';
+    var t = p.short ? '이 조건에 맞는 단어가 ' + p.have + '개라서 ' + (p.turn ? '한 사람당 ' : '') + p.each + '문제로 진행해요. ' : '';
+    if (p.turn) t += p.players + '명이 한 문제씩 번갈아 풀어요. 모두 ' + p.total + '문제예요.';
+    else if (p.talk) t += '화면을 함께 보고 먼저 말한 사람이 점수를 얻어요. 진행자가 이름을 눌러 주세요.';
+    else t += Number(oLv()) === 3 ? '어려움은 주제를 숨기고 시작해요. 힌트를 누르면 보여요.' : '초성을 보고 단어를 입력해요.';
+    $('optNote').textContent = t; renderBest();
   }
 
-  function normalize(str){
-    return str.replace(/\s/g, '').trim();
-  }
-
-  var hud_qnum = document.getElementById('qNumVal');
-  var hud_correct = document.getElementById('correctVal');
-  var hud_best = document.getElementById('bestVal');
-  var startscreen = document.getElementById('startscreen');
-  var quizArea = document.getElementById('quizArea');
-  var endscreen = document.getElementById('endscreen');
-  var startBtn = document.getElementById('startBtn');
-  var catBadge = document.getElementById('catBadge');
-  var choText = document.getElementById('choText');
-  var hintBox = document.getElementById('hintBox');
-  var answerInput = document.getElementById('answerInput');
-  var hintBtn = document.getElementById('hintBtn');
-  var skipBtn = document.getElementById('skipBtn');
-  var submitBtn = document.getElementById('submitBtn');
-  var feedback = document.getElementById('feedback');
-  var finalScore = document.getElementById('finalScore');
-  var bestLabel = document.getElementById('bestLabel');
-  var retryBtn = document.getElementById('retryBtn');
-
-  var TOTAL_Q = 10;
-  var gameWords = [];
-  var current = 0;
-  var correctCount = 0;
-  var hintUsed = false;
-
-  function shuffle(arr){
-    var a = arr.slice();
-    for (var i=a.length-1;i>0;i--){
-      var j = Math.floor(Math.random()*(i+1));
-      var t=a[i];a[i]=a[j];a[j]=t;
-    }
-    return a;
-  }
-
-  function loadBest(){
-    var b = parseInt(localStorage.getItem('chosung_best'), 10);
-    return isNaN(b) ? null : b;
-  }
-  function renderBest(){
-    var b = loadBest();
-    hud_best.textContent = b !== null ? (b + '/10') : '--';
-  }
+  // 기본 설정(전체·섞어서·10문제·시간 없음)은 예전 기록을 그대로 이어 씁니다
+  function bestKey(total){ var k = [oCat(), oLv(), total, oTime()].join('_'); return k === 'all_0_10_0' ? 'chosung_best' : 'chosung_best_' + k; }
+  function loadBest(total){ var b = parseInt(getLS(bestKey(total)), 10); return isNaN(b) ? null : b; }
+  function renderBest(){ var p = plan(), b = loadBest(p.total); show('bestStat', p.players === 1); $('bestVal').textContent = b === null ? '--' : b + '/' + p.total; }
 
   function startGame(){
-    gameWords = shuffle(WORDS).slice(0, TOTAL_Q);
-    current = 0;
-    correctCount = 0;
-    startscreen.classList.add('hidden');
-    endscreen.classList.add('hidden');
-    quizArea.classList.remove('hidden');
-    renderBest();
-    renderQuestion();
+    var p = plan(), names = [].map.call(nameBox.querySelectorAll('input'), function(x, i){ return x.value.trim() || (i + 1) + '번'; }).slice(0, p.players);
+    g = {p:p, words:shuffle(pool()).slice(0, p.total), i:0, ok:0, done:0, names:names, set:[optName(oCat) === '전체' ? '전체 주제' : optName(oCat), optName(oLv), p.total + '문제'].concat(Number(oTime()) ? [optName(oTime)] : [], p.players > 1 ? [p.players + '명 대결'] : []).join(' · '), pts:names.map(function(){ return 0; }), miss:[], own:[], wait:'', hide:Number(oLv()) === 3, sec:Number(oTime()), locked:false, hint:0};
+    ['startscreen','endscreen'].forEach(function(x){ show(x, false); }); show('quizArea', true);
+    show('typeArea', !p.talk); show('talkArea', p.talk); show('turnBar', p.turn); show('timeStat', g.sec > 0);
+    $('scoreLbl').textContent = p.players > 1 ? '맞힌 문제' : '정답';
+    if (p.talk) $('whoBox').innerHTML = '<div class="optlbl">누가 먼저 맞혔나요?</div>' + names.map(function(n, i){ return '<button type="button" data-p="' + i + '">' + esc(n) + '</button>'; }).join('') + '<button type="button" data-p="-1">아무도 못 맞힘</button>';
+    renderBest(); renderQuestion();
   }
-
+  function say(t, c){ $('feedback').textContent = t; $('feedback').className = 'feedback ' + (c || ''); }
+  function stopTimer(){ clearInterval(timer); timer = null; }
   function renderQuestion(){
-    hintUsed = false;
-    var w = gameWords[current];
-    catBadge.textContent = w.cat;
-    choText.textContent = getChosung(w.word);
-    hintBox.textContent = '';
-    answerInput.value = '';
-    answerInput.classList.remove('wrong');
-    feedback.textContent = '';
-    feedback.className = 'feedback';
-    hud_qnum.textContent = (current+1) + '/' + TOTAL_Q;
-    hud_correct.textContent = correctCount;
-    answerInput.focus();
+    var w = g.words[g.i]; g.locked = false; g.hint = 0; hideOwn();
+    $('catBadge').textContent = g.hide ? '주제 숨김' : w.cat;
+    $('choText').textContent = getChosung(w.word); $('hintBox').textContent = ''; $('answerInput').value = ''; $('answerInput').classList.remove('wrong');
+    $('qNumVal').textContent = (g.i + 1) + '/' + g.p.total; $('correctVal').textContent = g.ok; say('');
+    if (g.p.turn) $('turnBar').textContent = g.names[g.i % g.p.players] + ' 차례';
+    if (g.p.talk){ show('whoBox', false); $('revealBtn').disabled = false; } else $('answerInput').focus();
+    stopTimer();
+    if (g.sec){
+      var end = Date.now() + g.sec * 1000;
+      var tick = function(){ var left = Math.max(0, Math.ceil((end - Date.now()) / 1000)); $('timeVal').textContent = left + '초'; if (left <= 0){ stopTimer(); if (g.p.talk) reveal('시간 끝! '); else giveUp('시간 끝! '); } };
+      timer = setInterval(tick, 200); tick();
+    }
   }
-
   function showHint(){
-    var w = gameWords[current];
-    hintBox.textContent = '글자 수: ' + w.word.length + '자 · 카테고리: ' + w.cat;
-    hintUsed = true;
+    if (g.locked) return;
+    var w = g.words[g.i];
+    if (g.hide && !g.hint){ g.hint = 1; $('catBadge').textContent = w.cat; $('hintBox').textContent = '주제는 ' + w.cat + ' · 한 번 더 누르면 첫 글자를 보여줘요'; return; }
+    g.hint = 2; $('hintBox').textContent = '첫 글자: ' + w.word[0] + (w.word.length > 1 ? ' ' + getChosung(w.word.slice(1)) : '');
   }
-
+  function next(ms){ clearTimeout(wait); wait = setTimeout(function(){ g.i++; if (g.i >= g.p.total) endGame(); else renderQuestion(); }, ms); }
+  // 같은 주제에서 초성이 같은 다른 단어도 정답으로 봅니다. 주제를 숨긴 동안에는 다른 주제 단어도 인정합니다
+  function isRight(v, w){
+    if (answers(w).indexOf(v) >= 0) return true;
+    var k = getChosung(w.word);
+    return g.hide && !g.hint && Object.keys(OKS).some(function(c){ return (OKS[c][k] || []).indexOf(v) >= 0; });
+  }
+  function pass(v, own){
+    var w = g.words[g.i];
+    g.locked = true; stopTimer(); hideOwn(); g.ok++; g.done++; g.pts[g.i % g.p.players]++; $('correctVal').textContent = g.ok;
+    if (own) g.own.push(v);
+    say(own ? '✓ "' + v + '" 정답으로 인정했어요' : '✓ 정답이에요! (' + v + ')' + (v !== w.word ? ' · 준비한 답: ' + w.word : ''), 'correct');
+    next(v === w.word ? 800 : 1400);
+  }
+  function hideOwn(){ g.wait = ''; show('ownBox', false); }
   function checkAnswer(){
-    var val = normalize(answerInput.value);
-    var w = gameWords[current];
-    if (val === w.word){
-      correctCount++;
-      feedback.textContent = '✓ 정답이에요! (' + w.word + ')';
-      feedback.className = 'feedback correct';
-      setTimeout(nextQuestion, 700);
-    } else {
-      feedback.textContent = '✗ 다시 시도해보세요';
-      feedback.className = 'feedback wrong';
-      answerInput.classList.add('wrong');
-      setTimeout(function(){ answerInput.classList.remove('wrong'); }, 250);
+    if (!g || g.locked) return;
+    var v = normalize($('answerInput').value), w = g.words[g.i]; if (!v) return;
+    hideOwn();
+    if (isRight(v, w)){ pass(v); return; }
+    if (/^[가-힣]+$/.test(v) && getChosung(v) === getChosung(w.word)){
+      // 초성은 맞지만 목록에 없는 단어: 사람이 보고 인정할 수 있게 합니다
+      g.wait = v; say('초성은 맞아요! 그런데 준비한 목록에 없는 단어예요', '');
+      $('ownText').textContent = '"' + v + '"' + (g.hide && !g.hint ? ' · 실제로 있는 단어라면' : ' · 주제(' + w.cat + ')에 맞는 단어라면') + ' 정답으로 인정할 수 있어요.';
+      show('ownBox', true); return;
     }
+    say(v.length !== w.word.length ? '✗ 글자 수가 달라요. ' + w.word.length + '글자예요' : '✗ 초성이 달라요. 다시 시도해보세요', 'wrong'); $('answerInput').classList.add('wrong');
+    setTimeout(function(){ $('answerInput').classList.remove('wrong'); }, 250);
   }
-
-  function nextQuestion(){
-    current++;
-    if (current >= TOTAL_Q){
-      endGame();
-    } else {
-      renderQuestion();
-    }
+  function giveUp(pre){
+    if (!g || g.locked) return;
+    g.locked = true; stopTimer(); hideOwn(); g.done++; g.miss.push(g.words[g.i].word);
+    say((typeof pre === 'string' ? pre : '') + '정답은 "' + g.words[g.i].word + '"예요' + others(g.words[g.i]), ''); next(answers(g.words[g.i]).length > 1 ? 2200 : 1500);
   }
-
-  function skipQuestion(){
-    var w = gameWords[current];
-    feedback.textContent = '정답은 "' + w.word + '"였어요';
-    feedback.className = 'feedback';
-    setTimeout(nextQuestion, 900);
+  function reveal(pre){
+    if (!g || g.locked) return;
+    g.locked = true; stopTimer(); $('revealBtn').disabled = true;
+    say((typeof pre === 'string' ? pre : '') + '정답은 "' + g.words[g.i].word + '"예요' + others(g.words[g.i]), 'correct'); show('whoBox', true);
   }
-
-  function endGame(){
-    quizArea.classList.add('hidden');
-    endscreen.classList.remove('hidden');
-    finalScore.textContent = correctCount + ' / ' + TOTAL_Q;
-
-    var best = loadBest();
-    if (best === null || correctCount > best){
-      localStorage.setItem('chosung_best', correctCount);
-      bestLabel.textContent = '🎉 신기록 달성!';
-    } else {
-      bestLabel.textContent = '최고기록: ' + best + '/10';
-    }
-    renderBest();
-  }
-
-  startBtn.addEventListener('click', startGame);
-  retryBtn.addEventListener('click', startGame);
-  submitBtn.addEventListener('click', checkAnswer);
-  skipBtn.addEventListener('click', skipQuestion);
-  hintBtn.addEventListener('click', showHint);
-  answerInput.addEventListener('keydown', function(e){
-    if (e.key === 'Enter') checkAnswer();
+  $('whoBox').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b || $('whoBox').classList.contains('hidden')) return;
+    var i = Number(b.dataset.p); show('whoBox', false); g.done++;
+    if (i >= 0){ g.pts[i]++; g.ok++; say(g.names[i] + ' +1점', 'correct'); } else { g.miss.push(g.words[g.i].word); say('다음 문제로 넘어가요', ''); }
+    $('correctVal').textContent = g.ok; next(600);
   });
 
-  renderBest();
+  function endGame(){
+    stopTimer(); clearTimeout(wait); show('quizArea', false); show('endscreen', true); show('timeStat', false);
+    var total = g.p.total, full = g.done >= total, solo = g.p.players === 1;
+    $('rankBox').innerHTML = ''; $('bestLabel').textContent = '';
+    if (solo){
+      $('finalScore').textContent = g.ok + ' / ' + (full ? total : g.done);
+      var best = loadBest(total);
+      if (!full) $('bestLabel').textContent = '중간에 그만둔 판은 최고기록에 넣지 않아요';
+      else if (best === null || g.ok > best){ setLS(bestKey(total), g.ok); $('bestLabel').textContent = '🎉 이 설정의 신기록이에요!'; }
+      else $('bestLabel').textContent = '이 설정의 최고기록: ' + best + '/' + total;
+      if (g.done) if (window.PLAYLOG) PLAYLOG.add({set:g.set, v:full ? g.ok : -1, text:g.ok + ' / ' + (full ? total : g.done), sub:full ? (g.own.length ? '직접 인정 ' + g.own.length + '개' : '') : '중간에 그만둠'});
+      renderBest();
+    } else {
+      var r = g.names.map(function(n, i){ return {n:n, p:g.pts[i]}; }).sort(function(a, b){ return b.p - a.p; }), win = r.filter(function(x){ return x.p === r[0].p; });
+      $('finalScore').textContent = r[0].p === 0 ? '다음에는 꼭!' : win.length > 1 ? '공동 1등' : '🏆 ' + r[0].n;
+      if (g.done) if (window.PLAYLOG) PLAYLOG.add({set:g.set, v:r[0].p, text:(r[0].p === 0 ? '무승부' : win.length > 1 ? '공동 1등 ' + win.map(function(x){ return x.n; }).join(', ') : '1등 ' + r[0].n), sub:r.map(function(x){ return x.n + ' ' + x.p + '점'; }).join(', ')});
+      $('rankBox').innerHTML = '<ol class="ranklist">' + r.map(function(x){ return '<li><b>' + (r.filter(function(y){ return y.p > x.p; }).length + 1) + '등</b><span>' + esc(x.n) + '</span><em>' + x.p + '점</em></li>'; }).join('') + '</ol>';
+    }
+    $('missBox').textContent = [g.miss.length ? '못 맞힌 단어: ' + g.miss.join(', ') : '', g.own.length ? '직접 인정한 단어: ' + g.own.join(', ') : ''].filter(Boolean).join(' / ');
+  }
+
+  $('startBtn').addEventListener('click', startGame);
+  $('retryBtn').addEventListener('click', startGame);
+  $('menuBtn').addEventListener('click', function(){ show('endscreen', false); show('startscreen', true); $('qNumVal').textContent = '-'; $('correctVal').textContent = 0; note(); });
+  $('quitBtn').addEventListener('click', endGame);
+  $('submitBtn').addEventListener('click', checkAnswer);
+  $('ownBtn').addEventListener('click', function(){ if (g && !g.locked && g.wait) pass(g.wait, true); });
+  $('ownNo').addEventListener('click', function(){ hideOwn(); say(''); $('answerInput').value = ''; $('answerInput').focus(); });
+  $('skipBtn').addEventListener('click', giveUp);
+  $('hintBtn').addEventListener('click', showHint); $('hintBtn2').addEventListener('click', showHint);
+  $('revealBtn').addEventListener('click', reveal);
+  $('answerInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') checkAnswer(); });
+  note();
+  window.__t = {get g(){ return g; }, WORDS:WORDS, OKS:OKS};
 })();
 </script>
 
