@@ -371,9 +371,11 @@ code,.hashrow .val {
   <div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-life">돈·직장</a></div>
   <h1>자동차 취득세 계산기</h1>
   <p class="desc">차량 가격과 차종을 선택하면 예상 취득세를 계산해드려요. 중고차 시가표준액 적용, 경차·전기차 감면까지 반영합니다.</p>
-  <p class="meta">최종 업데이트 2026-12-29 · 지방세법·지방세특례제한법 기준 · 작성/관리: 막막할땐 운영자</p>
+  <p class="meta">최종 업데이트 2026-12-31 · 지방세법·지방세특례제한법 기준 · 작성/관리: 막막할땐 운영자</p>
   <p style="font-size:12px;color:var(--amber);margin:8px 0;">전기차 감면을 이어 가는 지방세특례제한법 개정안이 2026년 12월 29일 국회 본회의를 통과했어요. 2027년 취득분은 90만 원 한도로 계산해요. 공포된 조문은 아직 확인 전이니 등록 전에 관할 구청에 한 번 더 확인하세요.</p>
   <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="2027년 전기차 감면 90만 원은 2026년 12월 29일 국회를 통과한 개정안 기준입니다. 공포된 조문은 아직 확인하지 못했습니다." style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">비영업용 승용 7% · 경차 4% · 승합·화물·특수 5% · 영업용 4% · 이륜 2%. 경차 감면 75만원(2027.12.31까지 안내), 전기차 감면 2026년 취득 140만원, 2027년 취득 90만원(국회 통과, 공포 확인 전), 하이브리드 감면 종료.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+
+  <a class="jump" href="#yearly">매년 내는 자동차세와 1월 할인도 계산할 수 있어요 ↓</a>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -433,6 +435,25 @@ code,.hashrow .val {
   <div class="disclaimer">
     ※ 표준세율 기준 <b style="color:var(--text);">추정치</b>입니다. 실제 과세표준(특히 중고차·할인 차량), 지자체 고지서의 세목 구성, 공채 매입 비용, 다자녀·장애인·국가유공자 등 개별 감면은 반영하지 않습니다. 감면 적용 기한은 연장 여부에 따라 달라질 수 있으니 차량 등록 전 관할 구청에서 확인하세요. 세무 자문이 아닙니다.
   </div>
+
+  <style>.addon{margin:26px 0;scroll-margin-top:72px}.addon h2{margin:0;font-size:20px;line-height:1.4;color:#14213d}.addon .lead{margin:0;color:#4a5570;font-size:15px;line-height:1.7;word-break:keep-all}.addon label{font-size:14px;color:#33405e}.addon .hint{margin:0;font-size:13px;line-height:1.6;color:#5b6680;word-break:keep-all}.addon select,.addon input:not([type=checkbox]){width:100%;min-width:0;font-size:16px;padding:11px;box-sizing:border-box}.addon .fieldgrid{align-items:end}.addon .bigresult{padding:20px 14px}.addon .bigresult .lbl{font-size:14px}.addon .bigresult .val{font-size:clamp(23px,6.6vw,32px);line-height:1.35;word-break:keep-all}.addon .bigresult .sub2{font-size:14px;word-break:keep-all}.addon .drow{font-size:14px}.addon .drow .k,.addon .drow .v{word-break:keep-all}.addon table{width:100%!important;min-width:0!important;border-collapse:collapse;font-size:14px}.addon th,.addon td{white-space:normal!important;min-width:0!important;padding:9px 6px;border-bottom:1px solid #dde3f0;text-align:left;word-break:keep-all}.addon th{color:#5b6680;font-weight:600}.addon .btnline{justify-self:start;align-self:flex-start;padding:12px 18px;border-radius:9px;border:1px solid #2747e8;background:#2747e8;color:#fff;font:inherit;font-weight:700;cursor:pointer}.addon .inputrow{align-items:center}.addon .inputrow .unit{white-space:nowrap}.jump{display:inline-block;margin:4px 0 14px;font-weight:700;font-size:15px}</style>
+  <section class="panel addon" id="yearly"><h2>매년 내는 자동차세와 연납 할인</h2><p class="lead">차를 가지고 있으면 해마다 6월과 12월에 내는 세금입니다. 1월에 한꺼번에 내면 조금 깎아 줍니다.</p><div class="fieldgrid"><div><label for="yK">차 종류</label><select id="yK"><option value="cc">휘발유·경유·LPG·하이브리드 승용차</option><option value="ev">전기차·수소차 승용차</option></select></div><div><label for="yC">배기량</label><div class="inputrow"><input type="number" inputmode="decimal" id="yC" value="1998" step="1" min="0"><span class="unit">cc</span></div></div></div><div class="fieldgrid"><div><label for="yR">처음 등록한 해</label><div class="inputrow"><input type="number" inputmode="decimal" id="yR" value="2022" step="1" min="0"><span class="unit">년</span></div></div><div><label for="yH">처음 등록한 때</label><select id="yH"><option value="1">1월~6월</option><option value="2">7월~12월</option></select></div></div><div><label for="yY">세금을 계산할 해</label><div class="inputrow"><input type="number" inputmode="decimal" id="yY" value="2027" step="1" min="0"><span class="unit">년</span></div></div><div class="bigresult" aria-live="polite"><div class="lbl" id="yL"></div><div class="val" id="yV">-</div><div class="sub2" id="yS"></div></div><div class="detailtable" id="yT"></div><div class="tblwrap"><table id="yTab"></table></div><p class="hint">비영업용 승용차 기준이며 지방교육세 30%가 들어 있습니다. 배기량은 자동차등록증에 적힌 숫자를 넣으세요. 할인은 이자율 5%로 계산했습니다. 실제 금액은 위택스(서울은 이택스)의 신청 화면이 정확합니다.</p><p class="hint"><a href="guide-car-tax-january.html">자동차세 1월에 한꺼번에 내면 얼마나 아낄까 →</a></p></section>
+  <script>
+function carYear(o){var full=o.ev?100000:o.cc*(o.cc<=1000?80:o.cc<=1600?140:200),n1=o.year-o.reg+(o.half===1?1:0),n2=o.year-o.reg+1;function h(n){n=Math.min(12,n);return full/2*(o.ev||n<3?1:1-.05*(n-2))}var a=h(n1),b=h(n2);return {full:full,a:a*1.3,b:b*1.3,sum:(a+b)*1.3,n:n2,cut:1-(a+b)/(full||1)}}
+function carPre(sum,month,year){var e=new Date(year,month,0),d=Math.round((new Date(year,11,31)-e)/864e5),y=new Date(year,1,29).getMonth()===1?366:365;return sum*d/y*.05}
+(function(){var $=function(i){return document.getElementById(i)},N=function(i){var v=parseFloat($(i).value);return isNaN(v)||v<0?0:v},W=function(n){return Math.round(n).toLocaleString()+'원'};
+  function out(p,l,v,s,rows){$(p+'L').textContent=l;$(p+'V').textContent=v;$(p+'S').textContent=s;var t=$(p+'T');t.innerHTML='';rows.forEach(function(r){var d=document.createElement('div');d.className='drow'+(r[2]?' total':'');var a=document.createElement('span'),b=document.createElement('span');a.className='k';b.className='v';a.textContent=r[0];b.textContent=r[1];d.appendChild(a);d.appendChild(b);t.appendChild(d)})}
+  function on(ids,f){ids.forEach(function(i){$(i).addEventListener('input',f);$(i).addEventListener('change',f)});f()}
+  var F=function(n){return Math.floor(n/10)*10};
+  $('yY').value=Math.max(2027,new Date().getFullYear());
+  on(['yK','yC','yR','yH','yY'],function(){var ev=$('yK').value==='ev',Y=N('yY'),R=N('yR');$('yC').disabled=ev;
+    if(R<1980||Y<2026||Y>2100||R>Y||(!ev&&!N('yC'))){out('y','1년 자동차세','-','배기량과 연도를 확인해 주세요. 등록한 해는 계산할 해보다 늦을 수 없습니다.',[]);$('yTab').innerHTML='';return}
+    var x=carYear({ev:ev,cc:N('yC'),reg:R,half:+$('yH').value,year:Y});
+    if(R===Y){out('y','1년을 모두 탔을 때 자동차세',W(F(x.sum)),'첫해에는 등록한 날부터 그해 끝까지의 날수만큼만 냅니다',[]);$('yTab').innerHTML='';return}
+    var c=carPre(x.sum,1,Y);
+    out('y','1월에 한꺼번에 내면',W(F(x.sum-c)),'나눠 낼 때보다 약 '+W(F(c))+' 아낍니다',[['나눠 낼 때 1년 세금',W(F(x.sum)),1],['6월에 낼 돈',W(F(x.a))],['12월에 낼 돈',W(F(x.b))],['오래된 차 할인',ev?'해당 없음 (금액이 정해져 있음)':x.cut>0?'약 '+(x.cut*100).toFixed(1)+'%':'아직 없음 (3년째부터)']]);
+    $('yTab').innerHTML='<tr><th>내는 달</th><th>줄어드는 돈</th><th>낼 돈</th></tr>'+[1,3,6,9].map(function(m){var s=m===9?x.b:x.sum,d=m===6?x.b*.05:carPre(x.sum,m,Y);return '<tr><td>'+m+'월'+(m===9?' (하반기분만)':'')+'</td><td>'+W(F(d))+'</td><td>'+W(F(s-d))+'</td></tr>'}).join('')})})();
+  </script>
 
   <article class="article">
     <h2>자동차 취득세 계산 방법</h2>
@@ -494,6 +515,7 @@ code,.hashrow .val {
     <h2>함께 쓰면 좋은 계산기</h2>
     <p>관련 해설: <a href="guide-car-cost.html">차 살 때 첫해에 드는 세금: 휘발유차·경차·전기차 비교</a></p>
 <div class="related">
+      <a href="guide-car-tax-january.html">자동차세 1월에 한꺼번에 내면 얼마나 아낄까<span>배기량·차 나이별 금액과 신청 순서</span></a>
       <a href="loan-tool.html">대출이자 및 상환금 계산기<span>자동차 할부·대출 월 상환액</span></a>
       <a href="salary-tool.html">연봉 실수령액 계산기<span>월급에서 4대보험·세금 제외</span></a>
       <a href="inheritance-tax-tool.html">상속·증여세 계산기<span>자동차를 증여할 때의 세금</span></a>

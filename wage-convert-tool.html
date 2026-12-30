@@ -382,9 +382,11 @@ code,.hashrow .val {
   <div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-life">돈·직장</a></div>
   <h1>시급 / 월급 / 연봉 변환기</h1>
   <p class="desc">셋 중 아는 값 하나만 입력하면 나머지를 계산해드려요. 주 근무시간에 따른 월 환산 시간, 퇴직금 포함 연봉, 최저임금 비교까지 반영합니다.</p>
-  <p class="meta">최종 업데이트 2026-12-26 · 최저임금법·근로기준법 기준 · 작성/관리: 막막할땐 운영자</p>
+  <p class="meta">최종 업데이트 2026-12-31 · 최저임금법·근로기준법 기준 · 작성/관리: 막막할땐 운영자</p>
   <p style="font-size:12px;color:var(--amber);margin:8px 0;">2027년 최저시급 10,700원은 2027년 1월 1일부터 자동 적용돼요. 그 전까지는 2026년 10,320원으로 계산해요.</p>
   <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="" style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">2027년 최저시급 10,700원 · 월 환산 209시간 기준 2,236,300원 (2026년 10,320원 · 2,156,880원). 주휴수당 계산기와 같은 월 환산 방식을 사용합니다.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
+
+  <a class="jump" href="#free">프리랜서 세금 2.2% 계산도 할 수 있어요 ↓</a>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -425,6 +427,27 @@ code,.hashrow .val {
   <div class="disclaimer">
     ※ 세전 금액 기준이며 4대보험·세금은 반영하지 않습니다. 실수령액은 <a href="salary-tool.html" style="color:var(--accent);">연봉 실수령액 계산기</a>에서 확인하세요. 월 환산은 (주 소정시간 + 주휴시간) × 365÷7÷12 방식이며 주 40시간 이상은 고시 기준 209시간을 사용합니다. 법률 자문이 아닙니다.
   </div>
+
+  <style>.addon{margin:26px 0;scroll-margin-top:72px}.addon h2{margin:0;font-size:20px;line-height:1.4;color:#14213d}.addon .lead{margin:0;color:#4a5570;font-size:15px;line-height:1.7;word-break:keep-all}.addon label{font-size:14px;color:#33405e}.addon .hint{margin:0;font-size:13px;line-height:1.6;color:#5b6680;word-break:keep-all}.addon select,.addon input:not([type=checkbox]){width:100%;min-width:0;font-size:16px;padding:11px;box-sizing:border-box}.addon .fieldgrid{align-items:end}.addon .bigresult{padding:20px 14px}.addon .bigresult .lbl{font-size:14px}.addon .bigresult .val{font-size:clamp(23px,6.6vw,32px);line-height:1.35;word-break:keep-all}.addon .bigresult .sub2{font-size:14px;word-break:keep-all}.addon .drow{font-size:14px}.addon .drow .k,.addon .drow .v{word-break:keep-all}.addon table{width:100%!important;min-width:0!important;border-collapse:collapse;font-size:14px}.addon th,.addon td{white-space:normal!important;min-width:0!important;padding:9px 6px;border-bottom:1px solid #dde3f0;text-align:left;word-break:keep-all}.addon th{color:#5b6680;font-weight:600}.addon .btnline{justify-self:start;align-self:flex-start;padding:12px 18px;border-radius:9px;border:1px solid #2747e8;background:#2747e8;color:#fff;font:inherit;font-weight:700;cursor:pointer}.addon .inputrow{align-items:center}.addon .inputrow .unit{white-space:nowrap}.jump{display:inline-block;margin:4px 0 14px;font-weight:700;font-size:15px}</style>
+  <section class="panel addon" id="free"><h2>프리랜서가 실제로 받는 돈</h2><p class="lead">회사가 세금을 미리 떼고 주는 프리랜서 보수를 계산합니다. 2027년 1월 1일부터 받는 돈은 대부분 3.3%가 아니라 2.2%를 뗍니다.</p><div><label for="fD">무엇을 알고 있나요?</label><select id="fD"><option value="net">계약 금액을 알고, 받을 돈이 궁금해요</option><option value="gross">받고 싶은 돈을 정하고, 계약 금액이 궁금해요</option></select></div><div><label for="fA">금액</label><div class="inputrow"><input type="number" inputmode="decimal" id="fA" data-amt="won" value="1000000" step="10000" min="0"><span class="unit">원</span></div></div><div class="fieldgrid"><div><label for="fY">언제 받나요?</label><select id="fY"><option value="2027">2027년 1월 1일 이후</option><option value="2026">2026년 12월 31일까지</option></select></div><div><label for="fJ">하는 일</label><select id="fJ"><option value="n">일반 (강의, 디자인, 개발, 배달 등)</option><option value="x">보험모집, 방문판매, 음료 배달판매, 의료보건 용역</option></select></div></div><div class="bigresult" aria-live="polite"><div class="lbl" id="fL"></div><div class="val" id="fV">-</div><div class="sub2" id="fS"></div></div><div class="detailtable" id="fT"></div><h2>1년 벌고 5월에 정산하면</h2><p class="lead">미리 뗀 세금은 확정된 세금이 아닙니다. 다음 해 5월에 신고하면서 더 내거나 돌려받습니다.</p><div><label for="gR">1년 동안 받기로 한 돈 (떼기 전)</label><div class="inputrow"><input type="number" inputmode="decimal" id="gR" data-amt="won" value="30000000" step="1000000" min="0"><span class="unit">원</span></div></div><div class="fieldgrid"><div><label for="gE">비용으로 인정되는 비율</label><div class="inputrow"><input type="number" inputmode="decimal" id="gE" value="64.1" step="0.1" min="0"><span class="unit">%</span></div></div><div><label for="gP">공제받는 가족 수 (나 포함)</label><div class="inputrow"><input type="number" inputmode="decimal" id="gP" value="1" step="1" min="0"><span class="unit">명</span></div></div></div><div class="bigresult" aria-live="polite"><div class="lbl" id="gL"></div><div class="val" id="gV">-</div><div class="sub2" id="gS"></div></div><div class="detailtable" id="gT"></div><p class="hint">비율 64.1%는 “기타 인적용역”의 2025년 귀속 단순경비율입니다. 하는 일마다 다르고 해마다 바뀌니 홈택스에서 확인해 바꿔 넣으세요. 4,000만 원을 넘는 부분은 64.1%일 때 49.7%로 계산합니다. 전년도 수입이 3,600만 원 이상이거나 올해 7,500만 원 이상이면 이 방법을 쓸 수 없습니다. 다른 소득, 국민연금 보험료 같은 공제는 넣지 않은 짐작값입니다.</p><p class="hint"><a href="guide-freelance-tax.html">프리랜서 세금 3.3%가 2.2%로, 5월에 더 내게 될까 →</a></p></section>
+  <script>
+function freeTax(amt,rate){var a=Math.floor(amt*rate/100/10+1e-7)*10,b=Math.floor(a*0.1/10+1e-7)*10;return {it:a,lt:b,sum:a+b,net:amt-a-b}}
+function freeRate(year,job){return year>=2027&&job==='n'?2:3}
+function freeGross(net,rate){var g=Math.round(net/(1-rate*0.011));for(var i=0;i<40;i++){var d=net-freeTax(g,rate).net;if(!d)break;g+=d}return g}
+function freeYear(rev,pct,people,rate){var lim=40000000,over=pct===64.1?49.7:pct,exp=Math.min(rev,lim)*pct/100+Math.max(0,rev-lim)*over/100,inc=Math.max(0,rev-exp),base=Math.max(0,inc-1500000*people),T=[[14e6,.06,0],[50e6,.15,1260000],[88e6,.24,5760000],[150e6,.35,15440000],[300e6,.38,19940000],[500e6,.4,25940000],[1e9,.42,35940000],[Infinity,.45,65940000]],t=0;for(var i=0;i<T.length;i++)if(base<=T[i][0]){t=base*T[i][1]-T[i][2];break}t=Math.max(0,t-70000);t+=t*.1;var pre=rev*rate*.011;return {inc:inc,base:base,tax:t,pre:pre,diff:t-pre}}
+(function(){var $=function(i){return document.getElementById(i)},N=function(i){var v=parseFloat($(i).value);return isNaN(v)||v<0?0:v},W=function(n){return Math.round(n).toLocaleString()+'원'};
+  function out(p,l,v,s,rows){$(p+'L').textContent=l;$(p+'V').textContent=v;$(p+'S').textContent=s;var t=$(p+'T');t.innerHTML='';rows.forEach(function(r){var d=document.createElement('div');d.className='drow'+(r[2]?' total':'');var a=document.createElement('span'),b=document.createElement('span');a.className='k';b.className='v';a.textContent=r[0];b.textContent=r[1];d.appendChild(a);d.appendChild(b);t.appendChild(d)})}
+  function on(ids,f){ids.forEach(function(i){$(i).addEventListener('input',f);$(i).addEventListener('change',f)});f()}
+  function f(){var y=+$('fY').value,r=freeRate(y,$('fJ').value),a=N('fA'),rev=$('fD').value==='gross',g=rev?freeGross(a,r):a,x=freeTax(g,r),o=freeTax(g,r===2?3:2),p=(r*1.1).toFixed(1)+'%';
+    var rows=[['계약 금액 (떼기 전)',W(g)],['소득세 '+r+'%',W(x.it)],['지방소득세 '+(r/10).toFixed(1)+'%',W(x.lt)],['통장에 들어오는 돈',W(x.net),1]];
+    if(r===2)rows.push(['3.3%를 떼던 때보다',W(x.net-o.net)+' 더 받음']);
+    out('f',rev?'이 금액으로 계약하세요':'통장에 들어오는 돈',W(rev?g:x.net),'세금 '+p+' ('+W(x.sum)+')를 미리 뗍니다',rows)}
+  function h(){var r=freeRate(+$('fY').value,$('fJ').value),rev=N('gR'),x=freeYear(rev,Math.min(100,N('gE')),Math.max(1,N('gP')),r);
+    var rows=[['비용을 뺀 소득',W(x.inc)],['공제 후 세금을 매기는 금액',W(x.base)],['1년 세금 (지방소득세 포함)',W(x.tax)],['미리 뗀 세금 ('+(r*1.1).toFixed(1)+'%)',W(x.pre)]];
+    if(rev>=75e6)out('g','다시 확인하세요','이 방법을 쓸 수 없어요','올해 수입이 7,500만 원 이상이면 장부나 다른 비율로 계산합니다. 세무 상담을 받아 보세요.',[]);
+    else out('g',x.diff>0?'5월에 더 낼 돈':'5월에 돌려받을 돈','약 '+W(Math.abs(x.diff)),x.diff>0?'미리 떼 두지 않은 만큼 따로 모아 두세요':'신고해야 돌려받을 수 있습니다',rows)}
+  on(['fD','fA','fY','fJ'],function(){f();h()});on(['gR','gE','gP'],h)})();
+  </script>
 
   <article class="article">
     <h2>시급·월급·연봉 변환 공식</h2>
@@ -480,6 +503,7 @@ code,.hashrow .val {
     <h2>함께 쓰면 좋은 계산기</h2>
     <p>관련 해설: <a href="guide-job-offer.html">이직 제안 연봉 비교법: 400만 원 높은 연봉이 똑같은 월급인 이유</a></p>
 <div class="related">
+      <a href="guide-freelance-tax.html">프리랜서 세금 3.3%가 2.2%로, 5월에 더 내게 될까<span>수입별 5월 정산 비교</span></a>
       <a href="weekly-holiday-tool.html">주휴수당 계산기<span>주 15시간 기준과 월 환산 급여</span></a>
       <a href="salary-tool.html">연봉 실수령액 계산기<span>월급에서 4대보험·세금 제외</span></a>
       <a href="severance-tool.html">퇴직금 계산기<span>평균임금 기준 예상 퇴직금</span></a>

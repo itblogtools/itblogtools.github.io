@@ -312,9 +312,11 @@ code,.hashrow .val {
   <div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-life">돈·직장</a></div>
   <h1>퇴직금 계산기</h1>
   <p class="desc">입사일·마지막 근무일·최근 3개월 급여를 입력하면 평균임금 기준 예상 퇴직금을 계산해드려요. 상여금·연차수당과 통상임금 하한도 반영합니다.</p>
-  <p class="meta">최종 업데이트 2026-12-26 · 근로자퇴직급여 보장법·근로기준법 기준 · 작성/관리: 막막할땐 운영자</p>
+  <p class="meta">최종 업데이트 2026-12-31 · 근로자퇴직급여 보장법·근로기준법 기준 · 작성/관리: 막막할땐 운영자</p>
   <div class="baseline-note" data-baseline-year="2027" data-checked="2026년 12월" data-next-change="" data-next-note="" data-watch="1년 미만 근무자의 퇴직금과 퇴직연금 의무화 법안이 발의돼 있지만 아직 시행되지 않았습니다." style="margin:6px 0 10px;padding:10px 14px;border:1px solid #2b3440;border-left:4px solid #7d8590;border-radius:8px;background:#151b23;color:#7d8590;font-size:12px;line-height:1.7;"><div><span class="bn-dot" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#7d8590;margin-right:6px;vertical-align:middle;"></span><b class="bn-label" style="color:#e6edf3;">기준 확인 중…</b> <span style="color:#7d8590;">· 2027년 기준 · 최종 확인 2026년 12월</span></div><div class="bn-note" style="margin-top:4px;">근로기준법·근로자퇴직급여 보장법 기준입니다. 지급기한 14일, 지연이자 연 20%, 시효 3년 등 주요 기준을 확인했으며, 법령이 개정되면 계산 방식이 달라질 수 있어요.</div><div class="bn-extra" style="margin-top:4px;"></div></div>
 
+
+  <a class="jump" href="#leave">남은 연차를 돈으로 받으면 얼마인지도 계산할 수 있어요 ↓</a>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -375,6 +377,22 @@ code,.hashrow .val {
   <div class="disclaimer">
     ※ 이 결과는 법령상 평균임금 산정 방식을 단순화한 <b style="color:var(--text);">추정치</b>입니다. 회사의 임금 구성, 상여금·수당 산입 여부, 평균임금 산정 제외 기간 등에 따라 실제 금액은 달라질 수 있습니다. 정확한 금액은 고용노동부 퇴직금 계산기나 회사 인사팀, 공인노무사를 통해 확인하세요. 이 페이지는 법률 자문이 아닙니다.
   </div>
+
+  <style>.addon{margin:26px 0;scroll-margin-top:72px}.addon h2{margin:0;font-size:20px;line-height:1.4;color:#14213d}.addon .lead{margin:0;color:#4a5570;font-size:15px;line-height:1.7;word-break:keep-all}.addon label{font-size:14px;color:#33405e}.addon .hint{margin:0;font-size:13px;line-height:1.6;color:#5b6680;word-break:keep-all}.addon select,.addon input:not([type=checkbox]){width:100%;min-width:0;font-size:16px;padding:11px;box-sizing:border-box}.addon .fieldgrid{align-items:end}.addon .bigresult{padding:20px 14px}.addon .bigresult .lbl{font-size:14px}.addon .bigresult .val{font-size:clamp(23px,6.6vw,32px);line-height:1.35;word-break:keep-all}.addon .bigresult .sub2{font-size:14px;word-break:keep-all}.addon .drow{font-size:14px}.addon .drow .k,.addon .drow .v{word-break:keep-all}.addon table{width:100%!important;min-width:0!important;border-collapse:collapse;font-size:14px}.addon th,.addon td{white-space:normal!important;min-width:0!important;padding:9px 6px;border-bottom:1px solid #dde3f0;text-align:left;word-break:keep-all}.addon th{color:#5b6680;font-weight:600}.addon .btnline{justify-self:start;align-self:flex-start;padding:12px 18px;border-radius:9px;border:1px solid #2747e8;background:#2747e8;color:#fff;font:inherit;font-weight:700;cursor:pointer}.addon .inputrow{align-items:center}.addon .inputrow .unit{white-space:nowrap}.jump{display:inline-block;margin:4px 0 14px;font-weight:700;font-size:15px}</style>
+  <section class="panel addon" id="leave"><h2>남은 연차, 돈으로 받으면 얼마일까</h2><p class="lead">퇴사할 때 쓰지 못한 연차는 연차수당으로 받습니다. 위에 넣은 입사일과 마지막 근무일로 연차가 며칠 생겼는지도 함께 셉니다.</p><div><label for="vW">한 달 통상임금 (기본급 + 매달 정해진 수당)</label><div class="inputrow"><input type="number" inputmode="decimal" id="vW" data-amt="won" value="2800000" step="10000" min="0"><span class="unit">원</span></div></div><div class="fieldgrid"><div><label for="vH">일주일 근무시간 (주 5일)</label><div class="inputrow"><input type="number" inputmode="decimal" id="vH" value="40" step="1" min="0"><span class="unit">시간</span></div></div><div><label for="vN">쓰지 못한 연차</label><div class="inputrow"><input type="number" inputmode="decimal" id="vN" value="7" step="0.5" min="0"><span class="unit">일</span></div></div></div><div class="bigresult" aria-live="polite"><div class="lbl" id="vL"></div><div class="val" id="vV">-</div><div class="sub2" id="vS"></div></div><div class="detailtable" id="vT"></div><p class="hint">하루치는 “통상임금 ÷ 한 달 기준시간 × 하루 근무시간”으로 계산합니다. 주 40시간이면 209시간으로 나눕니다. 직원이 5명 미만인 곳이나 주 15시간 미만으로 일하기로 한 경우에는 법으로 정한 연차가 없습니다. 연차 개수는 결근 없이 입사일을 기준으로 셌고, 회사가 1월 1일을 기준으로 나눠 준다면 중간에는 다를 수 있습니다.</p><p class="hint"><a href="guide-resign-date.html">퇴사일 하루 차이로 달라지는 돈 →</a></p></section>
+  <script>
+function leaveDays(s,e){var add=function(y,m){var d=new Date(s.getFullYear()+y,s.getMonth()+m,1),l=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();d.setDate(Math.min(s.getDate(),l));return d},r=[],c=0,i;if(!(e>=s))return r;for(i=1;i<=11;i++)if(add(0,i)<=e)c++;if(c)r.push({k:'첫해, 한 달 개근할 때마다 1일',d:c,on:null});for(i=1;i<60;i++){var g=add(i,0);if(g>e)break;r.push({k:'일한 지 '+i+'년이 지난 날',d:Math.min(25,15+Math.floor((i-1)/2)),on:g})}return r}
+function leavePay(w,h,n){h=Math.min(40,h);var base=h>=40?209:h*1.2*365/84,hr=w/base;return {base:base,hr:hr,day:hr*h/5,sum:hr*h/5*n}}
+(function(){var $=function(i){return document.getElementById(i)},N=function(i){var v=parseFloat($(i).value);return isNaN(v)||v<0?0:v},W=function(n){return Math.round(n).toLocaleString()+'원'};
+  function out(p,l,v,s,rows){$(p+'L').textContent=l;$(p+'V').textContent=v;$(p+'S').textContent=s;var t=$(p+'T');t.innerHTML='';rows.forEach(function(r){var d=document.createElement('div');d.className='drow'+(r[2]?' total':'');var a=document.createElement('span'),b=document.createElement('span');a.className='k';b.className='v';a.textContent=r[0];b.textContent=r[1];d.appendChild(a);d.appendChild(b);t.appendChild(d)})}
+  function on(ids,f){ids.forEach(function(i){$(i).addEventListener('input',f);$(i).addEventListener('change',f)});f()}
+  var P=function(i){var v=$(i).value;return v?new Date(v+'T00:00:00'):null};
+  on(['vW','vH','vN','startInput','endInput'],function(){var h=N('vH'),s=P('startInput'),e=P('endInput');if(h<15){out('v','받을 연차수당','-','주 15시간 미만으로 일하기로 했다면 법으로 정한 연차가 없습니다',[]);return}
+    var x=leavePay(N('vW'),h,N('vN')),L=s&&e?leaveDays(s,e):[],rows=[['한 시간 통상임금',W(x.hr)],['연차 하루치',W(x.day),1]],t=0;L.forEach(function(q){t+=q.d});
+    L.slice(-3).forEach(function(q){rows.push([q.on?q.on.getFullYear()+'.'+(q.on.getMonth()+1)+'.'+q.on.getDate()+' '+q.k:q.k,q.d+'일'])});if(L.length)rows.push(['입사부터 퇴사까지 생긴 연차 모두',t+'일']);
+    out('v','받을 연차수당 (세금 떼기 전)',W(x.sum),'하루 '+W(x.day)+' × '+N('vN')+'일',rows)});
+  document.addEventListener('click',function(){setTimeout(function(){$('vN').dispatchEvent(new Event('input'))},50)})})();
+  </script>
 
   <article class="article">
 
@@ -468,6 +486,7 @@ code,.hashrow .val {
     <p>관련 해설: <a href="guide-resign-date.html">퇴사일 하루 차이로 달라지는 돈: 퇴직금·연차·보험료</a></p>
 <p>관련 해설: <a href="guide-severance-irp.html">퇴직금 세금, 근속 한 달 차이와 IRP 수령으로 얼마나 줄어들까</a></p>
 <div class="related">
+      <a href="guide-resign-date.html">퇴사일 하루 차이로 달라지는 돈<span>퇴직금·연차·보험료 비교</span></a>
       <a href="retirement-tax-tool.html">퇴직소득세 계산기<span>받은 퇴직금에서 세금 빼고 실수령액 확인</span></a>
       <a href="unemployment-tool.html">실업급여 모의계산기<span>퇴사 후 받을 수 있는 구직급여 예상액</span></a>
       <a href="weekly-holiday-tool.html">주휴수당 계산기<span>시급·주 근무시간별 주휴수당</span></a>

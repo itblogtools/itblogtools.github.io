@@ -332,7 +332,9 @@ code,.hashrow .val {
   <div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-house">부동산</a></div>
   <h1>평당가 비교 계산기</h1>
   <p class="desc">여러 매물의 면적과 가격을 입력하면 평당가와 ㎡당가를 계산해 저렴한 순으로 비교해드려요. 면적 기준(공급·전용)과 전용률도 반영합니다.</p>
-  <p class="meta">최종 업데이트 2026-10-22 · 1평 = 약 3.3058㎡ · 작성/관리: 막막할땐 운영자</p>
+  <p class="meta">최종 업데이트 2026-12-31 · 1평 = 약 3.3058㎡ · 작성/관리: 막막할땐 운영자</p>
+
+  <a class="jump" href="#rent">전세와 월세 중 어느 쪽이 덜 드는지도 비교할 수 있어요 ↓</a>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -359,6 +361,19 @@ code,.hashrow .val {
   <div class="disclaimer">
     ※ 입력한 면적과 가격을 단순 나눈 값입니다. 매물마다 면적 기준(전용·공급·계약)이 다를 수 있고, 층·향·연식·옵션·거래 조건은 반영하지 않습니다. 실제 거래 전에는 등기부등본·건축물대장과 실거래가를 확인하세요. 부동산 투자 자문이 아닙니다.
   </div>
+
+  <style>.addon{margin:26px 0;scroll-margin-top:72px}.addon h2{margin:0;font-size:20px;line-height:1.4;color:#14213d}.addon .lead{margin:0;color:#4a5570;font-size:15px;line-height:1.7;word-break:keep-all}.addon label{font-size:14px;color:#33405e}.addon .hint{margin:0;font-size:13px;line-height:1.6;color:#5b6680;word-break:keep-all}.addon select,.addon input:not([type=checkbox]){width:100%;min-width:0;font-size:16px;padding:11px;box-sizing:border-box}.addon .fieldgrid{align-items:end}.addon .bigresult{padding:20px 14px}.addon .bigresult .lbl{font-size:14px}.addon .bigresult .val{font-size:clamp(23px,6.6vw,32px);line-height:1.35;word-break:keep-all}.addon .bigresult .sub2{font-size:14px;word-break:keep-all}.addon .drow{font-size:14px}.addon .drow .k,.addon .drow .v{word-break:keep-all}.addon table{width:100%!important;min-width:0!important;border-collapse:collapse;font-size:14px}.addon th,.addon td{white-space:normal!important;min-width:0!important;padding:9px 6px;border-bottom:1px solid #dde3f0;text-align:left;word-break:keep-all}.addon th{color:#5b6680;font-weight:600}.addon .btnline{justify-self:start;align-self:flex-start;padding:12px 18px;border-radius:9px;border:1px solid #2747e8;background:#2747e8;color:#fff;font:inherit;font-weight:700;cursor:pointer}.addon .inputrow{align-items:center}.addon .inputrow .unit{white-space:nowrap}.jump{display:inline-block;margin:4px 0 14px;font-weight:700;font-size:15px}</style>
+  <section class="panel addon" id="rent"><h2>전세와 월세, 한 달에 드는 돈 비교</h2><p class="lead">전세는 목돈이 묶이고 대출 이자가 나갑니다. 월세는 매달 나가지만 목돈이 덜 듭니다. 둘을 한 달 비용으로 바꿔 비교합니다.</p><div class="fieldgrid"><div><label for="jD">전세 보증금</label><div class="inputrow"><input type="number" inputmode="decimal" id="jD" data-amt="won" value="200000000" step="10000000" min="0"><span class="unit">원</span></div></div><div><label for="jL">그중 전세대출</label><div class="inputrow"><input type="number" inputmode="decimal" id="jL" data-amt="won" value="100000000" step="10000000" min="0"><span class="unit">원</span></div></div></div><div class="fieldgrid"><div><label for="rD">월세 보증금</label><div class="inputrow"><input type="number" inputmode="decimal" id="rD" data-amt="won" value="20000000" step="1000000" min="0"><span class="unit">원</span></div></div><div><label for="rM">월세</label><div class="inputrow"><input type="number" inputmode="decimal" id="rM" data-amt="won" value="750000" step="10000" min="0"><span class="unit">원</span></div></div></div><div class="fieldgrid"><div><label for="jI">전세대출 금리 (연)</label><div class="inputrow"><input type="number" inputmode="decimal" id="jI" value="4" step="0.1" min="0"><span class="unit">%</span></div></div><div><label for="jS">내 돈을 예금하면 받는 이자 (연, 세금 뺀 뒤)</label><div class="inputrow"><input type="number" inputmode="decimal" id="jS" value="2.5" step="0.1" min="0"><span class="unit">%</span></div></div></div><div><label for="rC">월세 세액공제</label><select id="rC"><option value="0">받지 않음</option><option value="15">15% (총급여 5,500만 원 초과~8,000만 원 이하)</option><option value="17">17% (총급여 5,500만 원 이하)</option></select></div><div class="bigresult" aria-live="polite"><div class="lbl" id="joL"></div><div class="val" id="joV">-</div><div class="sub2" id="joS"></div></div><div class="detailtable" id="joT"></div><p class="hint">대출은 갚지 않고 이자만 내는 것으로 봅니다. 관리비, 이사비, 중개수수료, 보증보험료는 넣지 않았으니 두 집이 다르면 따로 더해 보세요. 월세 세액공제는 2027년부터 1년 월세 1,400만 원까지로 계산하며, 낸 세금보다 많이 돌려받을 수는 없습니다.</p><h2>보증금을 월세로 바꿀 때 상한</h2><p class="lead">계약 중이거나 갱신하면서 보증금 일부를 월세로 돌릴 때는 법에서 정한 비율을 넘을 수 없습니다.</p><div class="fieldgrid"><div><label for="cA">월세로 바꿀 보증금</label><div class="inputrow"><input type="number" inputmode="decimal" id="cA" data-amt="won" value="100000000" step="10000000" min="0"><span class="unit">원</span></div></div><div><label for="cB">한국은행 기준금리 (연)</label><div class="inputrow"><input type="number" inputmode="decimal" id="cB" value="3.25" step="0.25" min="0"><span class="unit">%</span></div></div></div><div class="bigresult" aria-live="polite"><div class="lbl" id="cL"></div><div class="val" id="cV">-</div><div class="sub2" id="cS"></div></div><div class="detailtable" id="cT"></div><p class="hint">상한은 연 10%와 “기준금리 + 2%” 가운데 낮은 쪽입니다. 기준금리는 2026년 11월 26일에 정해진 3.25%를 넣어 두었습니다. 새로 맺는 계약의 월세까지 정하는 기준은 아닙니다.</p><p class="hint"><a href="guide-jeonse-wolse.html">보증금 1억 원을 월세로 바꾸면 얼마가 적당할까 →</a></p></section>
+  <script>
+function rentCmp(o){var L=Math.min(o.loan,o.jd),own=o.jd-L,j=(L*o.i+own*o.s)/1200,rl=Math.max(0,o.rd-own),ro=o.rd-rl,dep=(rl*o.i+ro*o.s)/1200,cr=Math.min(o.rm*12,14e6)*o.c/1200;return {li:L*o.i/1200,lo:own*o.s/1200,j:j,dep:dep,rl:rl,cr:cr,r:o.rm+dep-cr,even:j-dep}}
+function rentCap(a,b){var r=Math.min(10,b+2);return {rate:r,m:a*r/1200}}
+(function(){var $=function(i){return document.getElementById(i)},N=function(i){var v=parseFloat($(i).value);return isNaN(v)||v<0?0:v},W=function(n){return Math.round(n).toLocaleString()+'원'};
+  function out(p,l,v,s,rows){$(p+'L').textContent=l;$(p+'V').textContent=v;$(p+'S').textContent=s;var t=$(p+'T');t.innerHTML='';rows.forEach(function(r){var d=document.createElement('div');d.className='drow'+(r[2]?' total':'');var a=document.createElement('span'),b=document.createElement('span');a.className='k';b.className='v';a.textContent=r[0];b.textContent=r[1];d.appendChild(a);d.appendChild(b);t.appendChild(d)})}
+  function on(ids,f){ids.forEach(function(i){$(i).addEventListener('input',f);$(i).addEventListener('change',f)});f()}
+  on(['jD','jL','rD','rM','jI','jS','rC'],function(){var x=rentCmp({jd:N('jD'),loan:N('jL'),rd:N('rD'),rm:N('rM'),i:N('jI'),s:N('jS'),c:+$('rC').value}),d=x.r-x.j;
+    out('jo',Math.abs(d)<1000?'한 달 비용이 거의 같습니다':d>0?'전세가 한 달에 덜 듭니다':'월세가 한 달에 덜 듭니다','약 '+W(Math.abs(d)),'1년이면 약 '+W(Math.abs(d)*12)+' 차이',[['전세: 대출 이자',W(x.li)],['전세: 묶인 내 돈의 이자',W(x.lo)],['전세 한 달 비용',W(x.j),1],['월세',W(N('rM'))],[x.rl>0?'월세 보증금의 이자 (부족한 '+W(x.rl)+' 대출 포함)':'월세 보증금의 이자',W(x.dep)],['세액공제 한 달치',x.cr?'-'+W(x.cr):'없음'],['월세 한 달 비용',W(x.r),1]])});
+  on(['cA','cB'],function(){var x=rentCap(N('cA'),N('cB'));out('c','월세 상한','한 달 '+W(Math.floor(x.m)),'연 '+x.rate.toFixed(2)+'%로 계산',[])})})();
+  </script>
 
   <article class="article">
     <h2>평당가 계산 방법</h2>
@@ -410,6 +425,7 @@ code,.hashrow .val {
     <h2>함께 쓰면 좋은 계산기</h2>
     <p>관련 해설: <a href="guide-home-cost.html">집 살 때 매매가 말고 더 필요한 돈: 6억·7억 5천·9억 비교</a></p>
 <div class="related">
+      <a href="guide-jeonse-wolse.html">보증금 1억 원을 월세로 바꾸면 얼마가 적당할까<span>전환 상한과 한 달 비용 비교</span></a>
       <a href="broker-fee-tool.html">중개수수료 계산기<span>부동산 거래 시 중개보수</span></a>
       <a href="loan-tool.html">대출이자 및 상환금 계산기<span>상환 방식별 월 상환액</span></a>
       <a href="inheritance-tax-tool.html">상속·증여세 계산기<span>부동산 상속·증여 세금</span></a>

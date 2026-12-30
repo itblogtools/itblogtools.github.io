@@ -325,7 +325,9 @@ code,.hashrow .val {
   <div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-life">돈·직장</a></div>
   <h1>대출이자 및 상환금 계산기</h1>
   <p class="desc">대출원금·금리·기간을 입력하면 세 가지 상환 방식의 월 상환액과 총 이자를 한눈에 비교해드려요. 거치기간, 금리 상승 영향, 중도상환수수료도 계산합니다.</p>
-  <p class="meta">최종 업데이트 2026-10-22 · 단순 이자 계산 기준 · 작성/관리: 막막할땐 운영자</p>
+  <p class="meta">최종 업데이트 2026-12-31 · 단순 이자 계산 기준 · 작성/관리: 막막할땐 운영자</p>
+
+  <a class="jump" href="#switch">대출을 갈아타면 이득인지도 계산할 수 있어요 ↓</a>
 
   <details class="guide">
     <summary>📖 사용법 보기 <span class="arrow">▸</span></summary>
@@ -388,6 +390,18 @@ code,.hashrow .val {
     ※ 고정금리, 매월 말 이자 정산을 가정한 단순 <b style="color:var(--text);">추정치</b>입니다. 실제 대출은 일 단위 이자 계산, 변동·혼합금리, 우대금리 조건, 거치기간 처리, 인지세·근저당설정비 등 부대비용에 따라 달라질 수 있습니다. 정확한 상환 계획은 금융기관 상담으로 확인하세요. 금융 자문이 아닙니다.
   </div>
 
+  <style>.addon{margin:26px 0;scroll-margin-top:72px}.addon h2{margin:0;font-size:20px;line-height:1.4;color:#14213d}.addon .lead{margin:0;color:#4a5570;font-size:15px;line-height:1.7;word-break:keep-all}.addon label{font-size:14px;color:#33405e}.addon .hint{margin:0;font-size:13px;line-height:1.6;color:#5b6680;word-break:keep-all}.addon select,.addon input:not([type=checkbox]){width:100%;min-width:0;font-size:16px;padding:11px;box-sizing:border-box}.addon .fieldgrid{align-items:end}.addon .bigresult{padding:20px 14px}.addon .bigresult .lbl{font-size:14px}.addon .bigresult .val{font-size:clamp(23px,6.6vw,32px);line-height:1.35;word-break:keep-all}.addon .bigresult .sub2{font-size:14px;word-break:keep-all}.addon .drow{font-size:14px}.addon .drow .k,.addon .drow .v{word-break:keep-all}.addon table{width:100%!important;min-width:0!important;border-collapse:collapse;font-size:14px}.addon th,.addon td{white-space:normal!important;min-width:0!important;padding:9px 6px;border-bottom:1px solid #dde3f0;text-align:left;word-break:keep-all}.addon th{color:#5b6680;font-weight:600}.addon .btnline{justify-self:start;align-self:flex-start;padding:12px 18px;border-radius:9px;border:1px solid #2747e8;background:#2747e8;color:#fff;font:inherit;font-weight:700;cursor:pointer}.addon .inputrow{align-items:center}.addon .inputrow .unit{white-space:nowrap}.jump{display:inline-block;margin:4px 0 14px;font-weight:700;font-size:15px}</style>
+  <section class="panel addon" id="switch"><h2>대출을 갈아타면 이득일까</h2><p class="lead">금리가 낮은 대출로 옮길 때 아끼는 이자에서 중도상환수수료와 새 대출 비용을 뺍니다. 언제부터 이득인지도 보여 줍니다.</p><div><label for="sB">지금 남은 원금</label><div class="inputrow"><input type="number" inputmode="decimal" id="sB" data-amt="won" value="200000000" step="1000000" min="0"><span class="unit">원</span></div></div><div class="fieldgrid"><div><label for="sO">지금 금리 (연)</label><div class="inputrow"><input type="number" inputmode="decimal" id="sO" value="5.2" step="0.1" min="0"><span class="unit">%</span></div></div><div><label for="sN">새 대출 금리 (연)</label><div class="inputrow"><input type="number" inputmode="decimal" id="sN" value="4.4" step="0.1" min="0"><span class="unit">%</span></div></div></div><div class="fieldgrid"><div><label for="sM">남은 기간</label><div class="inputrow"><input type="number" inputmode="decimal" id="sM" value="300" step="1" min="0"><span class="unit">개월</span></div></div><div><label for="sX">새 대출 기간</label><div class="inputrow"><input type="number" inputmode="decimal" id="sX" value="300" step="1" min="0"><span class="unit">개월</span></div></div></div><div class="fieldgrid"><div><label for="sF">중도상환수수료율 (약정서)</label><div class="inputrow"><input type="number" inputmode="decimal" id="sF" value="0.6" step="0.1" min="0"><span class="unit">%</span></div></div><div><label for="sG">수수료가 없어질 때까지</label><div class="inputrow"><input type="number" inputmode="decimal" id="sG" value="18" step="1" min="0"><span class="unit">개월</span></div></div></div><div><label for="sC">새 대출 비용 (인지세 등)</label><div class="inputrow"><input type="number" inputmode="decimal" id="sC" data-amt="won" value="75000" step="1000" min="0"><span class="unit">원</span></div></div><div class="bigresult" aria-live="polite"><div class="lbl" id="sL"></div><div class="val" id="sV">-</div><div class="sub2" id="sS"></div></div><div class="detailtable" id="sT"></div><p class="hint">두 대출 모두 매달 같은 금액을 갚는 방식이고 금리가 끝까지 같다고 봅니다. 수수료는 “남은 원금 × 수수료율 × 남은 개월 ÷ 36”으로 계산했습니다. 변동금리라면 금리가 바뀔 수 있고, 새 기간을 늘리면 매달 내는 돈은 줄어도 이자를 더 낼 수 있습니다.</p><p class="hint"><a href="guide-loan-switch.html">대출 갈아타기, 금리 차이가 얼마면 옮길 만할까 →</a></p></section>
+  <script>
+function loanSwitch(o){var a=loanSchedule(o.bal,o.r0,o.m0,'equal-payment',0),b=loanSchedule(o.bal,o.r1,o.m1,'equal-payment',0),fee=o.bal*o.fee/100*Math.min(36,o.left)/36,cost=fee+o.etc,acc=0,k=0,n=Math.max(o.m0,o.m1);for(var i=0;i<n;i++){acc+=(a.sched[i]?a.sched[i].interest:0)-(b.sched[i]?b.sched[i].interest:0);if(!k&&acc>=cost)k=i+1}return {fee:fee,cost:cost,p0:a.first,p1:b.first,int0:a.totalInt,int1:b.totalInt,net:a.totalInt-b.totalInt-cost,k:k}}
+document.addEventListener('DOMContentLoaded',function(){var $=function(i){return document.getElementById(i)},N=function(i){var v=parseFloat($(i).value);return isNaN(v)||v<0?0:v},W=function(n){return Math.round(n).toLocaleString()+'원'};
+  function out(p,l,v,s,rows){$(p+'L').textContent=l;$(p+'V').textContent=v;$(p+'S').textContent=s;var t=$(p+'T');t.innerHTML='';rows.forEach(function(r){var d=document.createElement('div');d.className='drow'+(r[2]?' total':'');var a=document.createElement('span'),b=document.createElement('span');a.className='k';b.className='v';a.textContent=r[0];b.textContent=r[1];d.appendChild(a);d.appendChild(b);t.appendChild(d)})}
+  function on(ids,f){ids.forEach(function(i){$(i).addEventListener('input',f);$(i).addEventListener('change',f)});f()}
+  on(['sB','sO','sN','sM','sX','sF','sG','sC'],function(){var B=N('sB'),m0=Math.round(N('sM')),m1=Math.round(N('sX'));if(!B||!m0||!m1||m0>600||m1>600||N('sO')>50||N('sN')>50){out('s','끝까지 갚을 때','-','남은 원금, 금리(50% 이하), 기간(1~600개월)을 확인해 주세요',[]);return}
+    var x=loanSwitch({bal:B,r0:N('sO'),r1:N('sN'),m0:m0,m1:m1,fee:N('sF'),left:N('sG'),etc:N('sC')}),g=x.net>0,y=function(k){return (k>=12?Math.floor(k/12)+'년 ':'')+(k%12?k%12+'개월':'')};
+    out('s',g?'끝까지 갚으면 아끼는 돈':'갈아타면 더 내는 돈','약 '+W(Math.abs(x.net)),g?(x.k?(x.k<12?'':y(x.k).trim()+', ')+x.k+'개월째부터 들인 비용을 되찾습니다':''):'지금 조건으로는 옮기지 않는 편이 낫습니다',[['중도상환수수료',W(x.fee)],['옮기는 데 드는 돈',W(x.cost),1],['지금 매달 갚는 돈',W(x.p0)],['옮긴 뒤 매달 갚는 돈',W(x.p1)],['매달 차이',W(Math.abs(x.p0-x.p1))+(x.p1<=x.p0?' 줄어듦':' 늘어남')],['남은 이자: 지금 대출',W(x.int0)],['남은 이자: 새 대출',W(x.int1)]])})});
+  </script>
+
   <article class="article">
     <h2>상환 방식 3가지, 어떻게 다른가</h2>
     <div class="formula">원리금균등: 매월 상환액 = 원금 × r × (1+r)ⁿ ÷ [(1+r)ⁿ − 1]   (r = 연이자율÷12, n = 개월 수)<br>원금균등: 매월 원금 = 대출원금 ÷ n, 이자 = 남은 원금 × r (첫 달이 가장 큼)<br>만기일시: 매월 이자 = 원금 × r, 만기에 원금 전액 상환</div>
@@ -448,6 +462,7 @@ code,.hashrow .val {
     <h2>함께 쓰면 좋은 계산기</h2>
     <p>관련 해설: <a href="guide-loan-term.html">대출 기간 20년과 30년, 이자를 줄이면서 부담도 낮추는 방법</a></p>
 <div class="related">
+      <a href="guide-loan-switch.html">대출 갈아타기, 금리 차이가 얼마면 옮길 만할까<span>수수료를 빼고 이득이 되는 때</span></a>
       <a href="salary-tool.html">연봉 실수령액 계산기<span>월 실수령액과 상환 여력 확인</span></a>
       <a href="broker-fee-tool.html">중개수수료 계산기<span>부동산 거래 시 중개보수</span></a>
       <a href="cartax-tool.html">자동차 취득세 계산기<span>자동차 구입 시 세금</span></a>
