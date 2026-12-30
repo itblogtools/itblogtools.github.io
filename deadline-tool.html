@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>계약 만료일 관리 – 해지 통보 기한 계산하고 달력에 저장</title>
+<meta name="description" content="전월세, 자동차보험, 정기검사, 구독, 무료체험의 만료일을 넣으면 언제까지 알리거나 해지해야 하는지 계산하고, 휴대폰 달력에 알림으로 저장합니다.">
+<link rel="canonical" href="https://itblogtools.github.io/deadline-tool.html">
+<meta property="og:title" content="계약 만료일 관리 – 해지 통보 기한 계산하고 달력에 저장">
+<meta property="og:description" content="전월세, 자동차보험, 정기검사, 구독, 무료체험의 만료일을 넣으면 언제까지 알리거나 해지해야 하는지 계산하고, 휴대폰 달력에 알림으로 저장합니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/deadline-tool.html">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}
+body{min-height:100vh}
+a{color:var(--accent)}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sitenav-inner{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.brand{color:var(--accent);font-weight:800;text-decoration:none}
+.navlinks{display:flex;gap:14px}.navlinks a{font-size:13px;color:var(--sub);text-decoration:none}
+.wrap{width:min(100%,820px);margin:0 auto;padding:18px 16px 42px;display:flex;flex-direction:column;gap:14px}
+.titlebar{font:12px ui-monospace,monospace;color:var(--sub)}.titlebar span{color:var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0;color:var(--text);letter-spacing:-.03em}
+.desc{margin:0;color:var(--sub);font-size:15px;line-height:1.75}
+.meta{font-size:12px;color:var(--sub);margin:0}
+.panel,.guide,.info,.faqitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.lbl{display:block;color:var(--sub);font-size:13px;font-weight:650;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid #3b4654;border-radius:9px;padding:12px;font:inherit;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+textarea{min-height:140px;resize:vertical}
+button,.btn{border:1px solid var(--accent);background:var(--accent);color:var(--dark);border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bigresult{border:1px solid var(--accent);border-radius:12px;padding:18px;text-align:center;background:#0c1b14}
+.bigresult .k{color:var(--sub);font-size:13px}.bigresult .v{font-size:clamp(25px,5vw,36px);font-weight:850;color:var(--accent);overflow-wrap:anywhere}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resultcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.resultcard .k{font-size:12px;color:var(--sub)}.resultcard .v{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.note,.disclaimer{font-size:13px;line-height:1.8;color:var(--sub)}
+.guide summary{cursor:pointer;color:var(--accent);font-weight:800}
+.guide ol,.guide ul,.article ol,.article ul{padding-left:22px}
+.guide li,.article li{margin:6px 0;line-height:1.8}
+.article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
+.article p{color:var(--text);line-height:1.9;margin:8px 0}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
+.progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task label{margin:0;color:var(--text);font-size:14px;font-weight:500}.task small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 4px;text-align:center;color:var(--sub);font-size:12px}
+footer a{color:var(--sub);margin:0 6px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.panel,.guide,.info{padding:15px}.fieldgrid,.resultgrid{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:12px}button{width:auto;min-height:46px}.actions button{flex:1 1 130px}}
+</style>
+<style id="ittools-char-counter-unified">
+
+:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#dde3f0!important;--text:#14213d!important;--sub:#5b6680!important;--accent:#2747e8!important;--accent-dim:#e9edff!important;--bad:#d9485f!important;--amber:#9a6a00!important;--dark:#fff!important;color-scheme:light}
+html,body{background:#f6f8fc!important;color:#14213d!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+body{min-height:100vh}
+.sitenav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)}
+.sitenav-inner{max-width:1100px!important}.sitenav .brand{color:#2747e8!important}.sitenav .navlinks a{color:#5b6680!important}
+.sitenav .navlinks a:hover,.back:hover,footer a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important}
+.titlebar,.meta,.desc,.updated{color:#5b6680!important}.titlebar .prompt{color:#2747e8!important}
+h1,h2,h3,h4,strong,b{color:#14213d}h2,.infosection h2{color:#2747e8!important}
+.guide,.panel,.startscreen,.endscreen,.qcard,.faqitem,.flashcard,.hud,.targetbox,.resultbox,.box,.card,.section-card,.tool-card,.content-card,.info-card,.stat-card,.output-card{background:#fff!important;color:#14213d!important;border-color:#dde3f0!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(20,33,61,.045)}
+.guide summary,.guide summary b{color:#2747e8!important}.guide .step,.guide .tip,.faqitem .a,.sub{color:#5b6680!important}
+.guide .step .num{background:#e9edff!important;color:#2747e8!important}
+label,.catlabel,.progresslabel,.hud .stat{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+button,.btn,button.primary,.primary,.action-btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:700;box-shadow:none}
+button:hover,.btn:hover,button.primary:hover,.primary:hover,.action-btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.chip,.setbtn,.tab{background:#fff!important;color:#5b6680!important;border:1px solid #dde3f0!important;border-radius:999px!important}
+.chip.active,.setbtn.active,.tab.active{background:#e9edff!important;color:#2747e8!important;border-color:#2747e8!important}
+.progresswrap{background:#e9edff!important;border-color:#dde3f0!important}.progressfill{background:#2747e8!important}
+.hud .val,.result,.result-value{color:#2747e8!important}
+table{border-color:#dde3f0!important}th{background:#f0f3fa!important;color:#34415f!important}
+td,th{border-color:#dde3f0!important;color:#34415f}.faqitem .q{color:#2747e8!important}
+.back{color:#5b6680!important}footer{color:#5b6680!important;border-color:#dde3f0!important}
+@media(max-width:600px){.wrap{padding:14px!important}.panel,.guide,.box{padding:16px!important}h1{font-size:21px!important;line-height:1.35}}
+
+
+
+/* 가독성 개선 v3 — 카테고리별 포인트 색상 */
+:root {
+  --read-accent:#1769AA;
+  --read-soft:#EAF3FC;
+  --read-border:#C9DDF4;
+}
+html { scroll-behavior:smooth; }
+body { line-height:1.68 !important; }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.025em; }
+p,li,label,.desc,.meta,.disclaimer,.infosection p,.infosection li {
+  line-height:1.72;
+}
+.desc,.meta,.disclaimer,.titlebar,.prompt,.infosection .muted {
+  color:#46536B !important;
+}
+.sitenav .brand,.sitenav .navlinks a:hover,.back,
+.guide summary,.infosection h2,.article h2 {
+  color:var(--read-accent) !important;
+}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,
+.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,.qcard,
+.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a {
+  border-color:var(--read-border) !important;
+}
+.guide summary,.infosection h2,.article h2 {
+  border-left:4px solid var(--read-accent);
+  padding-left:10px;
+}
+.guide .step .num,.principle .badge,.tab:not(.active) {
+  background:var(--read-soft) !important;
+  color:var(--read-accent) !important;
+  border-color:var(--read-border) !important;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,
+.actionrow button.submit {
+  background:var(--read-accent) !important;
+  border-color:var(--read-accent) !important;
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover {
+  filter:brightness(.94);
+}
+.bigresult,.resultcard.main,.drow.total {
+  background:var(--read-soft) !important;
+  border-color:var(--read-border) !important;
+}
+.bigresult .val,.resultcard.main .v,.drow.total .v {
+  color:var(--read-accent) !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input {
+  border-color:#AAB6C8 !important;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid color-mix(in srgb,var(--read-accent) 18%,transparent) !important;
+  border-color:var(--read-accent) !important;
+}
+th { background:var(--read-soft) !important; }
+code,.hashrow .val {
+  background:var(--read-soft) !important;
+  color:#26354D !important;
+}
+@media(max-width:600px) {
+  .wrap { padding-left:14px !important; padding-right:14px !important; }
+  p,li,.desc,.meta,.disclaimer { overflow-wrap:anywhere; }
+}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+
+
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+
+
+/* IT 도구모음 공통 레이아웃 — char-counter.html 기준 */
+html,body{background:#f6f8fc!important;color:#14213d!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+.sitenav{width:100%!important;position:sticky!important;top:0!important;z-index:50!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)!important}
+.sitenav-inner{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+.sitenav .brand{color:#2747e8!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+.sitenav .navlinks{display:flex!important;gap:14px!important;white-space:nowrap!important}
+.sitenav .navlinks a{color:#5b6680!important;font-size:12px!important;text-decoration:none!important;padding:4px 2px!important}
+.sitenav .navlinks a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:18px 16px 30px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+.titlebar{color:#5b6680!important;font-family:'JetBrains Mono','Courier New',monospace!important;font-size:12px!important}
+.titlebar span{color:#2747e8!important}
+h1{color:#14213d!important;font-size:22px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.03em!important;margin:2px 0 4px!important}
+.desc{color:#46536b!important;font-size:14px!important;line-height:1.75!important;margin:0 0 4px!important}
+.meta{color:#5b6680!important;font-size:12px!important;line-height:1.65!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula,.task,.note{box-shadow:0 5px 18px rgba(20,33,61,.045)!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula{border-radius:14px!important}
+.guide,.panel,.info,.faqitem{background:#fff!important;border:1px solid #dde3f0!important;color:#14213d!important}
+.guide summary{color:#2747e8!important;font-weight:750!important}
+.guide li,.guide ol,.guide ul{color:#34415f!important;line-height:1.8!important}
+label,.lbl{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+button,.btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:750!important;box-shadow:none!important}
+button:hover,.btn:hover{filter:brightness(.96)!important}
+button.secondary{background:#fff!important;color:#5b6680!important;border:1px solid #cfd7e8!important}
+.resultcard{background:#fff!important;border-color:#dde3f0!important;color:#14213d!important}
+.resultcard .k,.bigresult .k{color:#5b6680!important}
+.resultcard .v{color:#14213d!important}
+.bigresult{background:#eaf0ff!important;border:1px solid #cbd6ff!important}
+.bigresult .v{color:#2747e8!important}
+.progress{background:#e9edff!important}
+.progress>i{background:#2747e8!important}
+.note{color:#46536b!important;background:#f0f5ff!important;border:1px solid #d7e2f5!important;border-radius:10px!important;padding:11px 14px!important}
+.disclaimer{color:#63330d!important;background:#fff4e8!important;border:1px solid #f0c99f!important;border-left:5px solid #c66a18!important;border-radius:12px!important;padding:14px 16px!important;line-height:1.75!important}
+.article{color:#26364d!important}
+.article h2{color:#142b4a!important;background:#eaf3fc!important;border-left:5px solid #1769aa!important;border-radius:0 10px 10px 0!important;padding:10px 13px!important;border-bottom:0!important;font-size:clamp(18px,2.1vw,21px)!important;font-weight:850!important;line-height:1.45!important;margin:30px 0 12px!important}
+.article h3{color:#1769aa!important;font-size:16px!important}
+.article p,.article li{color:#26364d!important;font-size:15.5px!important;line-height:1.85!important}
+.article a{color:#075fa8!important}
+.faqitem .q{color:#2747e8!important}.faqitem .a{color:#5b6680!important}
+footer{width:100%!important;max-width:900px!important;margin:12px auto 0!important;padding:18px 16px 34px!important;border-top:1px dashed #dde3f0!important;text-align:center!important;color:#5b6680!important;font-size:13px!important;line-height:1.9!important;background:transparent!important}
+footer a{color:#5b6680!important;margin:0 8px!important}
+@media(max-width:760px){.wrap{width:100%!important;padding:14px 14px 26px!important}.sitenav-inner{flex-wrap:wrap!important;gap:8px!important}.sitenav .navlinks{flex-wrap:wrap!important;gap:6px 10px!important;white-space:normal!important}.sitenav .navlinks a{font-size:13px!important;line-height:1.5!important}.panel,.guide,.info{padding:16px!important}.fieldgrid,.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}.actions button{flex:1 1 130px!important}}
+@media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
+
+</style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
+</head><body>
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html" class="brand">$ IT 도구모음</a>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
+  </div>
+</nav>
+<main class="wrap">
+<style>.article th,.article td{word-break:keep-all}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.btns button,.btns .lb{padding:11px 14px;min-height:44px}.sub2{background:#fff!important;color:var(--accent)!important;border:1px solid var(--accent)!important}.panel h2{margin:0 0 10px;font-size:17px}.panel [hidden]{display:none!important}.msg{min-height:1.6em;font-weight:700;margin:8px 0}.ck{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.ck input{width:auto;margin-top:5px;flex:none}.panel textarea{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px;min-height:70px}.small{font-size:14px;color:#5b6680;margin:6px 0}.it{padding:14px;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;margin:10px 0}.it.soon{border-left-color:#c2410c}.it.past{border-left-color:#8a94a8;background:#f4f6fa}.it.done{opacity:.6}.it .d{font-size:18px;font-weight:800}.it .l{float:right;font-weight:800;color:var(--accent)}.it.soon .l{color:#b03a06}.it p{margin:6px 0;line-height:1.7}.it .btns{margin:8px 0 0}.it button{padding:7px 11px;min-height:40px;font-size:14px}.lb input{display:none}.lb{display:inline-block;border-radius:10px;font-weight:700;cursor:pointer}@media print{.titlebar,.site-top,header,footer,.article,.guide,.btns,.noprint{display:none!important}}</style>
+<div class="titlebar"><span>$</span> tool / deadline-tool.html</div>
+<h1>계약 만료일 관리</h1><p class="desc">만료일만 넣으면 실제로 움직여야 하는 날을 알려 드립니다. 달력에 저장하면 그날 휴대폰이 알려 줍니다.</p>
+<p class="meta">무료 웹 도구 · 회원가입 불필요 · 입력값은 브라우저에서 처리 · 최종 업데이트 2026-12-30</p>
+<details class="guide"><summary>사용 방법 보기</summary><ol><li>계약 종류를 고르고 계약서에 적힌 만료일을 넣습니다.</li><li>해야 할 날짜와 할 일이 가까운 순서로 나타납니다.</li><li>“달력에 저장”을 눌러 받은 파일을 열면 휴대폰 달력에 들어갑니다.</li><li>끝난 일은 완료로 표시하고, 매년 돌아오는 계약은 “1년 뒤로”를 누릅니다.</li></ol><p class="note">목록은 이 기기의 이 브라우저에만 저장됩니다. 달력에 넣은 일정은 목록을 지워도 남습니다.</p></details>
+<section class="panel"><div class="fieldgrid"><div><label for="ty">어떤 계약인가요?</label><select id="ty"><option value="lease">전세·월세 (세입자)</option><option value="shop">상가 임대차 (계속하고 싶을 때)</option><option value="carins">자동차보험</option><option value="inspect">자동차 정기검사</option><option value="license">운전면허 갱신</option><option value="passport">여권</option><option value="trial">무료체험·첫 달 할인</option><option value="sub">1년 단위 구독·회원권</option><option value="phone">휴대폰·인터넷 약정</option><option value="bank">예금·적금</option><option value="work">기간이 정해진 근로계약</option><option value="etc">기타</option></select></div><div><label for="nm">이름</label><input id="nm" type="text" maxlength="30" placeholder="예: 우리 집 전세"></div><div><label for="end" id="endL">만료일</label><input id="end" type="date"></div><div id="bfW" hidden><label for="bf">며칠 전에 알릴까요?</label><input id="bf" type="number" inputmode="numeric" min="0" max="365" value="7"></div></div><p class="small" id="tip"></p><div class="btns"><button type="button" id="add">목록에 넣기</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>다가오는 날</h2><div id="list"></div><div class="btns"><button type="button" id="ics">모두 달력에 저장</button><button type="button" id="bak" class="sub2">백업 파일 저장</button><label class="lb sub2">백업 불러오기<input type="file" id="res" accept=".json,application/json"></label></div><p class="msg" id="msg2" role="status" aria-live="polite"></p></section>
+<section class="article"><h2>계약마다 움직여야 하는 날</h2><div class="tablewrap"><table><thead><tr><th>종류</th><th>이 도구가 계산하는 날</th><th>놓치면</th></tr></thead><tbody><tr><td>전세·월세</td><td>만료 <b>2개월 전의 전날</b></td><td>같은 조건으로 자동 연장될 수 있음</td></tr><tr><td>상가 임대차</td><td>만료 <b>1개월 전의 전날</b>까지 갱신 요구</td><td>법으로 보장된 갱신 요구를 못 할 수 있음</td></tr><tr><td>자동차보험</td><td>만료일. 30일 전부터 비교</td><td>하루만 비어도 과태료 대상</td></tr><tr><td>자동차 정기검사</td><td>만료일 <b>90일 전부터 31일 뒤까지</b></td><td>과태료 대상</td></tr><tr><td>무료체험</td><td>결제일 3일 전</td><td>자동으로 결제됨</td></tr><tr><td>여권</td><td>만료 6개월 전</td><td>입국이나 탑승을 거절하는 나라가 있음</td></tr><tr><td>예금·적금</td><td>만료 7일 전에 확인</td><td>낮은 이자로 넘어갈 수 있음</td></tr></tbody></table></div><p>전월세와 상가, 자동차 정기검사는 법에 정해진 기간으로 계산합니다. 나머지는 준비할 시간을 생각해 정한 <b>권장일</b>입니다. 상품마다 약관이 다르니 계약서나 앱의 해지 조건을 함께 확인하세요.</p><a class="cta" href="guide-contract-deadline.html" style="display:block;padding:15px 18px;border:1px solid var(--accent);border-radius:12px;font-weight:800;text-align:center;text-decoration:none">자동으로 연장되는 계약, 알려야 하는 날과 문자 예시 →</a><p>이사까지 정했다면 <a href="move-schedule.html">이사 일정표</a>에서 전입신고와 공과금 정산 날짜도 확인하세요.</p><h2>참고한 기준</h2><p><a href="https://www.law.go.kr/법령/주택임대차보호법/제6조" target="_blank" rel="noopener">주택임대차보호법 제6조</a>(2개월 전 통지), <a href="https://www.law.go.kr/법령/상가건물임대차보호법/제10조" target="_blank" rel="noopener">상가건물 임대차보호법 제10조</a>(6개월 전부터 1개월 전), <a href="https://www.law.go.kr/법령/자동차관리법시행규칙/제77조" target="_blank" rel="noopener">자동차관리법 시행규칙 제77조</a>(정기검사 기간)</p></section>
+<section class="article"><h2>자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 달력에 저장했는데 알림이 안 와요.</div><div class="a">휴대폰 달력 앱의 알림이 켜져 있는지 확인하세요. 파일을 받은 뒤 한 번 열어서 “추가”까지 눌러야 일정이 들어갑니다.</div></div><div class="faqitem"><div class="q">Q. 날짜를 바꾸고 다시 저장하면 두 개가 되나요?</div><div class="a">만료일이 같으면 대부분의 달력 앱이 같은 일정으로 봅니다. 만료일을 바꿨다면 예전 일정은 달력에서 직접 지우세요.</div></div><div class="faqitem"><div class="q">Q. 비밀번호나 계약서도 저장할 수 있나요?</div><div class="a">아닙니다. 이름과 날짜만 저장합니다. 계약번호나 비밀번호는 이름 칸에도 적지 마세요.</div></div></section>
+<p class="disclaimer">안내: 계약서의 특약이나 약관이 다르면 그 내용을 따르세요. 해지 통보는 상대방에게 <b>도착한 날</b>이 기준이므로 계산된 날보다 여유 있게 알리는 편이 안전합니다.</p>
+</main>
+<footer>
+  <div>IT 도구모음 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
+  <div style="margin-top:6px;">
+    <a href="index.html">전체 도구</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="contact.html">문의하기</a>
+  </div>
+</footer><script>
+(function(){var $=function(i){return document.getElementById(i)},DAY=864e5,WD='일월화수목금토',P2=function(n){return (n<10?'0':'')+n};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function down(name,data,type){var u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},20000)}
+function copy(t,done){function old(){var a=document.createElement('textarea'),ok=false;a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old()}
+function readJson(inp,cb){var f=inp.files[0];inp.value='';if(!f)return;var r=new FileReader();r.onload=function(){var v=null;try{v=JSON.parse(r.result)}catch(e){}cb(v)};r.onerror=function(){cb(null)};r.readAsText(f)}
+
+var KEY='contractDeadline',S=load(KEY),iso=function(t){return new Date(t).toISOString().slice(0,10)},P=function(s){return /^\d{4}-\d\d-\d\d$/.test(s)?Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10)):NaN},now=function(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())};
+function addM(t,n){var d=new Date(t),y=d.getUTCFullYear(),m=d.getUTCMonth()+n;return Math.min(Date.UTC(y,m,d.getUTCDate()),Date.UTC(y,m+1,0))}
+var f=function(t){var d=new Date(t);return d.getUTCFullYear()+'년 '+(d.getUTCMonth()+1)+'월 '+d.getUTCDate()+'일('+WD[d.getUTCDay()]+')'};
+var T={
+lease:{l:'계약 만료일',tip:'나갈지 계속 살지 정해서 집주인에게 알리는 날을 계산합니다.',day:function(e){return addM(e,-2)-DAY},law:1,t:'집주인에게 나갈지 알리기',w:'이날까지 집주인에게 도착해야 자동 연장을 막습니다. 문자로 남기고 답장을 받아 두세요. 계속 살면서 계약갱신을 요구할 때도 같은 기한입니다.',late:'이미 자동 연장됐을 수 있습니다. 바로 알리세요. 연장된 뒤에는 집주인이 받은 날부터 3개월이 지나야 끝납니다.'},
+shop:{l:'계약 만료일',tip:'만료 6개월 전부터 1개월 전 사이에 갱신을 요구해야 합니다.',day:function(e){return addM(e,-1)-DAY},law:1,t:'건물주에게 계약 갱신 요구하기',w:'만료 6개월 전부터 이날까지 요구하세요. 내용증명이나 문자로 남겨 두세요.',late:'갱신을 요구할 수 있는 기간이 지났습니다. 바로 건물주와 이야기하고 대한법률구조공단(132)에 상담하세요.'},
+carins:{l:'보험 만료일',tip:'보험증권에 적힌 만료일을 넣으세요. 30일 전부터 비교하도록 알려 드립니다.',day:function(e){return e-30*DAY},t:'자동차보험 비교하고 새로 가입하기',w:'새 보험의 시작일을 지금 보험의 만료일에 맞추세요. 하루라도 비면 과태료 대상입니다.',year:1},
+inspect:{l:'검사 유효기간 만료일',tip:'자동차등록증에 적힌 검사 유효기간의 마지막 날을 넣으세요.',day:function(e){return e-14*DAY},t:'자동차 정기검사 받기',w:function(e){return '검사는 '+f(e-90*DAY)+'부터 '+f(e+31*DAY)+'까지 받을 수 있습니다. 마지막 날 가까이에는 예약이 어려울 수 있습니다.'},limit:function(e){return e+31*DAY}},
+license:{l:'면허증에 적힌 갱신기간 마지막 날',tip:'운전면허증 앞면의 갱신기간 또는 적성검사기간을 확인하세요.',day:function(e){return e-60*DAY},t:'운전면허 갱신하기',w:'안전운전 통합민원 누리집이나 경찰서, 면허시험장에서 갱신합니다. 연말에는 사람이 많이 몰립니다.'},
+passport:{l:'여권 만료일',tip:'유효기간이 6개월 넘게 남아야 들어갈 수 있는 나라가 많습니다.',day:function(e){return addM(e,-6)},t:'여권 다시 만들기',w:'여행 계획이 있다면 항공권을 사기 전에 먼저 만드세요. 여행할 나라의 조건은 외교부 해외안전여행에서 확인하세요.'},
+trial:{l:'첫 결제일',tip:'무료 기간이 끝나고 돈이 빠져나가는 날을 넣으세요.',day:function(e){return e-3*DAY},t:'무료체험 계속 쓸지 정하고 해지하기',w:'앱을 지우는 것만으로는 해지되지 않습니다. 가입한 앱스토어나 누리집의 구독 메뉴에서 해지하고 확인 화면을 남기세요.'},
+sub:{l:'다음 결제일',tip:'1년마다 자동으로 결제되는 서비스에 알맞습니다.',day:function(e){return e-7*DAY},t:'구독 계속 쓸지 정하기',w:'최근 석 달 동안 몇 번 썼는지 보고 정하세요. 가격이 올랐는지도 확인하세요.',year:1},
+phone:{l:'약정 만료일',tip:'통신사 앱이나 114에서 약정 만료일을 확인할 수 있습니다.',day:function(e){return e-14*DAY},t:'통신 약정 확인하기',w:'약정이 끝나면 위약금 없이 옮길 수 있는지, 요금 할인을 다시 신청해야 하는지 통신사에 물어보세요.'},
+bank:{l:'만기일',tip:'만기 뒤 자동으로 다시 맡겨지는지 미리 확인하도록 알려 드립니다.',day:function(e){return e-7*DAY},t:'예금·적금 만기 처리 정하기',w:'자동으로 다시 맡겨지는지, 그때 이자는 얼마인지 확인하고 다른 상품과 비교하세요.'},
+work:{l:'계약 종료일',tip:'계속 일할 수 있는지 미리 물어보도록 알려 드립니다.',day:function(e){return e-30*DAY},t:'계약을 연장하는지 물어보기',w:'연장 여부를 문자로 남기세요. 끝난다면 실업급여와 퇴직금 조건도 확인하세요.'},
+etc:{l:'만료일',tip:'며칠 전에 알릴지 직접 정하세요.',day:function(e,b){return e-b*DAY},t:'만료 전에 확인하기',w:'계약서에 적힌 해지 방법과 기한을 확인하세요.'}};
+function good(v){return Array.isArray(v)&&v.every(function(x){return x&&T[x.t]&&!isNaN(P(x.e))})}
+if(!good(S))S=[];
+function norm(v){return v.slice(0,100).map(function(x){return {id:String(x.id||'').replace(/[^\w-]/g,'')||mk(),t:x.t,n:String(x.n||'').slice(0,30),e:x.e,b:Math.max(0,Math.min(365,+x.b||0)),ok:!!x.ok}})}
+function mk(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+S=norm(S);
+function nm(x){return x.n||$('ty').querySelector('[value="'+x.t+'"]').textContent}
+function info(x){var k=T[x.t],e=P(x.e),d=k.day(e,x.b),lim=k.limit?k.limit(e):k.law?d:e,n=now(),past=lim<n,act=past?lim:Math.max(d,n);return {k:k,e:e,d:d,lim:lim,past:past,late:d<n&&!past,left:Math.round((lim-n)/DAY),to:Math.round((d-n)/DAY),act:act,w:typeof k.w==='function'?k.w(e):k.w}}
+function keep(){if(!save(KEY,S))$('msg').textContent='이 브라우저에는 저장할 수 없습니다. 사생활 보호 모드인지 확인하세요.'}
+function draw(){var L=S.map(function(x){return {x:x,i:info(x)}}).sort(function(a,b){return (a.x.ok-b.x.ok)||(a.i.past-b.i.past)||(a.i.d-b.i.d)});
+  $('list').innerHTML=L.length?L.map(function(o){var x=o.x,i=o.i,s=x.ok?'완료':i.past?'지났어요':i.late?'지금 하세요':i.to===0?'오늘':i.to+'일 남음';
+  return '<div class="it'+(x.ok?' done':i.past?' past':i.late||i.to<=14?' soon':'')+'"><span class="l">'+s+'</span><div class="d">'+f(i.d)+'</div><p><b>'+esc(nm(x))+'</b> · '+i.k.t+'<br><span class="small">'+(i.k.law?'법에서 정한 기한':'권장일')+' · '+i.k.l+' '+f(i.e)+'</span></p><p>'+(i.past?i.k.late||'날짜가 지났습니다. 상태를 바로 확인하세요.':i.w)+'</p><div class="btns"><button type="button" data-a="ok" data-id="'+x.id+'">'+(x.ok?'완료 취소':'완료')+'</button>'+(i.k.year?'<button type="button" class="sub2" data-a="yr" data-id="'+x.id+'">1년 뒤로</button>':'')+(i.past||x.ok?'':'<button type="button" class="sub2" data-a="cal" data-id="'+x.id+'">달력에 저장</button>')+'<button type="button" class="sub2" data-a="del" data-id="'+x.id+'">지우기</button></div></div>'}).join(''):'<p class="small">아직 넣은 계약이 없습니다. 집 계약이나 자동차보험부터 넣어 보세요.</p>'}
+function kind(){var k=T[$('ty').value];$('endL').textContent=k.l;$('tip').textContent=k.tip;$('bfW').hidden=$('ty').value!=='etc'}
+$('ty').onchange=kind;kind();
+$('add').onclick=function(){var e=$('end').value,t=P(e),n=now();if(isNaN(t)){$('msg').textContent='날짜를 넣어 주세요.';return}if(t<n-400*DAY||t>n+15*366*DAY){$('msg').textContent='연도를 확인해 주세요.';return}if(S.length>=100){$('msg').textContent='100개까지 넣을 수 있습니다.';return}var x={id:mk(),t:$('ty').value,n:$('nm').value.trim(),e:e,b:Math.max(0,Math.min(365,parseInt($('bf').value,10)||0)),ok:false};S.push(x);keep();draw();var i=info(x);$('msg').textContent=i.past?'넣었습니다. 기한이 이미 지났으니 아래 안내를 확인하세요.':'넣었습니다. '+f(i.d)+(i.late?'이 지났으니 지금 하세요.':'에 하면 됩니다.');$('nm').value='';$('end').value=''};
+var ie=function(s){return s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')};
+function fold(l){var e=new TextEncoder(),o='',n=0;Array.from(l).forEach(function(c){var b=e.encode(c).length;if(n+b>73){o+='\r\n ';n=1}o+=c;n+=b});return o}
+function ics(A){var st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),c=function(t){return iso(t).replace(/-/g,'')},L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IT Tools//Contract Deadline//KO','CALSCALE:GREGORIAN'];
+  A.forEach(function(x){var i=info(x);[[i.act,'',i.k.t,i.k.law?[14,3,0]:[0]]].concat(i.lim>i.act?[[i.lim,'-end',i.k.limit?'마지막 날':'만료일',[1]]]:[]).forEach(function(v){L.push('BEGIN:VEVENT','UID:contract-'+x.id+'-'+c(i.e)+v[1]+'@itblogtools.github.io','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+c(v[0]),'DTEND;VALUE=DATE:'+c(v[0]+DAY),'SUMMARY:'+ie('['+nm(x)+'] '+v[2]),'DESCRIPTION:'+ie(i.k.l+': '+f(i.e)+'\n'+i.w));v[3].forEach(function(n){L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(nm(x)),n?'TRIGGER:-P'+n+'D':'TRIGGER:PT9H','END:VALARM')});L.push('END:VEVENT')})});L.push('END:VCALENDAR');return L.map(fold).join('\r\n')+'\r\n'}
+function cal(A){if(!A.length){$('msg2').textContent='달력에 넣을 남은 일정이 없습니다.';return}down('contract-deadline.ics',ics(A),'text/calendar;charset=utf-8');$('msg2').textContent='계약 '+A.length+'개를 달력 파일로 저장했습니다. 파일을 열어 달력에 추가하세요.'}
+$('ics').onclick=function(){cal(S.filter(function(x){return !x.ok&&!info(x).past}))};
+$('list').onclick=function(e){var a=e.target.dataset.a,x=S.filter(function(y){return y.id===e.target.dataset.id})[0];if(!a||!x)return;if(a==='ok')x.ok=!x.ok;if(a==='yr'){x.e=iso(addM(P(x.e),12));x.ok=false}if(a==='cal'){cal([x]);return}if(a==='del'){if(!confirm('“'+nm(x)+'”을 목록에서 지울까요?'))return;S=S.filter(function(y){return y!==x})}keep();draw()};
+$('bak').onclick=function(){down('contract-deadline-backup.json',JSON.stringify(S),'application/json');$('msg2').textContent='백업 파일을 저장했습니다.'};
+$('res').onchange=function(){readJson(this,function(v){if(!good(v)){$('msg2').textContent='이 도구에서 저장한 백업 파일이 아닙니다.';return}if(S.length&&!confirm('지금 목록을 백업 파일의 내용으로 바꿀까요?'))return;S=norm(v);keep();draw();$('msg2').textContent='백업을 불러왔습니다.'})};
+draw();
+
+})();
+</script><script src="amount-hint.js"></script>
+</body></html>

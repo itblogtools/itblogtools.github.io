@@ -29,8 +29,9 @@ window.SITE = {
   ],
   "topics": [
     {"id": "resign", "short": "퇴사", "title": "퇴사를 앞두고 있다면", "steps": [["resign-schedule", "할 일과 기한 정리"], ["guide-resign-date", "퇴사일 정하기"], ["severance-tool", "퇴직금 계산"], ["unemployment-tool", "실업급여 알아보기"]]},
-    {"id": "job", "short": "취업·알바", "title": "알바나 새 직장을 구한다면", "steps": [["wage-convert-tool", "시급을 월급으로 바꿔 보기"], ["weekly-holiday-tool", "주휴수당 확인"], ["employment-insurance-tool", "고용보험 가입 확인"], ["salary-tool", "실수령액 계산"], ["guide-job-offer", "연봉 제안 비교하기"]]},
-    {"id": "home", "short": "집", "title": "집을 알아보고 있다면", "steps": [["pyeong-price-tool", "평당가 비교"], ["loan-tool", "대출 상환금 계산"], ["broker-fee-tool", "중개수수료 확인"], ["guide-deposit-safe", "전세보증금 지키기"], ["guide-home-cost", "추가로 드는 돈 보기"], ["move-schedule", "이사 일정 정리"]]},
+    {"id": "job", "short": "취업·알바", "title": "알바나 새 직장을 구한다면", "steps": [["wage-convert-tool", "시급을 월급으로 바꿔 보기"], ["weekly-holiday-tool", "주휴수당 확인"], ["work-log", "출퇴근 기록하기"], ["employment-insurance-tool", "고용보험 가입 확인"], ["salary-tool", "실수령액 계산"], ["guide-job-offer", "연봉 제안 비교하기"]]},
+    {"id": "home", "short": "집", "title": "집을 알아보고 있다면", "steps": [["house-check", "집 보면서 기록하기"], ["pyeong-price-tool", "평당가 비교"], ["loan-tool", "대출 상환금 계산"], ["broker-fee-tool", "중개수수료 확인"], ["guide-deposit-safe", "전세보증금 지키기"], ["guide-home-cost", "추가로 드는 돈 보기"], ["move-schedule", "이사 일정 정리"]]},
+    {"id": "paper", "short": "서류·계약", "title": "서류를 내거나 계약이 끝나 간다면", "steps": [["photo-mask", "신분증·서류 가리기"], ["guide-id-photo", "보내도 되는 곳 확인"], ["deadline-tool", "만료일 정리하고 알림 받기"], ["guide-contract-deadline", "해지 알리는 날 보기"]]},
     {"id": "wedding", "short": "결혼", "title": "결혼을 준비한다면", "steps": [["wedding-checklist", "준비 일정 세우기"], ["wedding-budget", "예산 계산"], ["guide-wedding-cancel", "예식장 취소 위약금"], ["dday-tool", "기념일 날짜 확인"]]},
     {"id": "car", "short": "자동차·사고", "title": "차를 사거나 사고가 났다면", "steps": [["cartax-tool", "취득세 계산"], ["guide-car-cost", "차를 살 때 드는 돈 보기"], ["accident-checklist", "사고 현장 대응"], ["guide-accident-settle", "합의 전에 확인하기"]]},
     {"id": "funeral", "short": "장례", "title": "가족이 돌아가셨다면", "steps": [["funeral-schedule", "할 일과 기한 정리"], ["guide-inherit-debt", "빚이 있을 때 고르기"], ["funeral-checklist", "준비서류 확인"], ["funeral-cost", "장례 비용 계산"], ["guide-funeral-refund", "돌려받을 돈 확인"], ["inheritance-tax-tool", "상속세 계산"]]},
@@ -38,7 +39,7 @@ window.SITE = {
     {"id": "apply", "short": "지원서", "title": "지원서를 쓰고 있다면", "steps": [["guide-apply-form", "글자 수와 사진 기준 보기"], ["char-counter", "글자 수 세기"], ["photo-compress", "사진 용량 줄이기"], ["age-tool", "만나이 확인"]]},
     {"id": "study", "short": "공부·시험", "title": "공부에 집중하고 싶다면", "steps": [["guide-study-review", "하루 분량 정하기"], ["vocab-tool", "영어단어 외우기"], ["focus-rpg-timer", "집중 시간 재기"], ["sleep-cycle", "잘 시간 정하기"]]},
     {"id": "meet", "short": "모임·회식", "title": "모임이나 회식이 있다면", "steps": [["menu-tool", "메뉴 고르기"], ["team-tool", "팀 나누기와 추첨"], ["alcohol-caffeine-tool", "술 깨는 시간 짐작하기"], ["guide-hangover-drive", "다음 날 운전 조심하기"]]},
-    {"id": "parents", "short": "부모님", "title": "부모님과 함께 쓴다면", "steps": [["guide-kiosk-parents", "연습 순서와 쉬운 말 보기"], ["kiosk-tool-v2", "키오스크 연습"], ["senior-memory-game", "기억력 게임"], ["pension-tool", "국민연금 예상액 보기"]]},
+    {"id": "parents", "short": "부모님", "title": "부모님과 함께 쓴다면", "steps": [["guide-kiosk-parents", "연습 순서와 쉬운 말 보기"], ["kiosk-tool-v2", "키오스크 연습"], ["senior-memory-game", "기억력 게임"], ["clinic-note", "병원 가기 전 정리"], ["pension-tool", "국민연금 예상액 보기"]]},
     {"id": "trip", "short": "해외여행", "title": "해외여행을 간다면", "steps": [["dday-tool", "출발일까지 날짜 세기"], ["convert-tool", "환율과 단위 바꾸기"], ["worldclock-tool", "현지 시간 확인"], ["guide-travel-customs", "산 물건의 세금 계산"]]},
     {"id": "rest", "short": "잠깐 쉬기", "title": "잠깐 쉬고 싶다면", "steps": [["mbti-tool", "MBTI 테스트"], ["mindcolor-tool", "마음 색깔 테스트"], ["chosung-tool", "초성퀴즈"], ["mini-games-20", "랜덤 미니게임"]]}
   ],
@@ -47,6 +48,7 @@ window.SITE = {
     {"id": "salary-tool", "name": "연봉 실수령액 계산기", "cat": "cat-life", "words": "월급 급여 세후 4대보험 연봉", "rec": 1},
     {"id": "wage-convert-tool", "name": "시급·월급·연봉 변환기", "cat": "cat-life", "words": "최저임금 시급 알바 월급"},
     {"id": "weekly-holiday-tool", "name": "주휴수당 계산기", "cat": "cat-life", "words": "알바 최저임금 주휴", "rec": 1},
+    {"id": "work-log", "name": "알바 근무기록장", "cat": "cat-life", "words": "출퇴근 기록 시급 월급 주휴수당 야간수당 임금체불", "date": "2026-12-30"},
     {"id": "severance-tool", "name": "퇴직금 계산기", "cat": "cat-life", "words": "퇴사 퇴직 이직 평균임금", "rec": 1},
     {"id": "retirement-tax-tool", "name": "퇴직소득세 계산기", "cat": "cat-life", "words": "퇴직금 세금 irp 퇴사", "topic": ["resign"]},
     {"id": "employment-insurance-tool", "name": "고용보험 가입 확인", "cat": "cat-life", "words": "80만원 알바 투잡 합산 신청 4대보험 실업급여 180일 N잡", "date": "2026-12-29"},
@@ -56,6 +58,7 @@ window.SITE = {
     {"id": "cartax-tool", "name": "자동차 취득세 계산기", "cat": "cat-life", "words": "차 등록세 전기차 중고차"},
     {"id": "inheritance-tax-tool", "name": "상속세·증여세 계산기", "cat": "cat-life", "words": "상속 증여 세금 유산 자녀"},
     {"id": "move-schedule", "name": "이사 일정표", "cat": "cat-house", "words": "이사 할일 체크리스트 전입신고 확정일자 임대차신고 보증금 달력", "date": "2026-12-27"},
+    {"id": "house-check", "name": "집 비교 노트", "cat": "cat-house", "words": "집보기 원룸 월세 전세 체크리스트 수압 곰팡이 관리비", "date": "2026-12-30"},
     {"id": "broker-fee-tool", "name": "부동산 중개수수료", "cat": "cat-house", "words": "복비 전세 월세 이사 집"},
     {"id": "pyeong-price-tool", "name": "평당가 비교 계산기", "cat": "cat-house", "words": "아파트 평수 제곱미터 집"},
     {"id": "wedding-checklist", "name": "결혼 준비 D-Day 체크리스트", "cat": "cat-event", "words": "결혼 혼인신고"},
@@ -64,6 +67,9 @@ window.SITE = {
     {"id": "funeral-schedule", "name": "사망 후 할 일 일정표", "cat": "cat-event", "words": "장례 부고 상속포기 한정승인 사망신고 기한", "date": "2026-12-26"},
     {"id": "funeral-checklist", "name": "장례·사망 후 행정 처리 체크리스트", "cat": "cat-event", "words": "장례 부고 사망신고 안심상속 유족연금"},
     {"id": "funeral-cost", "name": "장례 비용 예상 계산기", "cat": "cat-event", "words": "부고 장례식장 화장 조문객 상조"},
+    {"id": "photo-mask", "name": "신분증·서류 가리기", "cat": "cat-daily", "words": "주민번호 마스킹 워터마크 모자이크 개인정보 사진 등본", "date": "2026-12-30"},
+    {"id": "deadline-tool", "name": "계약 만료일 관리", "cat": "cat-daily", "words": "전세 만기 자동차보험 구독 해지 무료체험 정기검사 달력 알림", "date": "2026-12-30"},
+    {"id": "clinic-note", "name": "병원 가기 전 한 장 정리", "cat": "cat-daily", "words": "증상 기록 진료 부모님 약 문진", "date": "2026-12-30"},
     {"id": "char-counter", "name": "글자 수 세기", "cat": "cat-daily", "words": "자소서 자기소개서 글자수 바이트", "rec": 1},
     {"id": "qr-generator", "name": "QR코드 생성기", "cat": "cat-daily", "words": "큐알 링크"},
     {"id": "age-tool", "name": "만나이 계산기", "cat": "cat-daily", "words": "나이 생년월일 연나이"},
@@ -112,6 +118,11 @@ window.SITE = {
     {"id": "senior-memory-game", "name": "시니어 기억력·순발력 게임", "cat": "cat-fun", "words": "어르신 치매예방"}
   ],
   "guides": [
+    {"id": "guide-id-photo", "name": "신분증 사진 보내 달라고 할 때, 어디까지 가리고 보내야 할까", "label": "서류·개인정보", "desc": "부동산, 회사, 중고거래에서 신분증 사진을 요구할 때 보내도 되는 경우와 거절할 경우를 나누고, 서류마다 가릴 곳과 이미 보냈을 때 할 일을 순서대로 정리했습니다.", "words": "주민번호 신분증 사본 마스킹 워터마크 개인정보 유출 명의도용", "topic": ["paper"], "date": "2026-12-30"},
+    {"id": "guide-wage-record", "name": "알바비가 적게 들어왔을 때, 근무 기록으로 맞춰 보는 순서", "label": "아르바이트", "desc": "월급이 생각보다 적을 때 근무시간, 주휴수당, 공제를 차례로 맞춰 보는 방법을 예시로 계산하고, 사장님에게 보낼 문자와 임금체불 진정까지 정리했습니다.", "words": "임금체불 알바비 월급 적게 주휴수당 급여명세서 진정 지연이자", "topic": ["job"], "date": "2026-12-30"},
+    {"id": "guide-house-visit", "name": "집 보러 가서 15분 안에 확인할 것, 순서대로 정리", "label": "집 구하기", "desc": "원룸이나 전셋집을 보러 갔을 때 물, 벽, 창문, 소음을 15분 안에 확인하는 순서와 중개사에게 물어볼 것, 관리비와 보증금 이자까지 더해 비교하는 방법을 정리했습니다.", "words": "원룸 자취 월세 전세 집구하기 체크리스트 수압 곰팡이 관리비", "topic": ["home"], "date": "2026-12-30"},
+    {"id": "guide-contract-deadline", "name": "자동으로 연장되는 계약, 언제까지 말해야 끝낼 수 있을까", "label": "계약·만료일", "desc": "전월세, 상가, 자동차보험, 정기검사, 구독의 만료일과 실제로 알려야 하는 날을 비교하고, 집주인에게 보낼 문자 예시와 무료체험을 놓치지 않는 방법을 정리했습니다.", "words": "전세 만기 통보 묵시적갱신 계약갱신 구독 해지 자동결제 무료체험 자동차검사", "topic": ["paper", "home"], "date": "2026-12-30"},
+    {"id": "guide-clinic-visit", "name": "부모님 병원 모시고 가기 전, 챙길 것과 물어볼 것", "label": "건강·부모님", "desc": "부모님과 병원에 갈 때 필요한 신분증과 약 정보, 증상을 정확히 전하는 말, 진료실에서 물어볼 것, 처방전과 진료기록을 자녀가 대신 받을 수 있는 경우를 정리했습니다.", "words": "부모님 병원 진료 증상 약 처방전 대리수령 진료기록 신분증", "topic": ["parents"], "date": "2026-12-30"},
     {"id": "guide-insurance-80", "name": "월 80만 원 고용보험, 나도 가입될까: 사례 8가지와 합산 신청 기한", "label": "아르바이트", "desc": "2027년부터 고용보험 가입 기준이 근무시간에서 월 보수 80만 원으로 바뀝니다. 두 곳에서 50만 원과 40만 원을 버는 경우 등 8가지 사례로 가입 여부를 비교하고, 신청 기한과 내는 돈, 받을 수 있는 돈을 계산했습니다.", "words": "고용보험 80만원 투잡 합산 단시간 초단시간 실업급여", "topic": ["job"], "date": "2026-12-29"},
     {"id": "guide-travel-customs", "name": "해외에서 800달러 넘게 샀다면 세금은 얼마? 자진신고와 미신고 비교", "label": "해외여행", "desc": "해외여행에서 산 물건이 800달러를 넘을 때 내는 세금을 금액과 품목별로 계산하고, 자진신고했을 때와 신고하지 않았을 때의 차이, 술·담배·향수와 가족 합산 기준을 관세법령으로 정리했습니다.", "words": "면세한도 관세 세관 자진신고 면세점 술 담배 향수 명품 가방 귀국 입국", "topic": ["trip"], "date": "2026-12-29"},
     {"id": "guide-funeral-refund", "name": "장례 비용에서 돌려받거나 줄일 수 있는 돈: 상조 해약금·봉안당 환불·상속세 공제", "label": "장례", "desc": "상조를 해약하면 얼마를 돌려받는지, 봉안당을 옮길 때 환불 기준은 어떤지, 장례비 영수증으로 상속세가 얼마나 줄어드는지 공정거래위원회 고시와 법령으로 계산했습니다.", "words": "상조 해약 환급금 봉안당 납골당 환불 장례비 공제 영수증 화장 비용 장례식장 강매", "topic": ["funeral"], "date": "2026-12-29"},
@@ -139,6 +150,8 @@ window.SITE = {
     {"id": "guide-gift-timing", "name": "자녀에게 증여할 때 10년을 나누면 세금이 얼마나 줄어들까", "label": "상속·증여", "desc": "증여 공제가 10년마다 새로 생기는 구조와 결혼·출산 공제, 상속세 합산을 실제 세금으로 비교하고 신고할 때 놓치기 쉬운 점을 정리했습니다.", "words": "증여세 상속"}
   ],
   "updates": [
+    {"date": "2026-12-30", "id": "photo-mask", "text": "신분증 가리기, 근무기록장, 집 비교, 만료일 관리, 병원 메모 도구 추가"},
+    {"date": "2026-12-30", "id": "guide-id-photo", "text": "새 도구와 함께 보는 해설 글 5편 추가"},
     {"date": "2026-12-29", "id": "employment-insurance-tool", "text": "월 80만 원 기준 고용보험 가입 확인 도구와 해설 글 추가"},
     {"date": "2026-12-29", "id": "salary-tool", "text": "2027년 보험료율, 실업급여 상한액, 전기차 감면 반영"},
     {"date": "2026-12-29", "id": "guide-deposit-safe", "text": "전세보증금, 장례 비용, 해외여행 세금 해설 글 3편 추가"},
