@@ -41,7 +41,7 @@ window.SITE = {
     {"id": "meet", "short": "모임·회식", "title": "모임이나 회식이 있다면", "steps": [["menu-tool", "메뉴 고르기"], ["team-tool", "팀 나누기와 추첨"], ["alcohol-caffeine-tool", "술 깨는 시간 짐작하기"], ["guide-hangover-drive", "다음 날 운전 조심하기"]]},
     {"id": "parents", "short": "부모님", "title": "부모님과 함께 쓴다면", "steps": [["guide-kiosk-parents", "연습 순서와 쉬운 말 보기"], ["kiosk-tool-v2", "키오스크 연습"], ["senior-memory-game", "기억력 게임"], ["clinic-note", "병원 가기 전 정리"], ["pension-tool", "국민연금 예상액 보기"]]},
     {"id": "trip", "short": "해외여행", "title": "해외여행을 간다면", "steps": [["dday-tool", "출발일까지 날짜 세기"], ["convert-tool", "환율과 단위 바꾸기"], ["worldclock-tool", "현지 시간 확인"], ["guide-travel-customs", "산 물건의 세금 계산"]]},
-    {"id": "rest", "short": "잠깐 쉬기", "title": "잠깐 쉬고 싶다면", "steps": [["mbti-tool", "MBTI 테스트"], ["mindcolor-tool", "마음 색깔 테스트"], ["chosung-tool", "초성퀴즈"], ["mini-games-20", "랜덤 미니게임"]]}
+    {"id": "rest", "short": "잠깐 쉬기", "title": "잠깐 쉬고 싶다면", "steps": [["shelter", "3분 쉼터"], ["mbti-tool", "MBTI 테스트"], ["mindcolor-tool", "마음 색깔 테스트"], ["chosung-tool", "초성퀴즈"], ["mini-games-20", "랜덤 미니게임"]]}
   ],
   "tools": [
     {"id": "resign-schedule", "name": "퇴사 일정표", "cat": "cat-life", "words": "퇴직 할일 체크리스트 기한 달력 실업급여 건강보험 이직", "date": "2026-12-26"},
@@ -109,6 +109,7 @@ window.SITE = {
     {"id": "color-vision-test", "name": "색각 퀴즈", "cat": "cat-fun", "words": "색맹 색약"},
     {"id": "kiosk-tool-v2", "name": "키오스크 예행연습", "cat": "cat-fun", "words": "어르신 무인 주문 연습"},
     {"id": "memory-challenge", "name": "숫자 암기 테스트", "cat": "cat-fun", "words": "기억력", "noindex": 1},
+    {"id": "shelter", "name": "3분 쉼터", "cat": "cat-fun", "words": "휴식 힐링 명상 여행 풍경 멍", "noindex": 1},
     {"id": "mind-blank-timer", "name": "멍때리기 챌린지", "cat": "cat-fun", "words": "휴식", "noindex": 1},
     {"id": "moving-eye-test", "name": "동체시력·클릭 민첩성 테스트", "cat": "cat-fun", "words": "순발력", "noindex": 1},
     {"id": "tap-master", "name": "연타 횟수 측정기", "cat": "cat-fun", "words": "클릭 cps", "noindex": 1},
@@ -150,6 +151,7 @@ window.SITE = {
     {"id": "guide-gift-timing", "name": "자녀에게 증여할 때 10년을 나누면 세금이 얼마나 줄어들까", "label": "상속·증여", "desc": "증여 공제가 10년마다 새로 생기는 구조와 결혼·출산 공제, 상속세 합산을 실제 세금으로 비교하고 신고할 때 놓치기 쉬운 점을 정리했습니다.", "words": "증여세 상속"}
   ],
   "updates": [
+    {"date": "2026-12-31", "id": "shelter", "text": "산, 바다, 여행지 풍경을 보며 쉬는 3분 쉼터 추가"},
     {"date": "2026-12-30", "id": "photo-mask", "text": "신분증 가리기, 근무기록장, 집 비교, 만료일 관리, 병원 메모 도구 추가"},
     {"date": "2026-12-30", "id": "guide-id-photo", "text": "새 도구와 함께 보는 해설 글 5편 추가"},
     {"date": "2026-12-29", "id": "employment-insurance-tool", "text": "월 80만 원 기준 고용보험 가입 확인 도구와 해설 글 추가"},
