@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>큰 글씨 대화판 – 귀가 어두운 부모님께 화면 가득 글씨로</title>
+<meta name="description" content="귀가 어두운 부모님이나 시끄러운 곳에서 휴대폰 화면 가득 큰 글씨를 보여 주고, 상대는 네, 아니오 버튼으로 대답합니다. 마주 앉은 사람 쪽으로 글씨를 뒤집을 수 있습니다.">
+<link rel="canonical" href="https://itblogtools.github.io/big-talk.html">
+<meta property="og:title" content="큰 글씨 대화판 – 귀가 어두운 부모님께 화면 가득 글씨로">
+<meta property="og:description" content="귀가 어두운 부모님이나 시끄러운 곳에서 휴대폰 화면 가득 큰 글씨를 보여 주고, 상대는 네, 아니오 버튼으로 대답합니다. 마주 앉은 사람 쪽으로 글씨를 뒤집을 수 있습니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/big-talk.html">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}
+body{min-height:100vh}
+a{color:var(--accent)}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sitenav-inner{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.brand{color:var(--accent);font-weight:800;text-decoration:none}
+.navlinks{display:flex;gap:14px}.navlinks a{font-size:13px;color:var(--sub);text-decoration:none}
+.wrap{width:min(100%,820px);margin:0 auto;padding:18px 16px 42px;display:flex;flex-direction:column;gap:14px}
+.titlebar{font:12px ui-monospace,monospace;color:var(--sub)}.titlebar span{color:var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0;color:var(--text);letter-spacing:-.03em}
+.desc{margin:0;color:var(--sub);font-size:15px;line-height:1.75}
+.meta{font-size:12px;color:var(--sub);margin:0}
+.panel,.guide,.info,.faqitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.lbl{display:block;color:var(--sub);font-size:13px;font-weight:650;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid #3b4654;border-radius:9px;padding:12px;font:inherit;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+textarea{min-height:140px;resize:vertical}
+button,.btn{border:1px solid var(--accent);background:var(--accent);color:var(--dark);border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bigresult{border:1px solid var(--accent);border-radius:12px;padding:18px;text-align:center;background:#0c1b14}
+.bigresult .k{color:var(--sub);font-size:13px}.bigresult .v{font-size:clamp(25px,5vw,36px);font-weight:850;color:var(--accent);overflow-wrap:anywhere}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resultcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.resultcard .k{font-size:12px;color:var(--sub)}.resultcard .v{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.note,.disclaimer{font-size:13px;line-height:1.8;color:var(--sub)}
+.guide summary{cursor:pointer;color:var(--accent);font-weight:800}
+.guide ol,.guide ul,.article ol,.article ul{padding-left:22px}
+.guide li,.article li{margin:6px 0;line-height:1.8}
+.article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
+.article p{color:var(--text);line-height:1.9;margin:8px 0}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
+.progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task label{margin:0;color:var(--text);font-size:14px;font-weight:500}.task small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 4px;text-align:center;color:var(--sub);font-size:12px}
+footer a{color:var(--sub);margin:0 6px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.panel,.guide,.info{padding:15px}.fieldgrid,.resultgrid{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:12px}button{width:auto;min-height:46px}.actions button{flex:1 1 130px}}
+</style>
+<style id="ittools-char-counter-unified">
+
+:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#dde3f0!important;--text:#14213d!important;--sub:#5b6680!important;--accent:#2747e8!important;--accent-dim:#e9edff!important;--bad:#d9485f!important;--amber:#9a6a00!important;--dark:#fff!important;color-scheme:light}
+html,body{background:#f6f8fc!important;color:#14213d!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+body{min-height:100vh}
+.sitenav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)}
+.sitenav-inner{max-width:1100px!important}.sitenav .brand{color:#2747e8!important}.sitenav .navlinks a{color:#5b6680!important}
+.sitenav .navlinks a:hover,.back:hover,footer a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important}
+.titlebar,.meta,.desc,.updated{color:#5b6680!important}.titlebar .prompt{color:#2747e8!important}
+h1,h2,h3,h4,strong,b{color:#14213d}h2,.infosection h2{color:#2747e8!important}
+.guide,.panel,.startscreen,.endscreen,.qcard,.faqitem,.flashcard,.hud,.targetbox,.resultbox,.box,.card,.section-card,.tool-card,.content-card,.info-card,.stat-card,.output-card{background:#fff!important;color:#14213d!important;border-color:#dde3f0!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(20,33,61,.045)}
+.guide summary,.guide summary b{color:#2747e8!important}.guide .step,.guide .tip,.faqitem .a,.sub{color:#5b6680!important}
+.guide .step .num{background:#e9edff!important;color:#2747e8!important}
+label,.catlabel,.progresslabel,.hud .stat{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+button,.btn,button.primary,.primary,.action-btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:700;box-shadow:none}
+button:hover,.btn:hover,button.primary:hover,.primary:hover,.action-btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.chip,.setbtn,.tab{background:#fff!important;color:#5b6680!important;border:1px solid #dde3f0!important;border-radius:999px!important}
+.chip.active,.setbtn.active,.tab.active{background:#e9edff!important;color:#2747e8!important;border-color:#2747e8!important}
+.progresswrap{background:#e9edff!important;border-color:#dde3f0!important}.progressfill{background:#2747e8!important}
+.hud .val,.result,.result-value{color:#2747e8!important}
+table{border-color:#dde3f0!important}th{background:#f0f3fa!important;color:#34415f!important}
+td,th{border-color:#dde3f0!important;color:#34415f}.faqitem .q{color:#2747e8!important}
+.back{color:#5b6680!important}footer{color:#5b6680!important;border-color:#dde3f0!important}
+@media(max-width:600px){.wrap{padding:14px!important}.panel,.guide,.box{padding:16px!important}h1{font-size:21px!important;line-height:1.35}}
+
+
+
+/* 가독성 개선 v3 — 카테고리별 포인트 색상 */
+:root {
+  --read-accent:#1769AA;
+  --read-soft:#EAF3FC;
+  --read-border:#C9DDF4;
+}
+html { scroll-behavior:smooth; }
+body { line-height:1.68 !important; }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.025em; }
+p,li,label,.desc,.meta,.disclaimer,.infosection p,.infosection li {
+  line-height:1.72;
+}
+.desc,.meta,.disclaimer,.titlebar,.prompt,.infosection .muted {
+  color:#46536B !important;
+}
+.sitenav .brand,.sitenav .navlinks a:hover,.back,
+.guide summary,.infosection h2,.article h2 {
+  color:var(--read-accent) !important;
+}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,
+.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,.qcard,
+.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a {
+  border-color:var(--read-border) !important;
+}
+.guide summary,.infosection h2,.article h2 {
+  border-left:4px solid var(--read-accent);
+  padding-left:10px;
+}
+.guide .step .num,.principle .badge,.tab:not(.active) {
+  background:var(--read-soft) !important;
+  color:var(--read-accent) !important;
+  border-color:var(--read-border) !important;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,
+.actionrow button.submit {
+  background:var(--read-accent) !important;
+  border-color:var(--read-accent) !important;
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover {
+  filter:brightness(.94);
+}
+.bigresult,.resultcard.main,.drow.total {
+  background:var(--read-soft) !important;
+  border-color:var(--read-border) !important;
+}
+.bigresult .val,.resultcard.main .v,.drow.total .v {
+  color:var(--read-accent) !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input {
+  border-color:#AAB6C8 !important;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid color-mix(in srgb,var(--read-accent) 18%,transparent) !important;
+  border-color:var(--read-accent) !important;
+}
+th { background:var(--read-soft) !important; }
+code,.hashrow .val {
+  background:var(--read-soft) !important;
+  color:#26354D !important;
+}
+@media(max-width:600px) {
+  .wrap { padding-left:14px !important; padding-right:14px !important; }
+  p,li,.desc,.meta,.disclaimer { overflow-wrap:anywhere; }
+}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+
+
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+
+
+/* 막막할땐 공통 레이아웃 — char-counter.html 기준 */
+html,body{background:#f6f8fc!important;color:#14213d!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+.sitenav{width:100%!important;position:sticky!important;top:0!important;z-index:50!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)!important}
+.sitenav-inner{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+.sitenav .brand{color:#2747e8!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+.sitenav .navlinks{display:flex!important;gap:14px!important;white-space:nowrap!important}
+.sitenav .navlinks a{color:#5b6680!important;font-size:12px!important;text-decoration:none!important;padding:4px 2px!important}
+.sitenav .navlinks a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:18px 16px 30px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+.titlebar{color:#5b6680!important;font-family:'JetBrains Mono','Courier New',monospace!important;font-size:12px!important}
+.titlebar span{color:#2747e8!important}
+h1{color:#14213d!important;font-size:22px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.03em!important;margin:2px 0 4px!important}
+.desc{color:#46536b!important;font-size:14px!important;line-height:1.75!important;margin:0 0 4px!important}
+.meta{color:#5b6680!important;font-size:12px!important;line-height:1.65!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula,.task,.note{box-shadow:0 5px 18px rgba(20,33,61,.045)!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula{border-radius:14px!important}
+.guide,.panel,.info,.faqitem{background:#fff!important;border:1px solid #dde3f0!important;color:#14213d!important}
+.guide summary{color:#2747e8!important;font-weight:750!important}
+.guide li,.guide ol,.guide ul{color:#34415f!important;line-height:1.8!important}
+label,.lbl{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+button,.btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:750!important;box-shadow:none!important}
+button:hover,.btn:hover{filter:brightness(.96)!important}
+button.secondary{background:#fff!important;color:#5b6680!important;border:1px solid #cfd7e8!important}
+.resultcard{background:#fff!important;border-color:#dde3f0!important;color:#14213d!important}
+.resultcard .k,.bigresult .k{color:#5b6680!important}
+.resultcard .v{color:#14213d!important}
+.bigresult{background:#eaf0ff!important;border:1px solid #cbd6ff!important}
+.bigresult .v{color:#2747e8!important}
+.progress{background:#e9edff!important}
+.progress>i{background:#2747e8!important}
+.note{color:#46536b!important;background:#f0f5ff!important;border:1px solid #d7e2f5!important;border-radius:10px!important;padding:11px 14px!important}
+.disclaimer{color:#63330d!important;background:#fff4e8!important;border:1px solid #f0c99f!important;border-left:5px solid #c66a18!important;border-radius:12px!important;padding:14px 16px!important;line-height:1.75!important}
+.article{color:#26364d!important}
+.article h2{color:#142b4a!important;background:#eaf3fc!important;border-left:5px solid #1769aa!important;border-radius:0 10px 10px 0!important;padding:10px 13px!important;border-bottom:0!important;font-size:clamp(18px,2.1vw,21px)!important;font-weight:850!important;line-height:1.45!important;margin:30px 0 12px!important}
+.article h3{color:#1769aa!important;font-size:16px!important}
+.article p,.article li{color:#26364d!important;font-size:15.5px!important;line-height:1.85!important}
+.article a{color:#075fa8!important}
+.faqitem .q{color:#2747e8!important}.faqitem .a{color:#5b6680!important}
+footer{width:100%!important;max-width:900px!important;margin:12px auto 0!important;padding:18px 16px 34px!important;border-top:1px dashed #dde3f0!important;text-align:center!important;color:#5b6680!important;font-size:13px!important;line-height:1.9!important;background:transparent!important}
+footer a{color:#5b6680!important;margin:0 8px!important}
+@media(max-width:760px){.wrap{width:100%!important;padding:14px 14px 26px!important}.sitenav-inner{flex-wrap:wrap!important;gap:8px!important}.sitenav .navlinks{flex-wrap:wrap!important;gap:6px 10px!important;white-space:normal!important}.sitenav .navlinks a{font-size:13px!important;line-height:1.5!important}.panel,.guide,.info{padding:16px!important}.fieldgrid,.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}.actions button{flex:1 1 130px!important}}
+@media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
+
+</style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
+</head><body>
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html" class="brand" style="font-family:inherit!important">막막할땐</a>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
+  </div>
+</nav>
+<main class="wrap">
+<style>.article th,.article td{word-break:keep-all}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0}.btns button,.btns .lb{padding:11px 14px;min-height:44px}.btns .lb{position:relative;display:inline-flex;align-items:center;margin:0;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;font-weight:800;font-size:15px;cursor:pointer}.lb input[type=file]{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.lb:focus-within{outline:3px solid #9db4ff}.sub2{background:#fff!important;color:var(--accent)!important;border:1px solid var(--accent)!important}.panel{gap:12px}.panel h2{margin:0;font-size:18px}.panel [hidden],main [hidden]{display:none!important}.msg{min-height:1.5em;font-weight:700;margin:0;font-size:15px}.small{font-size:14px;color:#56617a;margin:0;line-height:1.65}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fieldgrid>div{min-width:0}.fieldgrid .full{grid-column:1/-1}.panel textarea{min-height:74px}.msg:empty{min-height:0;margin-top:-12px}main{word-break:keep-all;overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips label{position:relative;margin:0;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chips span{display:flex;align-items:center;min-height:42px;padding:7px 13px;border:1px solid #c5cde0;border-radius:99px;background:#fff;font-size:15px;font-weight:600;color:#14213d}.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}.chips input:focus-visible+span{outline:3px solid #9db4ff}.x{white-space:nowrap;background:none!important;border:0!important;color:#56617a!important;min-height:44px;padding:6px 10px!important;font-weight:600!important;text-decoration:underline;font-size:14px}.empty{color:#56617a;border:1px dashed #c5cde0;border-radius:10px;padding:16px;text-align:center;font-size:15px;margin:0}.rowlist{list-style:none;margin:0;padding:0}.rowlist li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dde3f0;padding:9px 0}.rowlist li>div{flex:1;min-width:0;overflow-wrap:anywhere}.rowlist b{display:block}.dt{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}.dt th,.dt td{border:1px solid #cfd8ea;padding:8px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.dt th{background:#eef2fb}.dt .r{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}@media(max-width:560px){.fieldgrid{grid-template-columns:1fr}.fieldgrid.k2{grid-template-columns:1fr 1fr}}.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ph button{background:#fff!important;color:#14213d!important;border:1px solid #c5cde0!important;text-align:left;min-height:54px;font-size:16px;line-height:1.4;font-weight:700}#t{font-size:20px!important;min-height:92px}.full{position:fixed;inset:0;z-index:999;background:#fff;color:#000;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));gap:8px}.full.dk{background:#000;color:#ffe45c}.full .tx{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere;overflow:hidden;white-space:pre-wrap}.full .turn{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}.full.fl .turn{transform:rotate(180deg)}.full .tx span{overflow-wrap:normal}.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ans button{min-height:92px;font-size:clamp(19px,5.4vw,38px)!important;border-radius:14px;padding:6px!important;color:#fff!important;border:0!important;line-height:1.25}.ans .y{background:#0b6b3a!important}.ans .n{background:#b3261e!important}.ans .m{background:#3d4a66!important}.ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ctl button{background:#eef2fb!important;color:#14213d!important;border:1px solid #9aa6c0!important;padding:4px!important;font-size:15px;min-height:48px}@media(max-width:380px){.ph{grid-template-columns:1fr}}@media(orientation:landscape) and (max-height:500px){.ans button{min-height:60px}}@media print{body{background:#fff!important}nav.sitenav,footer,main>*:not(#out),#out .btns,#out .noprint,#out .msg{display:none!important}#out{border:0!important;padding:0!important;box-shadow:none!important;display:block!important;color:#000}main.wrap{width:100%!important;max-width:none!important;padding:0!important}}</style>
+<div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-daily">생활·건강·학습</a></div>
+<h1>큰 글씨 대화판</h1><p class="desc">글을 쓰거나 아래 문장을 누르면 화면 가득 커집니다. 상대는 큰 버튼을 눌러 대답합니다.</p>
+<style>.keep{border:1px solid #cfd8ea;border-radius:12px;background:#fff;color:#14213d}.keep summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;line-height:1.5;list-style:none}.keep summary::-webkit-details-marker{display:none}.keep summary::after{content:"관리 ▾";margin-left:auto;color:#2747e8;font-weight:700}.keep[open] summary::after{content:"닫기 ▴"}.kbadge{background:#e4eaff;color:#1f3bc4;border-radius:99px;padding:3px 11px;font-weight:800;white-space:nowrap}.keep.off .kbadge,.keep.none summary::after{content:"자세히 ▾"}.keep.none[open] summary::after{content:"닫기 ▴"}.keep.none .kbadge{background:#dff5e8;color:#0f6239}.kstate{color:#4b5876}.kin{padding:2px 14px 14px;font-size:14.5px;line-height:1.7}.kin ul{margin:0 0 10px;padding-left:19px}.kin .ksw{display:flex;gap:9px;align-items:center;font-size:15px;color:#14213d;margin:0 0 12px;min-height:44px}.kin .kbt{display:flex;flex-wrap:wrap;gap:8px}.kin .kbt button,.kin .kbt label{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid #2747e8!important;background:#fff!important;color:#2747e8!important;font-size:14.5px;font-weight:700;cursor:pointer;position:relative}.kin .kbt .kdel{border-color:#b3261e!important;color:#b3261e!important}.kin .kbt input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.kin .kbt label:focus-within{outline:3px solid #9db4ff}.kmsg{margin:8px 0 0;font-weight:700;min-height:1.5em}@media print{.keep{display:none!important}}</style><details class="keep off" id="keepBox" data-key="bigTalk" data-name="내 문장" data-sw="1" data-def="0"><summary><span class="kbadge" id="kpB">저장 안 함</span><span class="kstate" id="kpS">밖으로 보내지 않아요</span></summary><div class="kin"><ul><li><b>밖으로 보내지 않습니다.</b> 보여 준 글과 대답은 운영자도 볼 수 없습니다.</li><li>저장을 켜면 <b>이 기기의 이 브라우저</b>에만 남습니다. 끄면 남아 있던 기록도 지워집니다.</li><li>여럿이 쓰는 컴퓨터라면 쓰고 나서 꼭 “모두 지우기”를 누르세요.</li><li>휴대폰을 바꾸거나 인터넷 기록을 지우면 사라집니다. 아이폰 사파리는 이 사이트를 오래 열지 않으면 저절로 지우기도 합니다. <b>오래 둘 기록은 파일로 보관하세요.</b></li><li>광고와 접속 기록은 <a href="privacy.html">개인정보처리방침</a>에서 볼 수 있습니다.</li></ul><label class="ksw"><input type="checkbox" id="kpT"> 이 기기에 저장하기</label><div class="kbt"><button type="button" id="kpO">파일로 보관</button><label>보관 파일 열기<input type="file" id="kpI" accept=".json,application/json"></label><button type="button" class="kdel" id="kpD">모두 지우기</button></div><p class="kmsg" id="kpM" role="status" aria-live="polite"></p></div></details><script src="keep-box.js"></script>
+<details class="guide"><summary>사용 방법 보기</summary><ol><li>자주 쓰는 문장을 누르거나 직접 씁니다.</li><li>화면이 글씨로 가득 차면 상대에게 보여 줍니다.</li><li>마주 앉아 있으면 “뒤집기”를 누릅니다. 글씨가 상대 쪽으로 돌아갑니다.</li><li>상대가 “네”, “아니오”를 누르면 대답이 크게 나옵니다.</li></ol><p class="note">보여 준 글과 대답은 어디에도 남지 않습니다. “내 문장”에 넣은 글만 저장을 켰을 때 남습니다.</p></details>
+<section class="panel"><label for="t" style="margin:0"><b style="font-size:16px">보여 줄 글</b></label><textarea id="t" maxlength="120" placeholder="예: 버스가 10분 뒤에 와요"></textarea><div class="btns"><button type="button" id="go">크게 보여 주기</button><button type="button" id="sv" class="sub2">내 문장에 넣기</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>자주 쓰는 문장</h2><div class="chips" role="radiogroup"><label><input type="radio" name="pl" value="병원" checked><span>병원</span></label><label><input type="radio" name="pl" value="집"><span>집</span></label><label><input type="radio" name="pl" value="은행·주민센터"><span>은행·주민센터</span></label><label><input type="radio" name="pl" value="가게·택시"><span>가게·택시</span></label><label><input type="radio" name="pl" value="내가 말할 때"><span>내가 말할 때</span></label><label><input type="radio" name="pl" value="내 문장"><span>내 문장</span></label></div><div class="ph" id="ph"></div></section>
+<div class="full" id="fs" hidden role="dialog" aria-modal="true" aria-label="큰 글씨 화면"><div class="turn"><div class="tx" id="tx" aria-live="assertive"></div><div class="ans" id="an"><button type="button" class="y" data-a="네">네</button><button type="button" class="n" data-a="아니오">아니오</button><button type="button" class="m" data-a="모르겠어요">모르겠어요</button></div></div><div class="ctl"><button type="button" id="fl">뒤집기</button><button type="button" id="dk">색 바꾸기</button><button type="button" id="rd">소리로 읽기</button><button type="button" id="ex">닫기</button></div></div>
+<section class="article"><h2>크게 말하기보다 도움이 되는 방법</h2><ul><li>소리를 지르면 오히려 말소리가 뭉개집니다. 얼굴을 마주 보고 <b>조금 천천히</b> 말하세요.</li><li>TV를 끄거나 조용한 곳으로 옮기면 훨씬 잘 들립니다.</li><li>한 번에 한 가지만 묻습니다. “식사하고 약 드셨어요?”는 둘로 나눕니다.</li><li>못 들으셨으면 같은 말을 되풀이하지 말고 <b>다른 말로 바꿔</b> 보세요.</li><li>약 이름, 날짜, 시간은 꼭 글로 보여 드립니다.</li></ul><h2>이런 때 쓸 수 있습니다</h2><div class="tablewrap"><table><thead><tr><th>때</th><th>쓰는 방법</th></tr></thead><tbody><tr><td>병원 진료실</td><td>의사의 질문을 옮겨 보여 드리고 대답을 받습니다</td></tr><tr><td>마주 앉은 식탁</td><td>휴대폰을 가운데 놓고 “뒤집기”를 누릅니다</td></tr><tr><td>시끄러운 시장, 지하철</td><td>짧은 말을 크게 띄워 보여 줍니다</td></tr><tr><td>목이 쉬었을 때</td><td>내가 할 말을 써서 보여 줍니다</td></tr></tbody></table></div><p>갑자기 한쪽 귀가 안 들리기 시작했다면 기다리지 말고 빨리 이비인후과에 가세요. 병원에 가기 전에는 증상을 한 장으로 적어 두면 좋습니다.</p><a class="cta" href="clinic-note.html" style="display:block;padding:15px 18px;border:1px solid var(--accent);border-radius:12px;font-weight:800;text-align:center;text-decoration:none">병원 가기 전 한 장 정리 →</a></section>
+<section class="article"><h2>자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 말하면 글로 바꿔 주나요?</div><div class="a">넣지 않았습니다. 브라우저의 말 받아쓰기는 목소리를 외부 회사로 보내는 경우가 많아, 진료실에서 쓰기에 맞지 않다고 보았습니다. 휴대폰 자판의 마이크 버튼은 쓸 수 있지만 처리 방식은 휴대폰 설정을 따릅니다.</div></div><div class="faqitem"><div class="q">Q. 소리로 읽기는 안전한가요?</div><div class="a">휴대폰이나 컴퓨터에 들어 있는 읽어 주기 기능을 씁니다. 한국어 목소리가 기기 안에 없으면 소리가 나지 않을 수 있습니다.</div></div><div class="faqitem"><div class="q">Q. 인터넷이 끊겨도 되나요?</div><div class="a">화면을 이미 열어 두었다면 글씨를 보여 주고 대답을 받는 기능은 그대로 됩니다.</div></div></section>
+<p class="disclaimer">안내: 의사소통을 돕는 화면이며 의료 통역이나 수어 통역을 대신하지 않습니다.</p>
+<p class="meta">무료 · 회원가입 없음 · 최종 업데이트 2026-12-31</p>
+</main>
+<footer>
+  <div>막막할땐 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
+  <div style="margin-top:6px;">
+    <a href="index.html">전체 도구</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="contact.html">문의하기</a>
+  </div>
+</footer><script>
+(function(){const $=i=>document.getElementById(i),P2=n=>(n<10?'0':'')+n,WD='일월화수목금토',won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+P2(d.getMonth()+1)+'-'+P2(d.getDate())};
+const kd=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return y+'. '+m+'. '+d+'. ('+WD[new Date(y,m-1,d).getDay()]+')'};
+const pick=n=>{const e=document.querySelector('[name="'+n+'"]:checked');return e?e.value:''},setPick=(n,v)=>document.querySelectorAll('[name="'+n+'"]').forEach(e=>{e.checked=e.value===v});
+function down(name,data,type){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}
+function copy(t,m,ok){const old=()=>{const a=document.createElement('textarea');let r=false;a.value=t;document.body.appendChild(a);a.select();try{r=document.execCommand('copy')}catch(e){}a.remove();$(m).textContent=r?ok:'복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{$(m).textContent=ok},old);else old()}
+const csv=R=>'\ufeff'+R.map(r=>r.map(v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
+const PH={"병원": ["어디가 가장 아프세요?", "언제부터 아프셨어요?", "식사하셨어요?", "약을 드셨어요?", "이름과 생년월일을 확인할게요", "검사하러 같이 가요", "여기서 잠깐 기다려 주세요", "오늘 진료는 끝났어요"], "집": ["식사 하실래요?", "약 드실 시간이에요", "화장실 가실래요?", "춥지 않으세요?", "누가 왔어요", "전화 왔어요", "나갔다 올게요", "같이 산책하실래요?"], "은행·주민센터": ["신분증을 보여 주세요", "여기에 이름을 써 주세요", "도장이나 서명이 필요해요", "번호표를 뽑고 기다려 주세요", "비밀번호는 말하지 말고 눌러 주세요", "이 서류를 집으로 가져가세요"], "가게·택시": ["무엇을 드시겠어요?", "카드로 하시겠어요?", "포장해 드릴까요?", "어디까지 가세요?", "영수증 필요하세요?", "다 왔어요"], "내가 말할 때": ["저는 귀가 잘 안 들려요. 글로 써 주세요", "천천히 다시 말해 주세요", "이 약을 먹고 있어요", "가족에게 전화해 주세요", "도와주세요", "고맙습니다"]};let S=Keep.load();if(!S||!Array.isArray(S.L))S={L:[]};let cur='',last=null;const cnt=()=>S.L.length?'내 문장 '+S.L.length+'개':'',save=()=>Keep.save(S,cnt());
+function list(){const p=pick('pl'),m=p==='내 문장',L=m?S.L:PH[p];$('ph').innerHTML=L.length?L.map((x,i)=>'<div style="display:grid;min-width:0"><button type="button" data-p="'+i+'">'+esc(x)+'</button>'+(m?'<button type="button" class="x" style="border:0!important;min-height:36px;text-align:center" data-d="'+i+'">지우기</button>':'')+'</div>').join(''):'<p class="empty" style="grid-column:1/-1">위에 글을 쓰고 “내 문장에 넣기”를 누르세요.</p>';Keep.count(cnt())}
+function fit(){const e=$('tx');let lo=16,hi=Math.max(60,Math.min(innerWidth,innerHeight)*.6);e.innerHTML='<span></span>';const s=e.firstChild;s.textContent=cur;while(hi-lo>1){const m=(lo+hi)/2;s.style.fontSize=m+'px';if(s.scrollWidth<=e.clientWidth&&s.offsetHeight<=e.clientHeight&&s.offsetWidth<=e.clientWidth)lo=m;else hi=m}if(lo<30){s.style.overflowWrap='anywhere';lo=30;s.style.fontSize='30px';while(lo>14&&s.offsetHeight>e.clientHeight)s.style.fontSize=--lo+'px'}else s.style.fontSize=lo+'px'}
+function open(t,ans){if($('fs').hidden)last=document.activeElement;cur=t;$('fs').hidden=false;$('an').hidden=!!ans;document.documentElement.style.overflow='hidden';fit()}
+function shut(){$('fs').hidden=true;$('an').hidden=false;document.documentElement.style.overflow='';if(window.speechSynthesis)speechSynthesis.cancel();if(last)last.focus()}
+$('go').onclick=()=>{const t=$('t').value.trim();if(!t){$('msg').textContent='보여 줄 글을 써 주세요.';return}$('msg').textContent='';open(t);$('ex').focus()};
+$('sv').onclick=()=>{const t=$('t').value.trim();if(!t){$('msg').textContent='먼저 글을 써 주세요.';return}if(S.L.includes(t)){$('msg').textContent='이미 있는 문장입니다.';return}if(S.L.length>=40){$('msg').textContent='40개까지 넣을 수 있습니다.';return}S.L.push(t);save();setPick('pl','내 문장');list();$('msg').textContent='내 문장에 넣었습니다.'+(Keep.on?'':' 다음에도 쓰려면 위 “관리”에서 저장을 켜세요.')};
+$('ph').onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=pick('pl')==='내 문장';if(b.dataset.d!=null){S.L.splice(+b.dataset.d,1);save();list();return}open((m?S.L:PH[pick('pl')])[+b.dataset.p]);$('ex').focus()};
+document.querySelectorAll('[name=pl]').forEach(e=>e.onchange=list);
+$('an').onclick=e=>{const a=e.target.dataset.a;if(!a)return;$('fs').classList.remove('fl');open('대답: '+a,1)};$('tx').onclick=()=>{if($('an').hidden)shut()};
+$('fl').onclick=()=>$('fs').classList.toggle('fl');$('dk').onclick=()=>$('fs').classList.toggle('dk');$('ex').onclick=shut;
+$('rd').onclick=function(){if(!window.speechSynthesis){this.textContent='소리 안 됨';return}const v=speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)&&v.localService),u=new SpeechSynthesisUtterance(cur);if(!v){this.textContent='소리 안 됨';return}u.voice=v;u.lang='ko-KR';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)};if(window.speechSynthesis)speechSynthesis.getVoices();
+document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Escape')shut();if(e.key==='Tab'){const F=[...$('fs').querySelectorAll('button')].filter(b=>b.offsetParent!==null),i=F.indexOf(document.activeElement);e.preventDefault();F[(i+(e.shiftKey?-1:1)+F.length)%F.length].focus()}});addEventListener('resize',()=>{if(!$('fs').hidden)fit()});list();
+})();
+</script><script src="amount-hint.js"></script>
+</body></html>

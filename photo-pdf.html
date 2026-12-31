@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서류 사진을 PDF 한 개로 – 제출 용량에 맞춰 자동으로 줄이기</title>
+<meta name="description" content="휴대폰으로 찍은 서류 사진 여러 장을 PDF 한 개로 묶습니다. 1MB, 2MB, 5MB 같은 제출 용량에 맞춰 저절로 줄이고, 신분증 앞뒤를 한 쪽에 넣을 수도 있습니다. 사진은 어디에도 보내지 않습니다.">
+<link rel="canonical" href="https://itblogtools.github.io/photo-pdf.html">
+<meta property="og:title" content="서류 사진을 PDF 한 개로 – 제출 용량에 맞춰 자동으로 줄이기">
+<meta property="og:description" content="휴대폰으로 찍은 서류 사진 여러 장을 PDF 한 개로 묶습니다. 1MB, 2MB, 5MB 같은 제출 용량에 맞춰 저절로 줄이고, 신분증 앞뒤를 한 쪽에 넣을 수도 있습니다. 사진은 어디에도 보내지 않습니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/photo-pdf.html">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}
+body{min-height:100vh}
+a{color:var(--accent)}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sitenav-inner{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.brand{color:var(--accent);font-weight:800;text-decoration:none}
+.navlinks{display:flex;gap:14px}.navlinks a{font-size:13px;color:var(--sub);text-decoration:none}
+.wrap{width:min(100%,820px);margin:0 auto;padding:18px 16px 42px;display:flex;flex-direction:column;gap:14px}
+.titlebar{font:12px ui-monospace,monospace;color:var(--sub)}.titlebar span{color:var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0;color:var(--text);letter-spacing:-.03em}
+.desc{margin:0;color:var(--sub);font-size:15px;line-height:1.75}
+.meta{font-size:12px;color:var(--sub);margin:0}
+.panel,.guide,.info,.faqitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.lbl{display:block;color:var(--sub);font-size:13px;font-weight:650;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid #3b4654;border-radius:9px;padding:12px;font:inherit;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+textarea{min-height:140px;resize:vertical}
+button,.btn{border:1px solid var(--accent);background:var(--accent);color:var(--dark);border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bigresult{border:1px solid var(--accent);border-radius:12px;padding:18px;text-align:center;background:#0c1b14}
+.bigresult .k{color:var(--sub);font-size:13px}.bigresult .v{font-size:clamp(25px,5vw,36px);font-weight:850;color:var(--accent);overflow-wrap:anywhere}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resultcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.resultcard .k{font-size:12px;color:var(--sub)}.resultcard .v{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.note,.disclaimer{font-size:13px;line-height:1.8;color:var(--sub)}
+.guide summary{cursor:pointer;color:var(--accent);font-weight:800}
+.guide ol,.guide ul,.article ol,.article ul{padding-left:22px}
+.guide li,.article li{margin:6px 0;line-height:1.8}
+.article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
+.article p{color:var(--text);line-height:1.9;margin:8px 0}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
+.progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task label{margin:0;color:var(--text);font-size:14px;font-weight:500}.task small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 4px;text-align:center;color:var(--sub);font-size:12px}
+footer a{color:var(--sub);margin:0 6px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.panel,.guide,.info{padding:15px}.fieldgrid,.resultgrid{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:12px}button{width:auto;min-height:46px}.actions button{flex:1 1 130px}}
+</style>
+<style id="ittools-char-counter-unified">
+
+:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#dde3f0!important;--text:#14213d!important;--sub:#5b6680!important;--accent:#2747e8!important;--accent-dim:#e9edff!important;--bad:#d9485f!important;--amber:#9a6a00!important;--dark:#fff!important;color-scheme:light}
+html,body{background:#f6f8fc!important;color:#14213d!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+body{min-height:100vh}
+.sitenav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)}
+.sitenav-inner{max-width:1100px!important}.sitenav .brand{color:#2747e8!important}.sitenav .navlinks a{color:#5b6680!important}
+.sitenav .navlinks a:hover,.back:hover,footer a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important}
+.titlebar,.meta,.desc,.updated{color:#5b6680!important}.titlebar .prompt{color:#2747e8!important}
+h1,h2,h3,h4,strong,b{color:#14213d}h2,.infosection h2{color:#2747e8!important}
+.guide,.panel,.startscreen,.endscreen,.qcard,.faqitem,.flashcard,.hud,.targetbox,.resultbox,.box,.card,.section-card,.tool-card,.content-card,.info-card,.stat-card,.output-card{background:#fff!important;color:#14213d!important;border-color:#dde3f0!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(20,33,61,.045)}
+.guide summary,.guide summary b{color:#2747e8!important}.guide .step,.guide .tip,.faqitem .a,.sub{color:#5b6680!important}
+.guide .step .num{background:#e9edff!important;color:#2747e8!important}
+label,.catlabel,.progresslabel,.hud .stat{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+button,.btn,button.primary,.primary,.action-btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:700;box-shadow:none}
+button:hover,.btn:hover,button.primary:hover,.primary:hover,.action-btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.chip,.setbtn,.tab{background:#fff!important;color:#5b6680!important;border:1px solid #dde3f0!important;border-radius:999px!important}
+.chip.active,.setbtn.active,.tab.active{background:#e9edff!important;color:#2747e8!important;border-color:#2747e8!important}
+.progresswrap{background:#e9edff!important;border-color:#dde3f0!important}.progressfill{background:#2747e8!important}
+.hud .val,.result,.result-value{color:#2747e8!important}
+table{border-color:#dde3f0!important}th{background:#f0f3fa!important;color:#34415f!important}
+td,th{border-color:#dde3f0!important;color:#34415f}.faqitem .q{color:#2747e8!important}
+.back{color:#5b6680!important}footer{color:#5b6680!important;border-color:#dde3f0!important}
+@media(max-width:600px){.wrap{padding:14px!important}.panel,.guide,.box{padding:16px!important}h1{font-size:21px!important;line-height:1.35}}
+
+
+
+/* 가독성 개선 v3 — 카테고리별 포인트 색상 */
+:root {
+  --read-accent:#1769AA;
+  --read-soft:#EAF3FC;
+  --read-border:#C9DDF4;
+}
+html { scroll-behavior:smooth; }
+body { line-height:1.68 !important; }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.025em; }
+p,li,label,.desc,.meta,.disclaimer,.infosection p,.infosection li {
+  line-height:1.72;
+}
+.desc,.meta,.disclaimer,.titlebar,.prompt,.infosection .muted {
+  color:#46536B !important;
+}
+.sitenav .brand,.sitenav .navlinks a:hover,.back,
+.guide summary,.infosection h2,.article h2 {
+  color:var(--read-accent) !important;
+}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,
+.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,.qcard,
+.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a {
+  border-color:var(--read-border) !important;
+}
+.guide summary,.infosection h2,.article h2 {
+  border-left:4px solid var(--read-accent);
+  padding-left:10px;
+}
+.guide .step .num,.principle .badge,.tab:not(.active) {
+  background:var(--read-soft) !important;
+  color:var(--read-accent) !important;
+  border-color:var(--read-border) !important;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,
+.actionrow button.submit {
+  background:var(--read-accent) !important;
+  border-color:var(--read-accent) !important;
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover {
+  filter:brightness(.94);
+}
+.bigresult,.resultcard.main,.drow.total {
+  background:var(--read-soft) !important;
+  border-color:var(--read-border) !important;
+}
+.bigresult .val,.resultcard.main .v,.drow.total .v {
+  color:var(--read-accent) !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input {
+  border-color:#AAB6C8 !important;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid color-mix(in srgb,var(--read-accent) 18%,transparent) !important;
+  border-color:var(--read-accent) !important;
+}
+th { background:var(--read-soft) !important; }
+code,.hashrow .val {
+  background:var(--read-soft) !important;
+  color:#26354D !important;
+}
+@media(max-width:600px) {
+  .wrap { padding-left:14px !important; padding-right:14px !important; }
+  p,li,.desc,.meta,.disclaimer { overflow-wrap:anywhere; }
+}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+
+
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+
+
+/* 막막할땐 공통 레이아웃 — char-counter.html 기준 */
+html,body{background:#f6f8fc!important;color:#14213d!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+.sitenav{width:100%!important;position:sticky!important;top:0!important;z-index:50!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)!important}
+.sitenav-inner{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+.sitenav .brand{color:#2747e8!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+.sitenav .navlinks{display:flex!important;gap:14px!important;white-space:nowrap!important}
+.sitenav .navlinks a{color:#5b6680!important;font-size:12px!important;text-decoration:none!important;padding:4px 2px!important}
+.sitenav .navlinks a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:18px 16px 30px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+.titlebar{color:#5b6680!important;font-family:'JetBrains Mono','Courier New',monospace!important;font-size:12px!important}
+.titlebar span{color:#2747e8!important}
+h1{color:#14213d!important;font-size:22px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.03em!important;margin:2px 0 4px!important}
+.desc{color:#46536b!important;font-size:14px!important;line-height:1.75!important;margin:0 0 4px!important}
+.meta{color:#5b6680!important;font-size:12px!important;line-height:1.65!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula,.task,.note{box-shadow:0 5px 18px rgba(20,33,61,.045)!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula{border-radius:14px!important}
+.guide,.panel,.info,.faqitem{background:#fff!important;border:1px solid #dde3f0!important;color:#14213d!important}
+.guide summary{color:#2747e8!important;font-weight:750!important}
+.guide li,.guide ol,.guide ul{color:#34415f!important;line-height:1.8!important}
+label,.lbl{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+button,.btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:750!important;box-shadow:none!important}
+button:hover,.btn:hover{filter:brightness(.96)!important}
+button.secondary{background:#fff!important;color:#5b6680!important;border:1px solid #cfd7e8!important}
+.resultcard{background:#fff!important;border-color:#dde3f0!important;color:#14213d!important}
+.resultcard .k,.bigresult .k{color:#5b6680!important}
+.resultcard .v{color:#14213d!important}
+.bigresult{background:#eaf0ff!important;border:1px solid #cbd6ff!important}
+.bigresult .v{color:#2747e8!important}
+.progress{background:#e9edff!important}
+.progress>i{background:#2747e8!important}
+.note{color:#46536b!important;background:#f0f5ff!important;border:1px solid #d7e2f5!important;border-radius:10px!important;padding:11px 14px!important}
+.disclaimer{color:#63330d!important;background:#fff4e8!important;border:1px solid #f0c99f!important;border-left:5px solid #c66a18!important;border-radius:12px!important;padding:14px 16px!important;line-height:1.75!important}
+.article{color:#26364d!important}
+.article h2{color:#142b4a!important;background:#eaf3fc!important;border-left:5px solid #1769aa!important;border-radius:0 10px 10px 0!important;padding:10px 13px!important;border-bottom:0!important;font-size:clamp(18px,2.1vw,21px)!important;font-weight:850!important;line-height:1.45!important;margin:30px 0 12px!important}
+.article h3{color:#1769aa!important;font-size:16px!important}
+.article p,.article li{color:#26364d!important;font-size:15.5px!important;line-height:1.85!important}
+.article a{color:#075fa8!important}
+.faqitem .q{color:#2747e8!important}.faqitem .a{color:#5b6680!important}
+footer{width:100%!important;max-width:900px!important;margin:12px auto 0!important;padding:18px 16px 34px!important;border-top:1px dashed #dde3f0!important;text-align:center!important;color:#5b6680!important;font-size:13px!important;line-height:1.9!important;background:transparent!important}
+footer a{color:#5b6680!important;margin:0 8px!important}
+@media(max-width:760px){.wrap{width:100%!important;padding:14px 14px 26px!important}.sitenav-inner{flex-wrap:wrap!important;gap:8px!important}.sitenav .navlinks{flex-wrap:wrap!important;gap:6px 10px!important;white-space:normal!important}.sitenav .navlinks a{font-size:13px!important;line-height:1.5!important}.panel,.guide,.info{padding:16px!important}.fieldgrid,.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}.actions button{flex:1 1 130px!important}}
+@media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
+
+</style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
+</head><body>
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html" class="brand" style="font-family:inherit!important">막막할땐</a>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
+  </div>
+</nav>
+<main class="wrap">
+<style>.article th,.article td{word-break:keep-all}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0}.btns button,.btns .lb{padding:11px 14px;min-height:44px}.btns .lb{position:relative;display:inline-flex;align-items:center;margin:0;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;font-weight:800;font-size:15px;cursor:pointer}.lb input[type=file]{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.lb:focus-within{outline:3px solid #9db4ff}.sub2{background:#fff!important;color:var(--accent)!important;border:1px solid var(--accent)!important}.panel{gap:12px}.panel h2{margin:0;font-size:18px}.panel [hidden],main [hidden]{display:none!important}.msg{min-height:1.5em;font-weight:700;margin:0;font-size:15px}.small{font-size:14px;color:#56617a;margin:0;line-height:1.65}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fieldgrid>div{min-width:0}.fieldgrid .full{grid-column:1/-1}.panel textarea{min-height:74px}.msg:empty{min-height:0;margin-top:-12px}main{word-break:keep-all;overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips label{position:relative;margin:0;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chips span{display:flex;align-items:center;min-height:42px;padding:7px 13px;border:1px solid #c5cde0;border-radius:99px;background:#fff;font-size:15px;font-weight:600;color:#14213d}.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}.chips input:focus-visible+span{outline:3px solid #9db4ff}.x{white-space:nowrap;background:none!important;border:0!important;color:#56617a!important;min-height:44px;padding:6px 10px!important;font-weight:600!important;text-decoration:underline;font-size:14px}.empty{color:#56617a;border:1px dashed #c5cde0;border-radius:10px;padding:16px;text-align:center;font-size:15px;margin:0}.rowlist{list-style:none;margin:0;padding:0}.rowlist li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dde3f0;padding:9px 0}.rowlist li>div{flex:1;min-width:0;overflow-wrap:anywhere}.rowlist b{display:block}.dt{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}.dt th,.dt td{border:1px solid #cfd8ea;padding:8px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.dt th{background:#eef2fb}.dt .r{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}@media(max-width:560px){.fieldgrid{grid-template-columns:1fr}.fieldgrid.k2{grid-template-columns:1fr 1fr}}.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}.pc{border:1px solid #cfd8ea;border-radius:12px;padding:8px;min-width:0}.pc .im{height:150px;display:flex;align-items:center;justify-content:center;background:#eef2fb;border-radius:8px;overflow:hidden}.pc img{max-width:100%;max-height:150px}.pc p{margin:6px 0;font-size:13.5px;font-weight:700}.pc .cb{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.pc .cb button{padding:0!important;min-height:44px;background:#fff!important;border:1px solid #c5cde0!important;color:#14213d!important;font-size:16px}.done{background:#e6f6ec;border:1px solid #a9dcbd;border-radius:12px;padding:14px;font-weight:700;color:#0f4d2e}.done a{display:inline-flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;margin:10px 8px 0 0}.done a+a{background:#fff;color:var(--accent);border:1px solid var(--accent)}@media print{body{background:#fff!important}nav.sitenav,footer,main>*:not(#out),#out .btns,#out .noprint,#out .msg{display:none!important}#out{border:0!important;padding:0!important;box-shadow:none!important;display:block!important;color:#000}main.wrap{width:100%!important;max-width:none!important;padding:0!important}}</style>
+<div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-daily">생활·건강·학습</a></div>
+<h1>서류 사진을 PDF 한 개로</h1><p class="desc">제출하는 곳의 용량 제한만 고르세요. 사진을 줄여 PDF 한 개로 묶어 드립니다. 사진은 이 기기 밖으로 나가지 않습니다.</p>
+<style>.keep{border:1px solid #cfd8ea;border-radius:12px;background:#fff;color:#14213d}.keep summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;line-height:1.5;list-style:none}.keep summary::-webkit-details-marker{display:none}.keep summary::after{content:"관리 ▾";margin-left:auto;color:#2747e8;font-weight:700}.keep[open] summary::after{content:"닫기 ▴"}.kbadge{background:#e4eaff;color:#1f3bc4;border-radius:99px;padding:3px 11px;font-weight:800;white-space:nowrap}.keep.off .kbadge,.keep.none summary::after{content:"자세히 ▾"}.keep.none[open] summary::after{content:"닫기 ▴"}.keep.none .kbadge{background:#dff5e8;color:#0f6239}.kstate{color:#4b5876}.kin{padding:2px 14px 14px;font-size:14.5px;line-height:1.7}.kin ul{margin:0 0 10px;padding-left:19px}.kin .ksw{display:flex;gap:9px;align-items:center;font-size:15px;color:#14213d;margin:0 0 12px;min-height:44px}.kin .kbt{display:flex;flex-wrap:wrap;gap:8px}.kin .kbt button,.kin .kbt label{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid #2747e8!important;background:#fff!important;color:#2747e8!important;font-size:14.5px;font-weight:700;cursor:pointer;position:relative}.kin .kbt .kdel{border-color:#b3261e!important;color:#b3261e!important}.kin .kbt input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.kin .kbt label:focus-within{outline:3px solid #9db4ff}.kmsg{margin:8px 0 0;font-weight:700;min-height:1.5em}@media print{.keep{display:none!important}}</style><details class="keep none" id="keepNone"><summary><span class="kbadge">저장 안 함</span><span class="kstate">사진은 밖으로 보내지 않아요</span></summary><div class="kin"><ul><li>사진은 이 기기 안에서만 처리하고, 어디에도 보내지 않습니다.</li><li>화면을 닫거나 새로고침하면 모두 사라집니다. 필요한 결과는 파일로 받아 두세요.</li><li>광고와 접속 기록은 <a href="privacy.html">개인정보처리방침</a>에서 볼 수 있습니다.</li></ul></div></details>
+<details class="guide"><summary>사용 방법 보기</summary><ol><li>사진을 넣습니다. 여러 장을 한꺼번에 골라도 됩니다.</li><li>화살표로 순서를 바꾸고, 누운 사진은 돌립니다.</li><li>제출하는 곳이 정한 용량을 고릅니다.</li><li>“PDF 만들기”를 누르고, 글씨가 읽히는지 열어 본 뒤 저장합니다.</li></ol><p class="note">주민등록번호 뒷자리처럼 가려야 할 곳이 있으면 먼저 <a href="photo-mask.html">신분증·서류 가리기</a>에서 가린 뒤 넣으세요.</p></details>
+<section class="panel"><div class="btns"><span class="lb">사진 넣기<input type="file" id="f" accept="image/*" multiple aria-label="사진 넣기"></span><button type="button" id="cl" class="sub2">모두 빼기</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p><div class="pl" id="pl"></div>
+<div><span class="lbl">제출 용량 제한</span><div class="chips" role="radiogroup"><label><input type="radio" name="sz" value="제한 없음"><span>제한 없음</span></label><label><input type="radio" name="sz" value="10MB"><span>10MB</span></label><label><input type="radio" name="sz" value="5MB" checked><span>5MB</span></label><label><input type="radio" name="sz" value="3MB"><span>3MB</span></label><label><input type="radio" name="sz" value="2MB"><span>2MB</span></label><label><input type="radio" name="sz" value="1MB"><span>1MB</span></label><label><input type="radio" name="sz" value="500KB"><span>500KB</span></label></div></div>
+<div class="fieldgrid"><div><label for="ly">한 쪽에 넣을 사진</label><select id="ly"><option value="1">1장 (서류)</option><option value="2">2장 (신분증 앞뒤, 통장)</option></select></div><div><label for="pg">종이 크기</label><select id="pg"><option value="a4">A4에 맞추기</option><option value="fit">사진 모양 그대로</option></select></div><div><label for="cr">색</label><select id="cr"><option value="c">찍은 그대로</option><option value="g">흑백으로 또렷하게</option></select></div><div><label for="fn">파일 이름</label><input id="fn" type="text" maxlength="50" placeholder="예: 재직증명서"></div></div>
+<div class="btns"><button type="button" id="mk">PDF 만들기</button></div><p class="msg" id="msg2" role="status" aria-live="polite"></p><div id="res"></div></section>
+<section class="article"><h2>용량을 고르는 방법</h2><div class="tablewrap"><table><thead><tr><th>받는 곳</th><th>고를 것</th></tr></thead><tbody><tr><td>용량이 적혀 있음</td><td>적힌 숫자와 같거나 작은 것</td></tr><tr><td>이메일로 보냄</td><td>10MB (받는 쪽 메일함이 꽉 차지 않게)</td></tr><tr><td>적혀 있지 않음</td><td>5MB부터 시도</td></tr></tbody></table></div><p>서류가 여러 장인데 1MB 이하로 줄이면 작은 글씨가 뭉개질 수 있습니다. 만든 뒤 <b>가장 작은 글씨를 키워서</b> 읽어 보세요. 흐리면 파일을 둘로 나누거나 “흑백으로 또렷하게”를 골라 보세요.</p><h2>깨끗하게 찍는 방법</h2><ul><li>서류 바로 위에서 찍습니다. 비스듬하면 글씨 크기가 달라집니다.</li><li>그림자가 지면 창가로 옮기고, 플래시는 번쩍이는 자국이 남으니 끕니다.</li><li>네 귀퉁이가 모두 나오게 찍습니다. 잘린 서류는 다시 내라고 할 수 있습니다.</li><li>신분증은 어두운 바닥에 놓으면 가장자리가 잘 보입니다.</li></ul><h2>원본을 내야 하는 곳도 있습니다</h2><p>사진으로 만든 PDF는 사본입니다. 등본이나 증명서는 정부24에서 받은 <b>원래 PDF 파일</b>을 그대로 내는 편이 낫습니다. 다시 사진으로 찍으면 문서가 진짜인지 확인하는 표시가 읽히지 않을 수 있습니다.</p><a class="cta" href="guide-id-photo.html" style="display:block;padding:15px 18px;border:1px solid var(--accent);border-radius:12px;font-weight:800;text-align:center;text-decoration:none">신분증 사진, 보내도 되는 곳과 안 되는 곳 →</a></section>
+<section class="article"><h2>자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 다른 사이트와 무엇이 다른가요?</div><div class="a">사진을 서버에 올리지 않고, 제출 용량을 고르면 알맞은 크기를 저절로 찾습니다. 신분증이나 통장처럼 남에게 맡기기 꺼려지는 사진에 맞춰 만들었습니다.</div></div><div class="faqitem"><div class="q">Q. 사진 속 위치 정보도 들어가나요?</div><div class="a">들어가지 않습니다. 사진을 다시 그려서 넣기 때문에 찍은 곳과 휴대폰 정보는 빠집니다. 다만 사진에 보이는 글자와 배경은 그대로 남습니다.</div></div><div class="faqitem"><div class="q">Q. 아이폰 사진이 안 열려요.</div><div class="a">사파리에서는 대부분 열립니다. 컴퓨터의 크롬에서는 HEIC 사진을 열지 못할 수 있으니 JPG로 바꾸거나 아이폰에서 바로 만들어 주세요.</div></div><div class="faqitem"><div class="q">Q. PDF 파일도 함께 묶을 수 있나요?</div><div class="a">아직은 사진만 묶을 수 있습니다.</div></div></section>
+<p class="disclaimer">안내: 사진을 묶어 주는 도구이며, 내는 곳이 사본을 받아 주는지는 먼저 확인하세요.</p>
+<p class="meta">무료 · 회원가입 없음 · 최종 업데이트 2026-12-31</p>
+</main>
+<footer>
+  <div>막막할땐 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
+  <div style="margin-top:6px;">
+    <a href="index.html">전체 도구</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="contact.html">문의하기</a>
+  </div>
+</footer><script>
+(function(){const $=i=>document.getElementById(i),P2=n=>(n<10?'0':'')+n,WD='일월화수목금토',won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+P2(d.getMonth()+1)+'-'+P2(d.getDate())};
+const kd=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return y+'. '+m+'. '+d+'. ('+WD[new Date(y,m-1,d).getDay()]+')'};
+const pick=n=>{const e=document.querySelector('[name="'+n+'"]:checked');return e?e.value:''},setPick=(n,v)=>document.querySelectorAll('[name="'+n+'"]').forEach(e=>{e.checked=e.value===v});
+function down(name,data,type){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}
+function copy(t,m,ok){const old=()=>{const a=document.createElement('textarea');let r=false;a.value=t;document.body.appendChild(a);a.select();try{r=document.execCommand('copy')}catch(e){}a.remove();$(m).textContent=r?ok:'복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{$(m).textContent=ok},old);else old()}
+const csv=R=>'\ufeff'+R.map(r=>r.map(v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
+let L=[],busy=false,url='';const MAXN=40,fz=n=>n<1048576?Math.max(1,Math.round(n/1024))+'KB':(n/1048576).toFixed(2)+'MB';
+const open=s=>new Promise((ok,no)=>{const m=new Image();m.onload=()=>ok(m);m.onerror=no;m.src=s});
+function gone(){if(url){URL.revokeObjectURL(url);url=''}$('res').innerHTML='';$('msg2').textContent=''}
+function show(){$('pl').innerHTML=L.map((p,i)=>'<div class="pc"><div class="im"><img alt="'+(i+1)+'번째 사진" src="'+p.u+'" style="transform:rotate('+p.r+'deg)'+(p.r%180?' scale(.72)':'')+'"></div><p>'+(i+1)+'번째</p><div class="cb"><button type="button" data-a="up" data-i="'+i+'" aria-label="앞으로" '+(i?'':'disabled')+'>←</button><button type="button" data-a="dn" data-i="'+i+'" aria-label="뒤로" '+(i<L.length-1?'':'disabled')+'>→</button><button type="button" data-a="ro" data-i="'+i+'" aria-label="오른쪽으로 돌리기">↻</button><button type="button" data-a="rm" data-i="'+i+'" aria-label="빼기">✕</button></div></div>').join('');$('cl').hidden=!L.length;$('mk').disabled=!L.length||busy;gone()}
+$('f').onchange=async function(){const F=[...this.files];this.value='';let bad=0,over=0;$('msg').textContent='사진을 여는 중입니다.';for(const f of F){if(L.length>=MAXN){over++;continue}const u=URL.createObjectURL(f);try{await open(u);L.push({u,r:0})}catch(e){bad++;URL.revokeObjectURL(u)}}show();$('msg').textContent=(L.length?'사진 '+L.length+'장이 들어 있습니다.':'')+(bad?' 열지 못한 파일이 '+bad+'개 있습니다. JPG나 PNG 사진으로 넣어 주세요.':'')+(over?' 40장까지만 넣을 수 있습니다.':'')};
+$('pl').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='up')L.splice(i-1,0,L.splice(i,1)[0]);if(a==='dn')L.splice(i+1,0,L.splice(i,1)[0]);if(a==='ro')L[i].r=(L[i].r+90)%360;if(a==='rm')URL.revokeObjectURL(L.splice(i,1)[0].u);show();$('msg').textContent=L.length?'사진 '+L.length+'장이 들어 있습니다.':'사진을 모두 뺐습니다.'};
+$('cl').onclick=()=>{if(busy)return;L.forEach(p=>URL.revokeObjectURL(p.u));L=[];show();$('msg').textContent='사진을 모두 뺐습니다.'};
+document.querySelectorAll('[name=sz],#ly,#pg,#cr').forEach(e=>e.addEventListener('change',gone));
+async function jpg(p,max,q,gray){const m=await open(p.u),k=Math.min(1,max/Math.max(m.naturalWidth,m.naturalHeight)),w=Math.max(1,Math.round(m.naturalWidth*k)),h=Math.max(1,Math.round(m.naturalHeight*k)),t=p.r%180,c=document.createElement('canvas');c.width=t?h:w;c.height=t?w:h;const x=c.getContext('2d',{willReadFrequently:gray});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.translate(c.width/2,c.height/2);x.rotate(p.r*Math.PI/180);x.drawImage(m,-w/2,-h/2,w,h);
+  if(gray){const d=x.getImageData(0,0,c.width,c.height),a=d.data,H=new Uint32Array(256);for(let i=0;i<a.length;i+=4){const g=(a[i]*77+a[i+1]*150+a[i+2]*29)>>8;a[i]=g;H[g]++}const n=a.length/4;let lo=0,hi=255,s=0;while(lo<255&&(s+=H[lo])<n*.01)lo++;s=0;while(hi>0&&(s+=H[hi])<n*.25)hi--;if(hi-lo<40){lo=0;hi=255}for(let i=0;i<a.length;i+=4){const v=(a[i]-lo)*255/(hi-lo);a[i]=a[i+1]=a[i+2]=v}x.putImageData(d,0,0)}
+  const b=await new Promise((ok,no)=>c.toBlob(v=>v?ok(v):no(new Error('blob')),'image/jpeg',q)),o={w:c.width,h:c.height,d:new Uint8Array(await b.arrayBuffer())};c.width=c.height=0;return o}
+function pdf(J,per,fit){const E=new TextEncoder(),A=[],off=[];let len=0;const put=v=>{const b=typeof v==='string'?E.encode(v):v;A.push(b);len+=b.length},obj=(n,s)=>{off[n]=len;put(n+' 0 obj\n'+s+'\nendobj\n')};put('%PDF-1.4\n');put(new Uint8Array([37,226,227,207,211,10]));const G=[];for(let i=0;i<J.length;i+=per)G.push(J.slice(i,i+per));let n=3;const kids=[];
+  G.forEach(g=>{const M=fit?0:28,wide=per===1&&g[0].w>g[0].h;let W=wide?841.89:595.28,H=wide?595.28:841.89;if(fit){W=595.28;H=g.reduce((s,j)=>s+W*j.h/j.w,0)+(g.length-1)*12}const pn=n++,cn=n++,im=g.map(()=>n++);kids.push(pn+' 0 R');let s='',top=H-M;g.forEach((j,k)=>{let w,h,x,y;if(fit){w=W;h=W*j.h/j.w;x=0;y=top-h;top=y-12}else{const bh=(H-2*M-(per-1)*20)/per,f=Math.min((W-2*M)/j.w,bh/j.h);w=j.w*f;h=j.h*f;x=(W-w)/2;y=H-M-k*(bh+20)-bh+(bh-h)/2}s+='q '+[w,0,0,h,x,y].map(v=>v.toFixed(2)).join(' ')+' cm /I'+k+' Do Q\n'});
+    obj(pn,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+W.toFixed(2)+' '+H.toFixed(2)+']/Resources<</XObject<<'+im.map((v,k)=>'/I'+k+' '+v+' 0 R').join('')+'>>>>/Contents '+cn+' 0 R>>');obj(cn,'<</Length '+s.length+'>>\nstream\n'+s+'endstream');
+    g.forEach((j,k)=>{off[im[k]]=len;put(im[k]+' 0 obj\n<</Type/XObject/Subtype/Image/Width '+j.w+'/Height '+j.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+j.d.length+'>>\nstream\n');put(j.d);put('\nendstream\nendobj\n')})});
+  obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,'<</Type/Pages/Kids['+kids.join(' ')+']/Count '+kids.length+'>>');const at=len;put('xref\n0 '+n+'\n0000000000 65535 f \n');for(let i=1;i<n;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');put('trailer\n<</Size '+n+'/Root 1 0 R>>\nstartxref\n'+at+'\n%%EOF');return {b:new Blob(A,{type:'application/pdf'}),n:kids.length}}
+const Q=[[2400,.86],[2200,.78],[2000,.72],[1800,.66],[1600,.6],[1400,.54],[1200,.48],[1000,.42],[850,.36],[700,.3]],LIM={'제한 없음':Infinity,'10MB':1e7,'5MB':5e6,'3MB':3e6,'2MB':2e6,'1MB':1e6,'500KB':5e5};
+$('mk').onclick=async()=>{if(!L.length||busy)return;busy=true;gone();$('mk').disabled=true;const lim=LIM[pick('sz')],per=+$('ly').value,fit=$('pg').value==='fit',gray=$('cr').value==='g';
+  try{const make=async k=>{const J=[];for(let i=0;i<L.length;i++){$('msg2').textContent='알맞은 크기를 찾는 중입니다. '+(i+1)+' / '+L.length+'장';J.push(await jpg(L[i],Q[k][0],Q[k][1],gray));await new Promise(r=>setTimeout(r))}return {...pdf(J,per,fit),k}};
+    let best=await make(0);if(best.b.size>lim){let lo=1,hi=Q.length-1;best=null;while(lo<hi){const m=(lo+hi)>>1,r=await make(m);if(r.b.size<=lim){best=r;hi=m}else lo=m+1}if(!best||best.k!==lo)best=await make(lo)}
+    const over=best.b.size>lim,nm=($('fn').value.trim().replace(/[\\/:*?"<>|]/g,'')||'서류-'+ymd())+'.pdf';url=URL.createObjectURL(best.b);$('msg2').textContent='';$('res').innerHTML='<div class="done">'+best.n+'쪽 · '+fz(best.b.size)+(over?'<br>더 줄이면 글씨를 읽기 어려워 여기서 멈췄습니다. 고른 용량보다 크니 파일을 나눠 주세요.':best.k>=7?'<br>많이 줄였습니다. 작은 글씨가 읽히는지 꼭 확인하세요.':'')+'<br><a href="'+url+'" download="'+esc(nm)+'">PDF 저장하기</a><a href="'+url+'" target="_blank">열어서 확인</a></div>'}
+  catch(e){$('msg2').textContent='PDF를 만들지 못했습니다. 사진 수를 줄여 다시 해 보세요.'}busy=false;$('mk').disabled=false};
+window.addEventListener('beforeunload',e=>{if(L.length&&!url){e.preventDefault();e.returnValue=''}});show();
+})();
+</script><script src="amount-hint.js"></script>
+</body></html>
