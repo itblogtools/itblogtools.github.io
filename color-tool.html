@@ -4,7 +4,7 @@
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="HEX, RGB, HSL 색상 코드를 동시에 변환하고 어울리는 추천 팔레트를 만들어주는 컬러 코드 변환기입니다.">
 <link rel="canonical" href="https://itblogtools.github.io/color-tool.html">
 <title>컬러 코드 변환기 (HEX·RGB·HSL)</title>
@@ -81,7 +81,7 @@
     flex:1;aspect-ratio:1/1;border-radius:8px;border:1px solid var(--line);cursor:pointer;
     display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px;
   }
-  .swatch span{font-size:9px;color:rgba(255,255,255,0.8);background:rgba(0,0,0,0.35);padding:1px 4px;border-radius:4px;}
+  .swatch span{max-width:100%;overflow-wrap:anywhere;font-size:9px;color:rgba(255,255,255,0.8);background:rgba(0,0,0,0.35);padding:1px 4px;border-radius:4px;}
   .sectiontitle{font-size:12px;color:var(--amber);font-weight:700;margin-top:4px;}
   .infosection table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px;}
   .infosection th,.infosection td{border:1px solid var(--line);padding:8px 9px;text-align:left;line-height:1.6;vertical-align:top;word-break:keep-all !important;overflow-wrap:break-word !important;}
@@ -297,6 +297,7 @@ code,.hashrow .val {
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itblogtools.github.io/color-tool.html">
 <meta property="og:site_name" content="막막할땐">
+<style>@media(max-width:600px){main table,.wrap table{display:block;overflow-x:auto}}</style>
 </head>
 <body>
 <nav class="sitenav">
