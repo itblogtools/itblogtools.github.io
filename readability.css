@@ -1,5 +1,5 @@
 /* 도구 페이지의 글자 대비와 작은 화면 넘침을 바로잡는 공용 스타일입니다. 각 페이지의 마지막 스타일로 불러옵니다. */
-html:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#d3dbea!important;--text:#14213d!important;--sub:#526079!important;--accent:#2747e8!important;--accent-dim:#c9d4fb!important;--bad:#c62f48!important;--amber:#8a5d00!important;--dark:#fff!important}
+html:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#d3dbea!important;--text:#14213d!important;--sub:#526079!important;--accent:#2747e8!important;--accent-dim:#c9d4fb!important;--bad:#c62f48!important;--good:#18794e!important;--amber:#8a5d00!important;--dark:#fff!important}
 .wrap b:not([class]){color:#102b50}
 .wrap .q{color:#1d3fae!important}
 .wrap .baseline-note{background:#fff8ea!important;color:#4a4030!important}.wrap .baseline-note *{color:inherit!important}
@@ -14,3 +14,8 @@ html:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#d3dbea!important
 .convertcol{width:100%}
 .wrap table{max-width:100%}
 @media(max-width:600px){.infosection table,.article table{display:block;overflow-x:auto}}
+
+/* 아래쪽 안내 글씨를 또렷하게, 작은 버튼을 누르기 쉽게 */
+footer,footer div,footer a{color:#5b6680!important}
+.copybtn,.copy-btn,.delbtn,.removebtn{min-height:38px}
+#currencyResult,#unitResult{min-height:44px}
