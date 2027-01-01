@@ -353,7 +353,7 @@ const db=()=>DB||(DB=new Promise((ok,no)=>{const r=indexedDB.open('homeRecord',1
 const tx=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('p',m),q=f(t.objectStore('p'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})};
 const used=()=>new Set(S.L.flatMap(x=>[...x.a,...x.b].map(p=>p.id)));
 const keepP=()=>tx('readwrite',s=>{used().forEach(i=>P[i]&&s.put(P[i],i))});
-Keep.extra({size:async()=>[...used()].reduce((a,i)=>a+(P[i]||'').length,0),clear:()=>tx('readwrite',s=>s.clear()),on:()=>keepP().catch(()=>{$('msg').textContent='사진을 저장할 공간이 부족합니다. 파일로 보관해 주세요.'}),out:async()=>{const o={};used().forEach(i=>o[i]=P[i]);return o},put:o=>tx('readwrite',s=>{s.clear();Object.keys(o).forEach(k=>{if(/^data:image\/jpeg;base64,/.test(o[k]))s.put(o[k],k)})})});
+Keep.extra({size:async()=>[...used()].reduce((a,i)=>a+(P[i]||'').length,0),clear:()=>tx('readwrite',s=>s.clear()),on:()=>keepP().catch(()=>{$('msg').textContent='사진을 저장할 공간이 부족합니다. 파일로 보관해 주세요.'}),out:async()=>{const o={};used().forEach(i=>o[i]=P[i]);return o},put:o=>tx('readwrite',s=>{s.clear();Object.keys(o).forEach(k=>{if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(o[k]))s.put(o[k],k)})})});
 const cnt=()=>S.L.length?S.L.length+'곳, 사진 '+used().size+'장':(S.n||S.i||S.o||Object.values(S.m).some(Boolean)?'집 정보':'');
 const save=()=>Keep.save(S,cnt());
 /* 사진 안에 적힌 찍은 때 읽기 */

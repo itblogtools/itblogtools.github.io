@@ -397,7 +397,7 @@ code,.hashrow .val {
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="qrcode.js"></script>
 <script>
 (function(){
   var qrInput = document.getElementById('qrInput');
@@ -424,14 +424,29 @@ code,.hashrow .val {
       return;
     }
     qrcodeEl.innerHTML = '';
-    qr = new QRCode(qrcodeEl, {
-      text: text,
-      width: currentSize,
-      height: currentSize,
-      colorDark: '#000000',
-      colorLight: '#ffffff',
-      correctLevel: QRCode.CorrectLevel.M
-    });
+    // 한글도 바르게 읽히도록 UTF-8로 넣고, 인식이 잘 되게 둘레에 흰 여백을 둔다
+    try {
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      qr = qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+    } catch (e) {
+      downloadBtn.style.display = 'none';
+      var over = document.createElement('div');
+      over.className = 'placeholder';
+      over.textContent = '글이 너무 길어 QR코드에 담을 수 없습니다. 조금 줄여 주세요.';
+      qrcodeEl.appendChild(over);
+      return;
+    }
+    var n = qr.getModuleCount(), all = n + 8, dot = Math.max(1, Math.ceil(currentSize / all)), c = document.createElement('canvas');
+    c.width = c.height = all * dot;
+    c.style.cssText = 'width:' + currentSize + 'px;max-width:100%;height:auto;image-rendering:pixelated';
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', '만든 QR코드');
+    var g = c.getContext('2d');
+    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#000';
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (qr.isDark(y, x)) g.fillRect((x + 4) * dot, (y + 4) * dot, dot, dot);
+    qrcodeEl.appendChild(c);
     downloadBtn.style.display = 'inline-block';
   }
 

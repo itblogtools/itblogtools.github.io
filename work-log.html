@@ -349,7 +349,8 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}cat
 function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
 function down(name,data,type){var u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},20000)}
 function copy(t,done){function old(){var a=document.createElement('textarea'),ok=false;a.value=t;document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove();done(ok)}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},old);else old()}
-function readJson(inp,cb){var f=inp.files[0];inp.value='';if(!f)return;var r=new FileReader();r.onload=function(){var v=null;try{v=JSON.parse(r.result)}catch(e){}cb(v)};r.onerror=function(){cb(null)};r.readAsText(f)}
+function clean(v){return typeof v==='string'?v.replace(/<(?=[a-z\/!?])/gi,'＜').replace(/"/g,'”'):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.keys(v).reduce(function(o,k){if(k!=='__proto__')o[clean(k)]=clean(v[k]);return o},{}):v}
+function readJson(inp,cb){var f=inp.files[0];inp.value='';if(!f)return;var r=new FileReader();r.onload=function(){var v=null;try{v=clean(JSON.parse(r.result))}catch(e){}cb(v)};r.onerror=function(){cb(null)};r.readAsText(f)}
 
 var Y27=new Date()>=new Date('2027-01-01T00:00:00'),MW=Y27?10700:10320,KEY='workLog',S=load(KEY),edit=null;
 function nj(n){return {name:n,wage:MW,wk:18,five:false,recs:[],on:0,abs:{},paid:{}}}

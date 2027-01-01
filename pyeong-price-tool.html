@@ -471,7 +471,7 @@ function compareProps(props, refPy){
     var L=el('propList');L.innerHTML='';
     props.forEach(function(p){
       var c=document.createElement('div');c.className='propcard';
-      c.innerHTML='<div class="toprow"><input type="text" placeholder="매물 이름 (선택)" value="'+p.name.replace(/"/g,'&quot;')+'" data-f="name" data-id="'+p.id+'"><button class="removebtn" data-rm="'+p.id+'">삭제</button></div>'+
+      c.innerHTML='<div class="toprow"><input type="text" placeholder="매물 이름 (선택)" value="'+p.name.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')+'" data-f="name" data-id="'+p.id+'"><button class="removebtn" data-rm="'+p.id+'">삭제</button></div>'+
         '<div class="unitToggle"><div class="unitbtn '+(p.unit==='pyeong'?'active':'')+'" data-u="pyeong" data-id="'+p.id+'">평</div><div class="unitbtn '+(p.unit==='m2'?'active':'')+'" data-u="m2" data-id="'+p.id+'">㎡</div></div>'+
         '<div class="fieldrow3"><div class="fieldcol"><label>면적 ('+(p.unit==='pyeong'?'평':'㎡')+')</label><input type="number" step="0.1" value="'+p.area+'" data-f="area" data-id="'+p.id+'"></div>'+
         '<div class="fieldcol"><label>가격 (만원)</label><input type="number" step="100" value="'+p.price+'" data-f="price" data-amt="man" data-id="'+p.id+'"></div>'+
@@ -493,7 +493,7 @@ function compareProps(props, refPy){
     var h='<tr><th>순위</th><th>매물</th><th>면적</th><th>가격</th><th>평당가</th><th>㎡당가</th>'+(hasEx?'<th>전용 평당가</th>':'')+'<th>최저 대비</th><th>'+ref+'평 환산</th></tr>';
     var labels={supply:'공급',exclusive:'전용',contract:'계약'};
     r.rows.forEach(function(x,i){
-      h+='<tr><td'+(i===0?' class="best"':'')+'>'+(i+1)+'위</td><td>'+x.name+'</td><td>'+x.py.toFixed(1)+'평 ('+x.m2.toFixed(1)+'㎡) '+labels[x.basis]+'</td><td>'+eok(x.price)+'</td><td'+(i===0?' class="best"':'')+'>'+Math.round(x.perPy).toLocaleString()+'만</td><td>'+Math.round(x.perM2).toLocaleString()+'만</td>'+(hasEx?'<td>'+(x.exPy?Math.round(x.exPy).toLocaleString()+'만':'-')+'</td>':'')+'<td>'+(i===0?'기준':'+'+(x.vsMin*100).toFixed(1)+'%')+'</td><td>'+eok(x.atRef)+'</td></tr>';
+      h+='<tr><td'+(i===0?' class="best"':'')+'>'+(i+1)+'위</td><td>'+String(x.name).replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td><td>'+x.py.toFixed(1)+'평 ('+x.m2.toFixed(1)+'㎡) '+labels[x.basis]+'</td><td>'+eok(x.price)+'</td><td'+(i===0?' class="best"':'')+'>'+Math.round(x.perPy).toLocaleString()+'만</td><td>'+Math.round(x.perM2).toLocaleString()+'만</td>'+(hasEx?'<td>'+(x.exPy?Math.round(x.exPy).toLocaleString()+'만':'-')+'</td>':'')+'<td>'+(i===0?'기준':'+'+(x.vsMin*100).toFixed(1)+'%')+'</td><td>'+eok(x.atRef)+'</td></tr>';
     });
     T.innerHTML=h;
   }

@@ -29,6 +29,8 @@
   };
   window.addEventListener('storage',function(e){if(e.key===KEY&&SW&&on){stale=true;B.open=true;say('다른 창에서 이 기록이 바뀌었습니다. 새로고침한 뒤 이어서 적어 주세요.')}});
   window.addEventListener('beforeunload',function(e){if(!pass&&SW&&!on&&count){e.preventDefault();e.returnValue=''}});
+  // 남이 고친 보관 파일에 실행되는 코드가 섞여 있어도 글자로만 남게 한다
+  function clean(v){return typeof v==='string'?v.replace(/<(?=[a-z\/!?])/gi,'＜').replace(/"/g,'”'):Array.isArray(v)?v.map(clean):v&&typeof v==='object'?Object.keys(v).reduce(function(o,k){if(k!=='__proto__')o[clean(k)]=clean(v[k]);return o},{}):v}
   function reload(){pass=true;location.reload()}
   if(SW)$('kpT').onchange=async function(){on=this.checked;put(KEY+'_keep',on?'1':'0');
     if(on){if(mem!=null&&count)failed=!put(KEY,JSON.stringify(mem));if(X&&X.on)await X.on();say('저장을 켰습니다. 이 기기의 이 브라우저에만 남습니다.')}
@@ -42,7 +44,7 @@
     say('“'+n+'” 파일을 만들었습니다. 내려받기 폴더에서 찾아 안전한 곳에 두세요. 파일은 잠겨 있지 않으니 아무에게나 보내지 마세요.')};
   $('kpI').onchange=function(){var file=this.files[0],me=this;if(!file)return;var r=new FileReader();
     r.onerror=function(){say('파일을 읽지 못했습니다.')};
-    r.onload=async function(){me.value='';var o=null;try{o=JSON.parse(r.result);JSON.parse(o.data)}catch(e){o=null}
+    r.onload=async function(){me.value='';var o=null;try{o=JSON.parse(r.result);o.data=JSON.stringify(clean(JSON.parse(o.data)));o.extra=clean(o.extra||{})}catch(e){o=null}
       if(!o||o.key!==KEY)return say('이 도구에서 만든 보관 파일이 아닙니다.');
       if(!confirm(((SW?count:get(KEY))?'지금 기록을 지우고 파일의 기록으로 바꿉니다. ':'')+'불러온 기록은 이 기기에 저장됩니다. 계속할까요?'))return;
       var old=get(KEY);if(!put(KEY,o.data)){return say('저장 공간이 부족하거나 저장이 막혀 있어 불러오지 못했습니다.')}

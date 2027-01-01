@@ -19,3 +19,14 @@ html:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#d3dbea!important
 footer,footer div,footer a{color:#5b6680!important}
 .copybtn,.copy-btn,.delbtn,.removebtn{min-height:38px}
 #currencyResult,#unitResult{min-height:44px}
+
+/* 글 비교 결과를 밝은 바탕에서 읽기 쉽게 */
+.wrap .diffline.added{background:#e3f5e8;color:#14532d}
+.wrap .diffline.removed{background:#fde8ea;color:#8f1d30}
+.wrap .diffline .marker{color:inherit}
+/* 휴대폰에서도 짝 맞추기 카드가 한 화면에 보이게 */
+#memoryBoard[style*="repeat(4"]{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+#memoryBoard[style*="repeat(3"]{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#memoryBoard button{width:100%;min-width:0;min-height:64px;padding:8px 2px;font-size:26px}
+/* 복사 버튼이 결과 글자를 가리지 않게 */
+.outputwrap textarea{padding-right:72px}

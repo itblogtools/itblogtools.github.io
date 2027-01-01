@@ -474,6 +474,8 @@ code,.hashrow .val {
 
   document.getElementById('sampleBtn').addEventListener('click', function(){
     input.value = '{"blog":"IT 정보 블로그","tools":["게임","PC사양체크","비밀번호생성기","JSON포맷터"],"visitors":12500,"active":true,"meta":{"lastUpdated":"2026-08-21","tags":["IT","개발","도구"]}}';
+    statusBox.className = 'status idle';
+    statusBox.textContent = '예시를 넣었습니다. \'정렬\' 버튼을 눌러보세요.';
   });
 
   document.getElementById('copyBtn').addEventListener('click', function(){
