@@ -369,4 +369,5 @@ $('funDocs').innerHTML='<b>재산 조회에 가져갈 서류</b><p style="margin
 function render(){docs();$('funTips').innerHTML='<b>선택한 상황에서 확인할 점</b><ul>'+[placeTip[$('funPlace').value],penTip[$('funPension').value],relTip[$('funRel').value]].filter(Boolean).map(x=>`<li>${x}</li>`).join('')+'</ul>';const stage=$('funStage').value;const list=taskData.map((t,i)=>({t,i})).filter(x=>stage==='임종 직후'?x.t[0]==='임종 직후':stage==='장례 진행 중'?['임종 직후','장례 진행 중'].includes(x.t[0]):stage==='장례 후 1개월 이내'?x.t[0]!=='사망 신고 후 행정 정리':true);$('funTasks').innerHTML=list.map(({t,i})=>`<div class="task"><input type="checkbox" data-i="${i}" ${done.has(i)?'checked':''}><div><label>${t[1]}</label><small>${t[0]} · ${t[2]}</small></div></div>`).join('');$('funTasks').querySelectorAll('input').forEach(c=>c.onchange=e=>{const i=Number(e.target.dataset.i);e.target.checked?done.add(i):done.delete(i);stats();});stats();}
 function stats(){const pct=Math.round(done.size/taskData.length*100);$('funPct').textContent=pct+'%';$('funBar').style.width=pct+'%';$('funCount').textContent=`${done.size}/${taskData.length}개 완료`;}
 ['funStage','funRel','funPlace','funPension','funReport','funAgent'].forEach(id=>$(id).onchange=render);render();
-</script></body></html>
+</script><script src="save-image.js" defer></script>
+</body></html>

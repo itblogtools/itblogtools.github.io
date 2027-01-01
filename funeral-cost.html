@@ -341,4 +341,5 @@ const $=id=>document.getElementById(id),n=id=>Math.max(0,Number($(id).value)||0)
 function calc(){const meals=n('fGuests')*n('fMeal'),parts=[n('fRoom'),n('fCoffin'),n('fTransport'),n('fCrem'),n('fOther')],total=meals+parts.reduce((a,b)=>a+b,0),aid=n('fSupport'),net=Math.max(0,total-aid);$('fMeals').textContent=w(meals);$('fTotal').textContent=w(total);$('fAid').textContent=w(aid);$('fNet').textContent=w(net);$('fSummary').textContent=$('fType').value+' · '+$('fMethod').value;}
 document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',calc));document.querySelectorAll('select').forEach(x=>x.addEventListener('change',calc));calc();
 </script><script src="amount-hint.js"></script>
+<script src="save-image.js" defer></script>
 </body></html>

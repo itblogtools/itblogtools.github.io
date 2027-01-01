@@ -377,4 +377,5 @@ function day(){var w=+$('dW').value,h=+$('dH').value,d=Math.min(7,w+h),wk=Math.c
 $('addJob').addEventListener('click',function(){if(shown<4){shown++;show()}});$('delJob').addEventListener('click',function(){if(shown>1){shown--;show()}});
 document.querySelectorAll('.panel input,.panel select').forEach(function(e){e.addEventListener('input',function(){run();day()});e.addEventListener('change',function(){run();day()})});show();day()})();
 </script><script src="amount-hint.js"></script>
+<script src="save-image.js" defer></script>
 </body></html>

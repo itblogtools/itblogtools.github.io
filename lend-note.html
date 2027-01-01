@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>빌려준 돈 기록 – 남은 돈 계산과 보낼 문자</title>
+<meta name="description" content="빌려준 돈과 갚은 돈을 적으면 남은 원금과 이자를 계산하고, 사이를 지키며 보낼 문자를 단계별로 만들어 드립니다. 돈을 달라고 할 수 있는 기간도 짐작해 봅니다.">
+<link rel="canonical" href="https://itblogtools.github.io/lend-note.html">
+<meta property="og:title" content="빌려준 돈 기록 – 남은 돈 계산과 보낼 문자">
+<meta property="og:description" content="빌려준 돈과 갚은 돈을 적으면 남은 원금과 이자를 계산하고, 사이를 지키며 보낼 문자를 단계별로 만들어 드립니다. 돈을 달라고 할 수 있는 기간도 짐작해 봅니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/lend-note.html">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}
+body{min-height:100vh}
+a{color:var(--accent)}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sitenav-inner{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.brand{color:var(--accent);font-weight:800;text-decoration:none}
+.navlinks{display:flex;gap:14px}.navlinks a{font-size:13px;color:var(--sub);text-decoration:none}
+.wrap{width:min(100%,820px);margin:0 auto;padding:18px 16px 42px;display:flex;flex-direction:column;gap:14px}
+.titlebar{font:12px ui-monospace,monospace;color:var(--sub)}.titlebar span{color:var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0;color:var(--text);letter-spacing:-.03em}
+.desc{margin:0;color:var(--sub);font-size:15px;line-height:1.75}
+.meta{font-size:12px;color:var(--sub);margin:0}
+.panel,.guide,.info,.faqitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.lbl{display:block;color:var(--sub);font-size:13px;font-weight:650;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid #3b4654;border-radius:9px;padding:12px;font:inherit;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+textarea{min-height:140px;resize:vertical}
+button,.btn{border:1px solid var(--accent);background:var(--accent);color:var(--dark);border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bigresult{border:1px solid var(--accent);border-radius:12px;padding:18px;text-align:center;background:#0c1b14}
+.bigresult .k{color:var(--sub);font-size:13px}.bigresult .v{font-size:clamp(25px,5vw,36px);font-weight:850;color:var(--accent);overflow-wrap:anywhere}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resultcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.resultcard .k{font-size:12px;color:var(--sub)}.resultcard .v{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.note,.disclaimer{font-size:13px;line-height:1.8;color:var(--sub)}
+.guide summary{cursor:pointer;color:var(--accent);font-weight:800}
+.guide ol,.guide ul,.article ol,.article ul{padding-left:22px}
+.guide li,.article li{margin:6px 0;line-height:1.8}
+.article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
+.article p{color:var(--text);line-height:1.9;margin:8px 0}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
+.progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task label{margin:0;color:var(--text);font-size:14px;font-weight:500}.task small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 4px;text-align:center;color:var(--sub);font-size:12px}
+footer a{color:var(--sub);margin:0 6px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.panel,.guide,.info{padding:15px}.fieldgrid,.resultgrid{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:12px}button{width:auto;min-height:46px}.actions button{flex:1 1 130px}}
+</style>
+<style id="ittools-char-counter-unified">
+
+:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#dde3f0!important;--text:#14213d!important;--sub:#5b6680!important;--accent:#2747e8!important;--accent-dim:#e9edff!important;--bad:#d9485f!important;--amber:#9a6a00!important;--dark:#fff!important;color-scheme:light}
+html,body{background:#f6f8fc!important;color:#14213d!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+body{min-height:100vh}
+.sitenav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)}
+.sitenav-inner{max-width:1100px!important}.sitenav .brand{color:#2747e8!important}.sitenav .navlinks a{color:#5b6680!important}
+.sitenav .navlinks a:hover,.back:hover,footer a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important}
+.titlebar,.meta,.desc,.updated{color:#5b6680!important}.titlebar .prompt{color:#2747e8!important}
+h1,h2,h3,h4,strong,b{color:#14213d}h2,.infosection h2{color:#2747e8!important}
+.guide,.panel,.startscreen,.endscreen,.qcard,.faqitem,.flashcard,.hud,.targetbox,.resultbox,.box,.card,.section-card,.tool-card,.content-card,.info-card,.stat-card,.output-card{background:#fff!important;color:#14213d!important;border-color:#dde3f0!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(20,33,61,.045)}
+.guide summary,.guide summary b{color:#2747e8!important}.guide .step,.guide .tip,.faqitem .a,.sub{color:#5b6680!important}
+.guide .step .num{background:#e9edff!important;color:#2747e8!important}
+label,.catlabel,.progresslabel,.hud .stat{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+button,.btn,button.primary,.primary,.action-btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:700;box-shadow:none}
+button:hover,.btn:hover,button.primary:hover,.primary:hover,.action-btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.chip,.setbtn,.tab{background:#fff!important;color:#5b6680!important;border:1px solid #dde3f0!important;border-radius:999px!important}
+.chip.active,.setbtn.active,.tab.active{background:#e9edff!important;color:#2747e8!important;border-color:#2747e8!important}
+.progresswrap{background:#e9edff!important;border-color:#dde3f0!important}.progressfill{background:#2747e8!important}
+.hud .val,.result,.result-value{color:#2747e8!important}
+table{border-color:#dde3f0!important}th{background:#f0f3fa!important;color:#34415f!important}
+td,th{border-color:#dde3f0!important;color:#34415f}.faqitem .q{color:#2747e8!important}
+.back{color:#5b6680!important}footer{color:#5b6680!important;border-color:#dde3f0!important}
+@media(max-width:600px){.wrap{padding:14px!important}.panel,.guide,.box{padding:16px!important}h1{font-size:21px!important;line-height:1.35}}
+
+
+
+/* 가독성 개선 v3 — 카테고리별 포인트 색상 */
+:root {
+  --read-accent:#1769AA;
+  --read-soft:#EAF3FC;
+  --read-border:#C9DDF4;
+}
+html { scroll-behavior:smooth; }
+body { line-height:1.68 !important; }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.025em; }
+p,li,label,.desc,.meta,.disclaimer,.infosection p,.infosection li {
+  line-height:1.72;
+}
+.desc,.meta,.disclaimer,.titlebar,.prompt,.infosection .muted {
+  color:#46536B !important;
+}
+.sitenav .brand,.sitenav .navlinks a:hover,.back,
+.guide summary,.infosection h2,.article h2 {
+  color:var(--read-accent) !important;
+}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,
+.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,.qcard,
+.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a {
+  border-color:var(--read-border) !important;
+}
+.guide summary,.infosection h2,.article h2 {
+  border-left:4px solid var(--read-accent);
+  padding-left:10px;
+}
+.guide .step .num,.principle .badge,.tab:not(.active) {
+  background:var(--read-soft) !important;
+  color:var(--read-accent) !important;
+  border-color:var(--read-border) !important;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,
+.actionrow button.submit {
+  background:var(--read-accent) !important;
+  border-color:var(--read-accent) !important;
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover {
+  filter:brightness(.94);
+}
+.bigresult,.resultcard.main,.drow.total {
+  background:var(--read-soft) !important;
+  border-color:var(--read-border) !important;
+}
+.bigresult .val,.resultcard.main .v,.drow.total .v {
+  color:var(--read-accent) !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input {
+  border-color:#AAB6C8 !important;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid color-mix(in srgb,var(--read-accent) 18%,transparent) !important;
+  border-color:var(--read-accent) !important;
+}
+th { background:var(--read-soft) !important; }
+code,.hashrow .val {
+  background:var(--read-soft) !important;
+  color:#26354D !important;
+}
+@media(max-width:600px) {
+  .wrap { padding-left:14px !important; padding-right:14px !important; }
+  p,li,.desc,.meta,.disclaimer { overflow-wrap:anywhere; }
+}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+
+
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+
+
+/* 막막할땐 공통 레이아웃 — char-counter.html 기준 */
+html,body{background:#f6f8fc!important;color:#14213d!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+.sitenav{width:100%!important;position:sticky!important;top:0!important;z-index:50!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)!important}
+.sitenav-inner{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+.sitenav .brand{color:#2747e8!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+.sitenav .navlinks{display:flex!important;gap:14px!important;white-space:nowrap!important}
+.sitenav .navlinks a{color:#5b6680!important;font-size:12px!important;text-decoration:none!important;padding:4px 2px!important}
+.sitenav .navlinks a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:18px 16px 30px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+.titlebar{color:#5b6680!important;font-family:'JetBrains Mono','Courier New',monospace!important;font-size:12px!important}
+.titlebar span{color:#2747e8!important}
+h1{color:#14213d!important;font-size:22px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.03em!important;margin:2px 0 4px!important}
+.desc{color:#46536b!important;font-size:14px!important;line-height:1.75!important;margin:0 0 4px!important}
+.meta{color:#5b6680!important;font-size:12px!important;line-height:1.65!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula,.task,.note{box-shadow:0 5px 18px rgba(20,33,61,.045)!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula{border-radius:14px!important}
+.guide,.panel,.info,.faqitem{background:#fff!important;border:1px solid #dde3f0!important;color:#14213d!important}
+.guide summary{color:#2747e8!important;font-weight:750!important}
+.guide li,.guide ol,.guide ul{color:#34415f!important;line-height:1.8!important}
+label,.lbl{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+button,.btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:750!important;box-shadow:none!important}
+button:hover,.btn:hover{filter:brightness(.96)!important}
+button.secondary{background:#fff!important;color:#5b6680!important;border:1px solid #cfd7e8!important}
+.resultcard{background:#fff!important;border-color:#dde3f0!important;color:#14213d!important}
+.resultcard .k,.bigresult .k{color:#5b6680!important}
+.resultcard .v{color:#14213d!important}
+.bigresult{background:#eaf0ff!important;border:1px solid #cbd6ff!important}
+.bigresult .v{color:#2747e8!important}
+.progress{background:#e9edff!important}
+.progress>i{background:#2747e8!important}
+.note{color:#46536b!important;background:#f0f5ff!important;border:1px solid #d7e2f5!important;border-radius:10px!important;padding:11px 14px!important}
+.disclaimer{color:#63330d!important;background:#fff4e8!important;border:1px solid #f0c99f!important;border-left:5px solid #c66a18!important;border-radius:12px!important;padding:14px 16px!important;line-height:1.75!important}
+.article{color:#26364d!important}
+.article h2{color:#142b4a!important;background:#eaf3fc!important;border-left:5px solid #1769aa!important;border-radius:0 10px 10px 0!important;padding:10px 13px!important;border-bottom:0!important;font-size:clamp(18px,2.1vw,21px)!important;font-weight:850!important;line-height:1.45!important;margin:30px 0 12px!important}
+.article h3{color:#1769aa!important;font-size:16px!important}
+.article p,.article li{color:#26364d!important;font-size:15.5px!important;line-height:1.85!important}
+.article a{color:#075fa8!important}
+.faqitem .q{color:#2747e8!important}.faqitem .a{color:#5b6680!important}
+footer{width:100%!important;max-width:900px!important;margin:12px auto 0!important;padding:18px 16px 34px!important;border-top:1px dashed #dde3f0!important;text-align:center!important;color:#5b6680!important;font-size:13px!important;line-height:1.9!important;background:transparent!important}
+footer a{color:#5b6680!important;margin:0 8px!important}
+@media(max-width:760px){.wrap{width:100%!important;padding:14px 14px 26px!important}.sitenav-inner{flex-wrap:wrap!important;gap:8px!important}.sitenav .navlinks{flex-wrap:wrap!important;gap:6px 10px!important;white-space:normal!important}.sitenav .navlinks a{font-size:13px!important;line-height:1.5!important}.panel,.guide,.info{padding:16px!important}.fieldgrid,.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}.actions button{flex:1 1 130px!important}}
+@media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
+
+</style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
+</head><body>
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html" class="brand" style="font-family:inherit!important">막막할땐</a>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
+  </div>
+</nav>
+<main class="wrap">
+<style>.article th,.article td{word-break:keep-all}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0}.btns button,.btns .lb{padding:11px 14px;min-height:44px}.btns .lb{position:relative;display:inline-flex;align-items:center;margin:0;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;font-weight:800;font-size:15px;cursor:pointer}.lb input[type=file]{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.lb:focus-within{outline:3px solid #9db4ff}.sub2{background:#fff!important;color:var(--accent)!important;border:1px solid var(--accent)!important}.panel{gap:12px}.panel h2{margin:0;font-size:18px}.panel [hidden],main [hidden]{display:none!important}.msg{min-height:1.5em;font-weight:700;margin:0;font-size:15px}.small{font-size:14px;color:#56617a;margin:0;line-height:1.65}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fieldgrid>div{min-width:0}.fieldgrid .full{grid-column:1/-1}.panel textarea{min-height:74px}.msg:empty{min-height:0;margin-top:-12px}main{word-break:keep-all;overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips label{position:relative;margin:0;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chips span{display:flex;align-items:center;min-height:42px;padding:7px 13px;border:1px solid #c5cde0;border-radius:99px;background:#fff;font-size:15px;font-weight:600;color:#14213d}.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}.chips input:focus-visible+span{outline:3px solid #9db4ff}.x{white-space:nowrap;background:none!important;border:0!important;color:#56617a!important;min-height:44px;padding:6px 10px!important;font-weight:600!important;text-decoration:underline;font-size:14px}.empty{color:#56617a;border:1px dashed #c5cde0;border-radius:10px;padding:16px;text-align:center;font-size:15px;margin:0}.rowlist{list-style:none;margin:0;padding:0}.rowlist li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dde3f0;padding:9px 0}.rowlist li>div{flex:1;min-width:0;overflow-wrap:anywhere}.rowlist b{display:block}.dt{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}.dt th,.dt td{border:1px solid #cfd8ea;padding:8px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.dt th{background:#eef2fb}.dt .r{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}@media(max-width:560px){.fieldgrid{grid-template-columns:1fr}.fieldgrid.k2{grid-template-columns:1fr 1fr}}.gap{background:#fff7e6;border:1px solid #ffd591;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7}.gap ul{margin:4px 0 0;padding-left:19px}.gap.ok{background:#e6f6ec;border-color:#a9dcbd}.tip{background:#eef2fb;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.7}.tip p{margin:0}.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;line-height:1.65;margin:0 0 12px}.kv dt{font-weight:700;color:#4b5876}.kv dd{margin:0;overflow-wrap:anywhere}@media print{body{background:#fff!important}nav.sitenav,footer,main>*:not(#out),#out .btns,#out .noprint,#out .msg{display:none!important}#out{border:0!important;padding:0!important;box-shadow:none!important;display:block!important;color:#000}main.wrap{width:100%!important;max-width:none!important;padding:0!important}}</style>
+<style>.st{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.st li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;border:1px solid #cfd8ea;border-radius:12px;padding:13px 14px;background:#fff}.st li.now{border:2px solid #b3261e}.st li.ok{background:#f1f7f3;border-color:#a9dcbd}.st input{width:24px!important;height:24px;min-height:0;margin:2px 0 0;accent-color:#0f6239}.st label{margin:0;font-size:16px;font-weight:800;color:#14213d;cursor:pointer;line-height:1.5}.st li>div{min-width:0}.st p{margin:4px 0 0;font-size:15px;line-height:1.7;color:#35405a}.tel{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.tel a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:9px;background:#b3261e;color:#fff;font-weight:800;text-decoration:none;font-size:15px}.tel a.g{background:#fff;color:#2747e8;border:1px solid #2747e8}.say{white-space:pre-wrap;background:#f6f8fc;border:1px solid #cfd8ea;border-radius:12px;padding:14px;font-size:16px;line-height:1.8;margin:0;color:#14213d}.bigno{font-size:26px;font-weight:800;color:#1f3bc4;margin:0;line-height:1.35}.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.boxes>div{border:1px solid #cfd8ea;border-radius:12px;padding:12px;background:#fff}.boxes span{display:block;font-size:14px;color:#56617a}.boxes b{font-size:18px}.warn{background:#fdecec;border:1px solid #efb4b0;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7;color:#5f1512;margin:0}.panel .tip p+p{margin-top:5px}.article ul{padding-left:20px}#rep .scroll .dt td:first-child{min-width:104px}.panel .warn .tel{margin-top:10px}@media print{.say{border:0;background:none;padding:0}}</style>
+<div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-life">돈·직장</a></div>
+<h1>빌려준 돈 기록</h1><p class="desc">갚은 돈을 적으면 남은 돈이 나옵니다. 말 꺼내기 어려운 문자도 대신 적어 드립니다.</p>
+<style>.keep{border:1px solid #cfd8ea;border-radius:12px;background:#fff;color:#14213d}.keep summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;line-height:1.5;list-style:none}.keep summary::-webkit-details-marker{display:none}.keep summary::after{content:"관리 ▾";margin-left:auto;color:#2747e8;font-weight:700}.keep[open] summary::after{content:"닫기 ▴"}.kbadge{background:#e4eaff;color:#1f3bc4;border-radius:99px;padding:3px 11px;font-weight:800;white-space:nowrap}.keep.off .kbadge,.keep.none summary::after{content:"자세히 ▾"}.keep.none[open] summary::after{content:"닫기 ▴"}.keep.none .kbadge{background:#dff5e8;color:#0f6239}.kstate{color:#4b5876}.kin{padding:2px 14px 14px;font-size:14.5px;line-height:1.7}.kin ul{margin:0 0 10px;padding-left:19px}.kin .ksw{display:flex;gap:9px;align-items:center;font-size:15px;color:#14213d;margin:0 0 12px;min-height:44px}.kin .kbt{display:flex;flex-wrap:wrap;gap:8px}.kin .kbt button,.kin .kbt label{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid #2747e8!important;background:#fff!important;color:#2747e8!important;font-size:14.5px;font-weight:700;cursor:pointer;position:relative}.kin .kbt .kdel{border-color:#b3261e!important;color:#b3261e!important}.kin .kbt input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.kin .kbt label:focus-within{outline:3px solid #9db4ff}.kmsg{margin:8px 0 0;font-weight:700;min-height:1.5em}@media print{.keep{display:none!important}}</style><details class="keep off" id="keepBox" data-key="lendNote" data-name="빌려준 돈 기록" data-sw="1" data-def="0"><summary><span class="kbadge" id="kpB">저장 안 함</span><span class="kstate" id="kpS">밖으로 보내지 않아요</span></summary><div class="kin"><ul><li><b>밖으로 보내지 않습니다.</b> 적은 내용은 운영자도 볼 수 없습니다.</li><li>저장을 켜면 <b>이 기기의 이 브라우저</b>에만 남습니다. 끄면 남아 있던 기록도 지워집니다.</li><li>여럿이 쓰는 컴퓨터라면 쓰고 나서 꼭 “모두 지우기”를 누르세요.</li><li>휴대폰을 바꾸거나 인터넷 기록을 지우면 사라집니다. 아이폰 사파리는 이 사이트를 오래 열지 않으면 저절로 지우기도 합니다. <b>오래 둘 기록은 파일로 보관하세요.</b></li><li>광고와 접속 기록은 <a href="privacy.html">개인정보처리방침</a>에서 볼 수 있습니다.</li></ul><label class="ksw"><input type="checkbox" id="kpT"> 이 기기에 저장하기</label><div class="kbt"><button type="button" id="kpO">파일로 보관</button><label>보관 파일 열기<input type="file" id="kpI" accept=".json,application/json"></label><button type="button" class="kdel" id="kpD">모두 지우기</button></div><p class="kmsg" id="kpM" role="status" aria-live="polite"></p></div></details><script src="keep-box.js"></script>
+<details class="guide"><summary>사용 방법 보기</summary><ol><li>빌려준 날과 금액, 약속한 이자를 적습니다.</li><li>돈을 받을 때마다 “받은 돈”에 넣습니다.</li><li>지금 상황에 맞는 문자를 골라 복사합니다.</li><li>기록을 인쇄해 두면 나중에 상담받을 때 쓸 수 있습니다.</li></ol><p class="note">상대의 실명과 전화번호는 적지 않아도 됩니다. 처음에는 저장이 꺼져 있습니다. 계속 쓰려면 위에서 저장을 켜세요.</p></details>
+<section class="panel"><h2>빌려준 돈</h2><div class="fieldgrid"><div><label for="nm">빌려 간 사람 (별명도 됩니다)</label><input id="nm" type="text" maxlength="20" placeholder="예: 김 대리"></div><div><label for="am">빌려준 돈 (원)</label><input id="am" data-amt="won" type="number" inputmode="numeric" min="0"></div><div><label for="d">빌려준 날</label><input id="d" type="date"></div><div><label for="du">갚기로 한 날 (안 정했으면 비움)</label><input id="du" type="date"></div><div><label for="rt">약속한 이자 (1년에 %, 없으면 0)</label><input id="rt" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="0"></div><div><label for="pf">남아 있는 증거</label><select id="pf"><option>이체 내역과 문자</option><option>차용증</option><option>이체 내역만</option><option>문자만</option><option>아무것도 없음</option></select></div></div><div id="wr"></div></section>
+<section class="panel"><h2>받은 돈</h2><div class="fieldgrid"><div><label for="pd">받은 날</label><input id="pd" type="date"></div><div><label for="pa">받은 돈 (원)</label><input id="pa" data-amt="won" type="number" inputmode="numeric" min="0"></div></div><div class="btns"><button type="button" id="add">넣기</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></section>
+<section class="panel" id="out"><h2>남은 돈</h2><div id="rep"></div><div class="btns"><button type="button" id="pr">인쇄 · PDF</button><button type="button" id="cp" class="sub2">글로 복사</button></div><p class="msg" id="msg2" role="status" aria-live="polite"></p></section>
+<section class="panel"><h2>보낼 문자</h2><div class="chips" role="radiogroup"><label><input type="radio" name="tn" value="ask" checked><span>빌린 사실 확인</span></label><label><input type="radio" name="tn" value="soft"><span>부드럽게</span></label><label><input type="radio" name="tn" value="firm"><span>날짜 정하기</span></label><label><input type="radio" name="tn" value="last"><span>마지막으로</span></label></div><div class="fieldgrid"><div><label for="by">언제까지 답이나 돈을 원하나요?</label><input id="by" type="date"></div><div><label for="wy">어떻게 받고 싶나요?</label><select id="wy"><option value="1">한 번에</option><option value="0">나눠서도 괜찮음</option></select></div></div><p class="say" id="say"></p><div class="btns"><button type="button" id="cs">문자 복사</button></div><p class="msg" id="m1" role="status" aria-live="polite"></p><p class="small" id="tnote"></p></section>
+<section class="article"><h2>문자로 해결되지 않을 때 순서</h2><ol><li><b>빌린 사실을 확인받기</b> 이체 내역만 있으면 상대가 “선물이었다”거나 “투자금이었다”고 말할 수 있습니다. 상대가 빌린 돈이라고 답한 문자가 도움이 됩니다.</li><li><b>내용증명 보내기</b> 우체국이 언제 어떤 내용을 보냈는지 증명해 주는 편지입니다. 돈을 강제로 받게 해 주지는 않습니다.</li><li><b>지급명령 신청하기</b> 법원이 서류만 보고 갚으라고 명령하는 절차입니다. 상대가 받은 날부터 2주 안에 이의를 내면 재판으로 넘어갑니다. <a href="https://www.law.go.kr/법령/민사소송법/제470조" target="_blank" rel="noopener">민사소송법 제470조</a>에 나와 있습니다.</li><li><b>재판</b> 상대의 이름과 주소를 알아야 진행하기 쉽습니다. 대한법률구조공단 132에서 먼저 상담받아 보세요.</li></ol><h2>재촉할 때 하면 안 되는 일</h2><p><a href="https://www.law.go.kr/법령/채권의공정한추심에관한법률/제9조" target="_blank" rel="noopener">채권추심법 제9조</a>는 돈을 빌려준 개인에게도 적용될 수 있습니다.</p><ul><li>밤 9시부터 아침 8시 사이에 전화하거나 찾아가 불안하게 하는 일</li><li>협박하거나, 다른 데서 빌려서라도 갚으라고 몰아세우는 일</li><li>가족이나 회사에 빚을 알리거나 대신 갚으라고 하는 일</li></ul><h2>이자는 얼마까지 받을 수 있나요?</h2><p>개인 사이에서도 1년에 20%를 넘는 이자는 넘는 만큼 무효입니다(<a href="https://www.law.go.kr/법령/이자제한법/제2조" target="_blank" rel="noopener">이자제한법 제2조</a>). 이 도구도 20%까지만 계산합니다. 원금이 10만 원보다 적은 거래는 이 법이 적용되지 않습니다.</p><a class="cta" href="guide-consult-prep.html" style="display:block;padding:15px 18px;border:1px solid var(--accent);border-radius:12px;font-weight:800;text-align:center;text-decoration:none">무료 법률 상담, 짧은 시간을 잘 쓰는 준비 →</a></section>
+<section class="article"><h2>자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 차용증이 없으면 못 받나요?</div><div class="a">차용증이 없어도 이체 내역과 빌린 사실이 나오는 대화로 말할 수 있습니다. 지금이라도 “빌린 사실 확인” 문자를 보내 답을 받아 두세요.</div></div><div class="faqitem"><div class="q">Q. 돈을 받을 권리는 언제 사라지나요?</div><div class="a">개인끼리 빌려준 돈은 보통 10년입니다. 장사나 사업 때문에 빌려준 돈은 5년일 수 있습니다. 상대가 일부를 갚거나 빚을 인정하면 그때부터 다시 셉니다. 내용증명만 보내서는 멈추지 않고, 6개월 안에 재판이나 지급명령 같은 절차를 밟아야 합니다.</div></div><div class="faqitem"><div class="q">Q. 받은 돈은 원금에서 빼나요, 이자에서 빼나요?</div><div class="a">따로 정하지 않았다면 이자에 먼저 쓰고 남은 돈을 원금에서 뺍니다. 이 도구도 그렇게 계산합니다. 원금부터 빼기로 약속했다면 이자를 0으로 두고 계산해 보세요.</div></div><div class="faqitem"><div class="q">Q. 약속한 날이 지나면 이자가 더 붙나요?</div><div class="a">이자를 정하지 않았어도 갚기로 한 날이 지나면 늦은 만큼 손해를 달라고 할 수 있고, 보통 1년에 5%로 봅니다. 이 도구의 남은 돈에는 넣지 않았습니다.</div></div></section>
+<p class="disclaimer">안내: 법률 상담이 아니며 계산은 참고용입니다. 금액이 크거나 상대와 연락이 끊겼다면 먼저 상담받으세요.</p>
+<p class="meta">무료 · 회원가입 없음 · 최종 업데이트 2027-01-01</p>
+</main>
+<footer>
+  <div>막막할땐 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
+  <div style="margin-top:6px;">
+    <a href="index.html">전체 도구</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="contact.html">문의하기</a>
+  </div>
+</footer><script>
+(function(){const $=i=>document.getElementById(i),P2=n=>(n<10?'0':'')+n,WD='일월화수목금토',won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+P2(d.getMonth()+1)+'-'+P2(d.getDate())};
+const kd=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return y+'. '+m+'. '+d+'. ('+WD[new Date(y,m-1,d).getDay()]+')'};
+const pick=n=>{const e=document.querySelector('[name="'+n+'"]:checked');return e?e.value:''},setPick=(n,v)=>document.querySelectorAll('[name="'+n+'"]').forEach(e=>{e.checked=e.value===v});
+function down(name,data,type){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}
+function copy(t,m,ok){const old=()=>{const a=document.createElement('textarea');let r=false;a.value=t;document.body.appendChild(a);a.select();try{r=document.execCommand('copy')}catch(e){}a.remove();$(m).textContent=r?ok:'복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{$(m).textContent=ok},old);else old()}
+const csv=R=>'\ufeff'+R.map(r=>r.map(v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
+const bizAdd=(s,n)=>{const [y,m,d]=s.split('-').map(Number),t=new Date(y,m-1,d);while(n>0){t.setDate(t.getDate()+1);if(t.getDay()%6)n--}return ymd(t)};
+const dayAdd=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))},monAdd=(s,n)=>{const [y,m,d]=s.split('-').map(Number),e=new Date(y,m-1+n+1,0).getDate();return ymd(new Date(y,m-1+n,Math.min(d,e)))};
+const gap=(a,b)=>{const f=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(b)-f(a))/864e5)},left=s=>{const n=gap(ymd(),s);return n>0?n+'일 남음':n===0?'오늘까지':-n+'일 지남'};
+const idno=t=>/\d{6}\s*-?\s*[1-8]\d{6}/.test(t);
+let S=Keep.load();if(!S||!Array.isArray(S.L))S={L:[],rt:'0',tn:'ask',wy:'1',pf:'이체 내역과 문자'};const F=['nm','am','d','du','rt','pf','by','wy'];
+const cnt=()=>+S.am>0?'빌려준 돈 기록 · 받은 돈 '+S.L.length+'번':S.nm?'적는 중':'',save=()=>Keep.save(S,cnt()),sorted=()=>S.L.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.id<b.id?-1:1);
+function calc(){let p=+S.am||0,i=0,sum=0;const r=Math.min(20,Math.max(0,+S.rt||0))/100,R=[];let at=S.d;if(!p||!at)return null;const go=t=>{const n=Math.max(0,gap(at,t));i+=p*r*n/365;if(t>at)at=t};
+ sorted().forEach(x=>{if(x.d>=S.d)go(x.d);let a=x.a,k=Math.min(a,Math.round(i));i-=k;if(Math.abs(i)<1)i=0;a-=k;const q=Math.min(a,p);p-=q;a-=q;sum+=x.a;R.push({x,k,q,p,over:a})});const t=ymd();if(t>at)go(t);return{p,i:Math.round(i),sum,R,over:R.reduce((s,y)=>s+y.over,0)}}
+function until(){let b=S.du||S.d;if(!b)return '';const L=sorted();if(L.length&&L[L.length-1].d>b)b=L[L.length-1].d;return monAdd(b,120)}
+function text(){const c=calc(),m=c?won(c.p+c.i):'(남은 돈)',n=S.nm?S.nm+'님, ':'',w=S.d?kd(S.d).replace(/ \(.\)/,''):'(빌려준 날)',a=+S.am>0?won(+S.am):'(빌려준 돈)',b=S.by?kd(S.by):'(날짜)',part=S.wy==='0';
+ const got=c&&c.sum?' 그동안 '+won(c.sum)+'을 받아 지금 '+m+'이 남았습니다.':'';
+ return {ask:n+'잘 지내시죠? 제가 기록을 정리하다가 확인하려고 연락드려요. '+w+'에 빌려드린 '+a+' 말이에요.'+got+' 제가 적은 내용이 맞는지 봐 주시고, 언제쯤 갚을 수 있는지도 '+b+'까지 알려 주시면 고맙겠습니다.',
+ soft:n+'안녕하세요. 말씀드리기 조심스럽지만 '+w+'에 빌려드린 돈 때문에 연락드렸어요.'+(got||' 아직 '+m+'이 남아 있어요.')+' 저도 쓸 곳이 생겨서요. '+(part?'한 번에 어려우면 나눠서 주셔도 괜찮아요. ':'')+b+'까지 어떻게 할지 알려 주실 수 있을까요?',
+ firm:n+w+'에 빌려드린 '+a+' 중 '+m+'이 남아 있습니다.'+(S.du&&S.du<ymd()?' 갚기로 한 '+kd(S.du)+'도 지났습니다.':'')+' '+b+'까지 '+(part?'첫 금액을 보내 주시고, 나머지를 언제 얼마씩 갚을지 정해 주세요.':'보내 주세요. 어려우면 가능한 날짜를 정해서 알려 주세요.'),
+ last:n+w+'에 빌려드린 '+a+' 중 '+m+'을 아직 받지 못했습니다. 여러 번 말씀드렸지만 정해진 것이 없어 마지막으로 연락드립니다. '+b+'까지 '+(part?'갚을 계획을 알려 주시지':'돈을 보내 주시지')+' 않으면 내용증명을 보내고 법원에 지급명령을 신청하려고 합니다. 그 전에 이야기로 마무리하고 싶습니다.'}[S.tn]}
+const TN={ask:'상대가 “네, 맞아요”라고 답하면 그 화면을 꼭 남겨 두세요.',soft:'처음 말을 꺼낼 때 쓰기 좋습니다.',firm:'답이 늦거나 약속이 미뤄졌을 때 쓰세요.',last:'실제로 절차를 밟을 생각이 있을 때만 보내세요. 같은 문자를 여러 번 보내거나 밤늦게 보내지 마세요.'};
+function show(){Keep.count(cnt());const c=calc(),W=[];if(+S.rt>20)W.push('1년에 20%를 넘는 이자는 넘는 만큼 무효라 20%로 계산했습니다.');if(S.du&&S.d&&S.du<S.d)W.push('갚기로 한 날이 빌려준 날보다 앞입니다. 날짜를 확인해 주세요.');if(S.L.some(x=>S.d&&x.d<S.d))W.push('빌려준 날보다 먼저 받은 돈이 있습니다. 날짜를 확인해 주세요.');if(S.d>ymd())W.push('빌려준 날이 오늘보다 뒤입니다. 날짜를 확인해 주세요.');if(S.pf==='아무것도 없음')W.push('증거가 없다면 “빌린 사실 확인” 문자부터 보내 답을 받아 두세요.');if(S.pf==='이체 내역만')W.push('이체 내역만으로는 빌려준 돈인지 알기 어렵습니다. 빌린 사실을 확인받아 두세요.');
+ $('wr').innerHTML=W.length?'<div class="gap"><ul>'+W.map(w=>'<li>'+w+'</li>').join('')+'</ul></div>':'';
+ const u=until();$('rep').innerHTML=!c?'<p class="empty">빌려준 돈과 빌려준 날을 적으면 남은 돈이 나옵니다.</p>':'<p class="bigno">'+(c.p+c.i>0?won(c.p+c.i)+' 남음':'모두 갚았습니다')+'</p><div class="boxes" style="margin:10px 0"><div><span>남은 원금</span><b>'+won(c.p)+'</b></div><div><span>오늘까지 쌓인 이자</span><b>'+won(c.i)+'</b></div><div><span>지금까지 받은 돈</span><b>'+won(c.sum)+'</b></div></div>'+(c.over?'<p class="small">받은 돈이 '+won(c.over)+' 더 많습니다. 금액을 확인해 주세요.</p>':'')+'<dl class="kv"><dt>빌려 간 사람</dt><dd>'+esc(S.nm||'-')+'</dd><dt>빌려준 날</dt><dd>'+kd(S.d)+' · '+won(+S.am)+'</dd><dt>갚기로 한 날</dt><dd>'+(S.du?kd(S.du)+' ('+left(S.du)+')':'정하지 않음')+'</dd><dt>약속한 이자</dt><dd>'+(+S.rt>0?'1년에 '+(+S.rt)+'%':'없음')+'</dd><dt>증거</dt><dd>'+esc(S.pf)+'</dd>'+(c.p>0?'<dt>달라고 할 수 있는 기간</dt><dd>'+(u<ymd()?'10년이 지났을 수 있습니다. 상담받아 보세요.':kd(u)+' 무렵까지로 짐작됩니다')+'</dd>':'')+'</dl>'+(c.R.length?'<div class="scroll"><table class="dt"><thead><tr><th>받은 날</th><th class="r">받은 돈</th><th class="r">이자로</th><th class="r">원금으로</th><th class="r">남은 원금</th><th class="noprint">관리</th></tr></thead><tbody>'+c.R.map(y=>'<tr><td>'+kd(y.x.d)+'</td><td class="r">'+won(y.x.a)+'</td><td class="r">'+won(y.k)+'</td><td class="r">'+won(y.q)+'</td><td class="r">'+won(y.p)+'</td><td class="noprint"><button type="button" class="x" data-d="'+y.x.id+'">지우기</button></td></tr>').join('')+'</tbody></table></div>':'<p class="small">아직 받은 돈이 없습니다.</p>')+'<p class="small" style="margin-top:8px">'+kd(ymd())+' 기준 · 이자는 남은 원금에만 붙고 하루씩 계산했습니다.</p>';
+ $('say').textContent=text();$('tnote').textContent=TN[S.tn]}
+F.forEach(k=>{if(S[k]!=null&&S[k]!=='')$(k).value=S[k];const f=function(){S[k]=this.value.trim();save();show()};$(k).addEventListener('input',f);$(k).addEventListener('change',f)});
+if(!S.by){S.by=dayAdd(ymd(),7);$('by').value=S.by}if(!TN[S.tn])S.tn='ask';setPick('tn',S.tn);document.querySelectorAll('[name=tn]').forEach(e=>e.onchange=()=>{S.tn=pick('tn');save();show()});$('pd').value=ymd();
+$('add').onclick=()=>{const d=$('pd').value,a=Math.round(+$('pa').value);if(!d||!(a>0)){$('msg').textContent='받은 날과 받은 돈을 적어 주세요.';return}S.L.push({id:uid(),d,a});$('pa').value='';$('pa').dispatchEvent(new Event('input',{bubbles:true}));save();show();$('msg').textContent='받은 돈을 넣었습니다.'};
+$('rep').onclick=e=>{const x=S.L.find(y=>y.id===e.target.dataset.d);if(!x||!confirm(kd(x.d)+'에 받은 '+won(x.a)+'을 지울까요?'))return;S.L=S.L.filter(y=>y!==x);save();show()};
+$('cs').onclick=()=>{if(!calc()){$('m1').textContent='빌려준 돈과 날짜를 먼저 적어 주세요.';return}copy(text(),'m1','복사했습니다. 보내기 전에 금액과 날짜를 한 번 더 보세요.')};
+$('pr').onclick=()=>{if(!calc()){$('msg2').textContent='빌려준 돈과 날짜를 먼저 적어 주세요.';return}window.print()};
+$('cp').onclick=()=>{const c=calc();if(!c){$('msg2').textContent='빌려준 돈과 날짜를 먼저 적어 주세요.';return}copy('[빌려준 돈 기록] '+kd(ymd())+' 기준\n빌려 간 사람: '+(S.nm||'-')+'\n빌려준 날: '+kd(S.d)+' '+won(+S.am)+'\n갚기로 한 날: '+(S.du?kd(S.du):'정하지 않음')+'\n약속한 이자: '+(+S.rt>0?'1년에 '+(+S.rt)+'%':'없음')+'\n'+c.R.map(y=>'- '+kd(y.x.d)+' 받은 돈 '+won(y.x.a)).join('\n')+(c.R.length?'\n':'')+'남은 원금: '+won(c.p)+'\n오늘까지 쌓인 이자: '+won(c.i),'msg2','복사했습니다.')};
+show();
+})();
+</script><script src="amount-hint.js"></script>
+</body></html>

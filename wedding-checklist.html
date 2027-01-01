@@ -363,4 +363,5 @@ const filtered=tasks.map((t,i)=>({...{t,i}})).filter(({t})=>{if(stage==='전체 
 $('wedTasks').innerHTML=filtered.map(({t,i})=>`<div class="task"><input type="checkbox" data-i="${i}" ${checked.has(i)?'checked':''}><div><label>${t[1]}</label><small>${t[0]<0?`예식 ${Math.abs(t[0])}일 전 권장`:`예식 ${t[0]}일 후 권장`} · ${t[2]}</small></div></div>`).join('');
 $('wedTasks').querySelectorAll('input').forEach(c=>c.addEventListener('change',e=>{const i=Number(e.target.dataset.i);e.target.checked?checked.add(i):checked.delete(i);render();}));}
 $('wedDate').addEventListener('change',render);$('wedStage').addEventListener('change',render);$('wedAll').addEventListener('click',()=>{$('wedStage').value='전체 일정 보기';render();});$('wedReset').addEventListener('click',()=>{checked.clear();render();});render();
-</script></body></html>
+</script><script src="save-image.js" defer></script>
+</body></html>

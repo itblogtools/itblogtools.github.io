@@ -458,4 +458,5 @@ $('bCopy').onclick=async()=>{const t=text();let ok=false;try{await navigator.cli
 $('bPrint').onclick=()=>window.print();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){F.forEach((i,n)=>$(i).value=s.f[n]);B.forEach((i,n)=>$(i).checked=s.c[n]);done=s.done||{};$('sKeep').checked=true}}catch(e){}
 render();
-</script></body></html>
+</script><script src="save-image.js" defer></script>
+</body></html>

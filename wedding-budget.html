@@ -340,4 +340,5 @@ const $=id=>document.getElementById(id),num=id=>Math.max(0,Number($(id).value)||
 function calc(){const meal=num('mealPrice'),min=num('minGuests'),actual=num('actualGuests'),bill=Math.max(min,actual),venue=num('venueCost'),studio=num('studioCost'),other=num('otherCost'),avg=num('giftAvg'),rate=Math.min(100,num('giftRate'))/100;const mealTotal=bill*meal,total=mealTotal+venue+studio+other,gift=actual*avg*rate,net=total-gift;$('wNet').textContent=won(net);$('wBillGuests').textContent=bill.toLocaleString()+'명';$('wMeal').textContent=won(mealTotal);$('wTotal').textContent=won(total);$('wGift').textContent=won(gift);$('wSummary').textContent=`총 지출 ${won(total)}에서 예상 축의금 ${won(gift)}을 뺀 단순 추정치입니다.`;$('wSettlement').textContent=actual<min?`실제 참석 예상 인원이 보증 인원보다 ${min-actual}명 적어도 식대는 보증 인원 ${min}명 기준으로 계산했습니다.`:actual>min?`예상 참석 인원이 보증 인원보다 ${actual-min}명 많아 식대는 ${actual}명 기준으로 계산했습니다.`:'예상 참석 인원과 보증 인원이 같습니다.';}
 document.querySelectorAll('input').forEach(x=>x.addEventListener('input',calc));calc();
 </script><script src="amount-hint.js"></script>
+<script src="save-image.js" defer></script>
 </body></html>

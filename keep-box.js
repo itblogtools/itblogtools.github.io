@@ -52,5 +52,13 @@
       if(SW)put(KEY+'_keep','1');reload()};r.readAsText(file)};
   $('kpD').onclick=async function(){if(!confirm('이 기기에 남은 '+NAME+'을(를) 모두 지웁니다. 되돌릴 수 없습니다. 지울까요?'))return;del(KEY);if(X&&X.clear)await X.clear();reload()};
   if(!SW)['input','change','click'].forEach(function(e){document.addEventListener(e,function(){setTimeout(show,400)})});
+  // 옆 사람이 보지 못하게 적은 내용을 흐리게 가린다 (개인 내용을 적는 도구에만)
+  if(/^(caseTimeline|clinicNote|workLog|homeRecord|familyNote|noiseLog|careSplit|giftLedger|scamHelp|lendNote|abuseLog|careStart|refundNote)$/.test(KEY)||B.hasAttribute('data-veil')){
+    var c=document.createElement('style'),v=document.createElement('button'),m=document.querySelector('main')||document.body,hid=false;
+    c.textContent='.veilbtn{align-self:flex-end;min-height:44px;padding:8px 14px!important;border:1px solid #8a94a8!important;border-radius:99px;background:#fff!important;color:#14213d!important;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}.veilbtn.on{position:sticky;top:60px;z-index:15;background:#14213d!important;color:#fff!important}.veil .panel{filter:blur(11px);pointer-events:none;user-select:none;-webkit-user-select:none}@media print{.veilbtn{display:none!important}.veil .panel{filter:none}}';
+    document.head.appendChild(c);v.type='button';v.className='veilbtn';v.textContent='🙈 적은 내용 가리기';
+    v.onclick=function(){hid=!hid;m.classList.toggle('veil',hid);[].forEach.call(m.querySelectorAll('.panel'),function(p){p.inert=hid});v.classList.toggle('on',hid);v.textContent=hid?'👀 다시 보기':'🙈 적은 내용 가리기';v.setAttribute('aria-pressed',hid)};
+    document.addEventListener('DOMContentLoaded',function(){B.after(v)});
+  }
   show();
 })();

@@ -350,4 +350,5 @@ const ins=$('accInsurance').value;advice+=ins==='아직 연락 전'?' 안전을 
 $('accAdvice').textContent=advice;
 const filtered=items.filter((x,i)=>injury==='no'?i!==1:x);$('accTasks').innerHTML=filtered.map((x)=>`<div class="task"><input type="checkbox" aria-label="${x[0]}" data-k="${x[0]}" ${checked.has(x[0])?'checked':''}><div><label>${x[0]}</label><small>${x[1]}</small></div></div>`).join('');$('accTasks').querySelectorAll('input').forEach(c=>c.onchange=()=>c.checked?checked.add(c.dataset.k):checked.delete(c.dataset.k));}
 ['accType','accInjury','accLocation','accInsurance'].forEach(id=>$(id).addEventListener('change',render));render();
-</script></body></html>
+</script><script src="save-image.js" defer></script>
+</body></html>

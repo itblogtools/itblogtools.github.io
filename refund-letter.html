@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8930192898976815"
+     crossorigin="anonymous"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>환불·해지 요청 글 만들기 – 기한 확인과 답변 기록</title>
+<meta name="description" content="온라인 쇼핑 반품, 헬스장 중도 해지, 카드 할부 결제 취소처럼 환불이 필요할 때 남은 기한을 확인하고 업체에 보낼 글을 만듭니다. 업체 답변도 기록합니다.">
+<link rel="canonical" href="https://itblogtools.github.io/refund-letter.html">
+<meta property="og:title" content="환불·해지 요청 글 만들기 – 기한 확인과 답변 기록">
+<meta property="og:description" content="온라인 쇼핑 반품, 헬스장 중도 해지, 카드 할부 결제 취소처럼 환불이 필요할 때 남은 기한을 확인하고 업체에 보낼 글을 만듭니다. 업체 답변도 기록합니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://itblogtools.github.io/refund-letter.html">
+<style>
+:root{--bg:#0d1117;--panel:#151b23;--line:#2b3440;--text:#e6edf3;--sub:#a1aab6;--accent:#39ff88;--accent-dim:#1e7a4c;--amber:#ffb454;--dark:#04140b}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.65}
+body{min-height:100vh}
+a{color:var(--accent)}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.sitenav-inner{max-width:980px;margin:auto;padding:10px 16px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+.brand{color:var(--accent);font-weight:800;text-decoration:none}
+.navlinks{display:flex;gap:14px}.navlinks a{font-size:13px;color:var(--sub);text-decoration:none}
+.wrap{width:min(100%,820px);margin:0 auto;padding:18px 16px 42px;display:flex;flex-direction:column;gap:14px}
+.titlebar{font:12px ui-monospace,monospace;color:var(--sub)}.titlebar span{color:var(--accent)}
+h1{font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0;color:var(--text);letter-spacing:-.03em}
+.desc{margin:0;color:var(--sub);font-size:15px;line-height:1.75}
+.meta{font-size:12px;color:var(--sub);margin:0}
+.panel,.guide,.info,.faqitem{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.panel{display:flex;flex-direction:column;gap:14px}
+label,.lbl{display:block;color:var(--sub);font-size:13px;font-weight:650;margin-bottom:6px}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;background:var(--bg);color:var(--text);border:1px solid #3b4654;border-radius:9px;padding:12px;font:inherit;font-size:15px}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:0 0 auto}
+textarea{min-height:140px;resize:vertical}
+button,.btn{border:1px solid var(--accent);background:var(--accent);color:var(--dark);border-radius:9px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer;min-height:44px}
+button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.fieldgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{min-width:0}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.row>*{min-width:0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.bigresult{border:1px solid var(--accent);border-radius:12px;padding:18px;text-align:center;background:#0c1b14}
+.bigresult .k{color:var(--sub);font-size:13px}.bigresult .v{font-size:clamp(25px,5vw,36px);font-weight:850;color:var(--accent);overflow-wrap:anywhere}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.resultcard{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+.resultcard .k{font-size:12px;color:var(--sub)}.resultcard .v{font-size:17px;font-weight:750;overflow-wrap:anywhere}
+.note,.disclaimer{font-size:13px;line-height:1.8;color:var(--sub)}
+.guide summary{cursor:pointer;color:var(--accent);font-weight:800}
+.guide ol,.guide ul,.article ol,.article ul{padding-left:22px}
+.guide li,.article li{margin:6px 0;line-height:1.8}
+.article{padding:6px 2px}.article h2{font-size:19px;color:var(--accent);margin:28px 0 10px;padding-bottom:7px;border-bottom:1px dashed var(--line)}
+.article h3{font-size:16px;color:var(--amber);margin:18px 0 7px}
+.article p{color:var(--text);line-height:1.9;margin:8px 0}
+.formula{padding:12px 14px;background:#eaf3fc;border:1px solid #c9ddf4;border-radius:9px;color:#102b50;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+.faqitem{margin:8px 0}.faqitem .q{font-weight:800;color:var(--amber)}.faqitem .a{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.8}
+.progress{height:10px;background:#29323c;border-radius:99px;overflow:hidden}.progress>i{display:block;height:100%;width:0;background:var(--accent)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}
+.task label{margin:0;color:var(--text);font-size:14px;font-weight:500}.task small{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+footer{border-top:1px solid var(--line);padding:18px 0 4px;text-align:center;color:var(--sub);font-size:12px}
+footer a{color:var(--sub);margin:0 6px}
+@media(max-width:560px){.wrap{padding:14px 12px 30px}.panel,.guide,.info{padding:15px}.fieldgrid,.resultgrid{grid-template-columns:1fr}.navlinks{gap:12px}.navlinks a{font-size:12px}button{width:auto;min-height:46px}.actions button{flex:1 1 130px}}
+</style>
+<style id="ittools-char-counter-unified">
+
+:root{--bg:#f6f8fc!important;--panel:#fff!important;--line:#dde3f0!important;--text:#14213d!important;--sub:#5b6680!important;--accent:#2747e8!important;--accent-dim:#e9edff!important;--bad:#d9485f!important;--amber:#9a6a00!important;--dark:#fff!important;color-scheme:light}
+html,body{background:#f6f8fc!important;color:#14213d!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+body{min-height:100vh}
+.sitenav{background:rgba(255,255,255,.95)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)}
+.sitenav-inner{max-width:1100px!important}.sitenav .brand{color:#2747e8!important}.sitenav .navlinks a{color:#5b6680!important}
+.sitenav .navlinks a:hover,.back:hover,footer a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important}
+.titlebar,.meta,.desc,.updated{color:#5b6680!important}.titlebar .prompt{color:#2747e8!important}
+h1,h2,h3,h4,strong,b{color:#14213d}h2,.infosection h2{color:#2747e8!important}
+.guide,.panel,.startscreen,.endscreen,.qcard,.faqitem,.flashcard,.hud,.targetbox,.resultbox,.box,.card,.section-card,.tool-card,.content-card,.info-card,.stat-card,.output-card{background:#fff!important;color:#14213d!important;border-color:#dde3f0!important;border-radius:14px!important;box-shadow:0 5px 18px rgba(20,33,61,.045)}
+.guide summary,.guide summary b{color:#2747e8!important}.guide .step,.guide .tip,.faqitem .a,.sub{color:#5b6680!important}
+.guide .step .num{background:#e9edff!important;color:#2747e8!important}
+label,.catlabel,.progresslabel,.hud .stat{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+button,.btn,button.primary,.primary,.action-btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:700;box-shadow:none}
+button:hover,.btn:hover,button.primary:hover,.primary:hover,.action-btn:hover{filter:brightness(.96)}
+button:disabled{opacity:.48;cursor:not-allowed}
+.chip,.setbtn,.tab{background:#fff!important;color:#5b6680!important;border:1px solid #dde3f0!important;border-radius:999px!important}
+.chip.active,.setbtn.active,.tab.active{background:#e9edff!important;color:#2747e8!important;border-color:#2747e8!important}
+.progresswrap{background:#e9edff!important;border-color:#dde3f0!important}.progressfill{background:#2747e8!important}
+.hud .val,.result,.result-value{color:#2747e8!important}
+table{border-color:#dde3f0!important}th{background:#f0f3fa!important;color:#34415f!important}
+td,th{border-color:#dde3f0!important;color:#34415f}.faqitem .q{color:#2747e8!important}
+.back{color:#5b6680!important}footer{color:#5b6680!important;border-color:#dde3f0!important}
+@media(max-width:600px){.wrap{padding:14px!important}.panel,.guide,.box{padding:16px!important}h1{font-size:21px!important;line-height:1.35}}
+
+
+
+/* 가독성 개선 v3 — 카테고리별 포인트 색상 */
+:root {
+  --read-accent:#1769AA;
+  --read-soft:#EAF3FC;
+  --read-border:#C9DDF4;
+}
+html { scroll-behavior:smooth; }
+body { line-height:1.68 !important; }
+h1,h2,h3,h4 { line-height:1.35; letter-spacing:-.025em; }
+p,li,label,.desc,.meta,.disclaimer,.infosection p,.infosection li {
+  line-height:1.72;
+}
+.desc,.meta,.disclaimer,.titlebar,.prompt,.infosection .muted {
+  color:#46536B !important;
+}
+.sitenav .brand,.sitenav .navlinks a:hover,.back,
+.guide summary,.infosection h2,.article h2 {
+  color:var(--read-accent) !important;
+}
+.panel,.guide,.faqitem,.principle,.cat,.citycard,.resultcard,.result,
+.convertbox,.startscreen,.endscreen,.uuidrow,.diffbox,.board,.qcard,
+.stats,.checklist,.warnbox,.callout,.formula,.detailtable,.related a {
+  border-color:var(--read-border) !important;
+}
+.guide summary,.infosection h2,.article h2 {
+  border-left:4px solid var(--read-accent);
+  padding-left:10px;
+}
+.guide .step .num,.principle .badge,.tab:not(.active) {
+  background:var(--read-soft) !important;
+  color:var(--read-accent) !important;
+  border-color:var(--read-border) !important;
+}
+button.primary,.primary,.copyallbtn,.addbtn,button.addbtn,
+.actionrow button.submit {
+  background:var(--read-accent) !important;
+  border-color:var(--read-accent) !important;
+}
+button.primary:hover,.primary:hover,.copyallbtn:hover,.addbtn:hover {
+  filter:brightness(.94);
+}
+.bigresult,.resultcard.main,.drow.total {
+  background:var(--read-soft) !important;
+  border-color:var(--read-border) !important;
+}
+.bigresult .val,.resultcard.main .v,.drow.total .v {
+  color:var(--read-accent) !important;
+}
+input,select,textarea,.inputrow input,.inputrow select,.typing-input {
+  border-color:#AAB6C8 !important;
+}
+input:focus,select:focus,textarea:focus {
+  outline:3px solid color-mix(in srgb,var(--read-accent) 18%,transparent) !important;
+  border-color:var(--read-accent) !important;
+}
+th { background:var(--read-soft) !important; }
+code,.hashrow .val {
+  background:var(--read-soft) !important;
+  color:#26354D !important;
+}
+@media(max-width:600px) {
+  .wrap { padding-left:14px !important; padding-right:14px !important; }
+  p,li,.desc,.meta,.disclaimer { overflow-wrap:anywhere; }
+}
+
+
+/* v4: 읽기 쉬운 정보 안내 + 사이트 고유 강조 체계 */
+.infosection{
+  color:#17243A !important;
+  font-size:16px !important;
+  line-height:1.82 !important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%) !important;
+  border:1px solid #D9E2F0 !important;
+  border-radius:18px !important;
+  padding:clamp(18px,3vw,30px) !important;
+  box-shadow:0 8px 24px rgba(25,45,80,.06) !important;
+}
+.infosection h2{
+  color:#142B4A !important;
+  font-weight:850 !important;
+  font-size:clamp(18px,2.1vw,21px) !important;
+  line-height:1.45 !important;
+  letter-spacing:-.035em !important;
+  margin:30px 0 12px !important;
+  padding:10px 13px !important;
+  border-left:5px solid var(--read-accent,#1769AA) !important;
+  border-radius:0 10px 10px 0 !important;
+  background:var(--read-soft,#EAF3FC) !important;
+}
+.infosection h2:first-child{margin-top:0 !important}
+.infosection p,.infosection li{
+  color:#26364D !important;
+  font-size:16px !important;
+  line-height:1.85 !important;
+  font-weight:450 !important;
+}
+.infosection p{margin:10px 0 18px !important}
+.infosection ul,.infosection ol{padding-left:1.45em !important;margin:12px 0 22px !important}
+.infosection li{padding:4px 0 4px 3px !important}
+.infosection li::marker{color:var(--read-accent,#1769AA);font-weight:800}
+.infosection strong,.infosection b{
+  color:#102B50 !important;
+  font-weight:850 !important;
+  background:linear-gradient(transparent 58%,color-mix(in srgb,var(--read-accent,#1769AA) 18%,transparent) 58%) !important;
+  padding:0 1px !important;
+}
+.infosection a{color:#075FA8 !important;font-weight:750 !important;text-decoration-thickness:1.5px !important;text-underline-offset:3px !important}
+.infosection table{font-size:15px !important;color:#203149 !important}
+.infosection th{background:#EAF0F8 !important;color:#173253 !important;font-weight:800 !important}
+.infosection td{color:#26364D !important}
+.disclaimer{
+  color:#63330D !important;background:#FFF4E8 !important;border:1px solid #F0C99F !important;
+  border-left:5px solid #C66A18 !important;border-radius:12px !important;
+  padding:14px 16px !important;font-weight:650 !important;line-height:1.75 !important;
+}
+.minote{color:#29415E !important;background:#EEF5FF !important;border:1px solid #C9DAF2 !important;border-radius:10px !important;padding:11px 14px !important;font-weight:700 !important}
+.tip{color:#214A3C !important;background:#EAF7F0 !important;border:1px solid #B9DEC9 !important;border-left:5px solid #27845D !important;border-radius:10px !important;padding:13px 15px !important;font-weight:650 !important;line-height:1.7 !important}
+.step{color:#26364D !important;background:#F5F8FC !important;border:1px solid #DFE7F1 !important;border-radius:10px !important;padding:10px 12px !important;line-height:1.7 !important}
+.step b,.step strong{color:#102B50 !important;font-weight:850 !important}
+@media(max-width:600px){
+ .infosection{padding:16px !important;font-size:15.5px !important}
+ .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important}
+ .infosection h2{margin-top:24px !important;padding:9px 11px !important}
+}
+
+
+/* PC는 기존 레이아웃을 유지하고, 태블릿·모바일에서만 화면을 재배치합니다. */
+@media (max-width:760px){
+  *,*::before,*::after{box-sizing:border-box}
+  img,video,canvas,svg{max-width:100%}
+  html,body{max-width:100%;}
+  body{overflow-x:hidden;}
+  .wrap,.container,.main,.content,.page,.tool-wrap{max-width:100%;}
+  .wrap{width:100%;}
+  .sitenav{max-width:100%;}
+  .sitenav-inner{flex-wrap:wrap;gap:8px;}
+  .sitenav .navlinks{display:flex;flex-wrap:wrap;gap:6px 10px;max-width:100%;}
+  .sitenav .navlinks a{font-size:13px;line-height:1.5;}
+  .titlebar{font-size:15px !important;line-height:1.5 !important;}
+  .desc{font-size:14px !important;line-height:1.75 !important;color:#34445D !important;}
+  .meta{font-size:12px !important;line-height:1.65 !important;}
+  input,select,textarea{max-width:100%;font-size:16px !important;}
+  button.primary,.primary{min-height:46px;padding:12px 16px;font-size:15px;}
+  button.ghost,.ghost{min-height:42px;padding:10px 14px;font-size:13px !important;}
+  .copyallbtn,.addbtn{min-height:44px;}
+  .hud .k,.stats .k,.stat .k{font-size:12px !important;line-height:1.45 !important;}
+  .hud .v,.stats .v,.stat .v{line-height:1.35;}
+  .panel,.card,.resultcard,.guide,.faqitem{max-width:100%;}
+  .infosection{max-width:100%;overflow-wrap:anywhere;}
+  .infosection p,.infosection li{font-size:15.5px !important;line-height:1.8 !important;}
+  pre,code{overflow-wrap:anywhere;}
+  pre{max-width:100%;overflow-x:auto;}
+  table{max-width:100%;}
+  .tblwrap,.table-wrap,.table-responsive{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tblwrap table,.table-wrap table,.table-responsive table{min-width:480px;}
+}
+@media (max-width:420px){
+  .wrap{padding-left:12px !important;padding-right:12px !important;}
+  .titlebar{font-size:14px !important;}
+  .desc{font-size:14px !important;}
+  .hud{gap:6px;}
+  .hud .c{padding:7px 4px;}
+  .panel{padding-left:12px;padding-right:12px;}
+}
+
+
+/* 막막할땐 공통 레이아웃 — char-counter.html 기준 */
+html,body{background:#f6f8fc!important;color:#14213d!important}
+body{display:flex!important;flex-direction:column!important;align-items:center!important;font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif!important}
+.sitenav{width:100%!important;position:sticky!important;top:0!important;z-index:50!important;background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dde3f0!important;box-shadow:0 2px 12px rgba(20,33,61,.04)!important}
+.sitenav-inner{width:100%!important;max-width:1100px!important;margin:0 auto!important;padding:12px 16px!important;display:flex!important;align-items:center!important;gap:16px!important;overflow-x:auto!important;white-space:nowrap!important}
+.sitenav .brand{color:#2747e8!important;font-weight:800!important;text-decoration:none!important;white-space:nowrap!important}
+.sitenav .navlinks{display:flex!important;gap:14px!important;white-space:nowrap!important}
+.sitenav .navlinks a{color:#5b6680!important;font-size:12px!important;text-decoration:none!important;padding:4px 2px!important}
+.sitenav .navlinks a:hover{color:#2747e8!important}
+.wrap{width:min(100%,900px)!important;max-width:900px!important;margin:0 auto!important;padding:18px 16px 30px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+.titlebar{color:#5b6680!important;font-family:'JetBrains Mono','Courier New',monospace!important;font-size:12px!important}
+.titlebar span{color:#2747e8!important}
+h1{color:#14213d!important;font-size:22px!important;font-weight:800!important;line-height:1.4!important;letter-spacing:-.03em!important;margin:2px 0 4px!important}
+.desc{color:#46536b!important;font-size:14px!important;line-height:1.75!important;margin:0 0 4px!important}
+.meta{color:#5b6680!important;font-size:12px!important;line-height:1.65!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula,.task,.note{box-shadow:0 5px 18px rgba(20,33,61,.045)!important}
+.guide,.panel,.info,.faqitem,.resultcard,.bigresult,.formula{border-radius:14px!important}
+.guide,.panel,.info,.faqitem{background:#fff!important;border:1px solid #dde3f0!important;color:#14213d!important}
+.guide summary{color:#2747e8!important;font-weight:750!important}
+.guide li,.guide ol,.guide ul{color:#34415f!important;line-height:1.8!important}
+label,.lbl{color:#5b6680!important}
+input:not([type=checkbox]):not([type=radio]),select,textarea{background:#fff!important;color:#14213d!important;border:1px solid #cfd7e8!important;border-radius:9px!important;box-shadow:none!important}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(39,71,232,.12)!important;border-color:#2747e8!important}
+input::placeholder,textarea::placeholder{color:#929bb0!important}
+button,.btn{background:#2747e8!important;color:#fff!important;border:1px solid #2747e8!important;border-radius:10px!important;font-family:inherit!important;font-weight:750!important;box-shadow:none!important}
+button:hover,.btn:hover{filter:brightness(.96)!important}
+button.secondary{background:#fff!important;color:#5b6680!important;border:1px solid #cfd7e8!important}
+.resultcard{background:#fff!important;border-color:#dde3f0!important;color:#14213d!important}
+.resultcard .k,.bigresult .k{color:#5b6680!important}
+.resultcard .v{color:#14213d!important}
+.bigresult{background:#eaf0ff!important;border:1px solid #cbd6ff!important}
+.bigresult .v{color:#2747e8!important}
+.progress{background:#e9edff!important}
+.progress>i{background:#2747e8!important}
+.note{color:#46536b!important;background:#f0f5ff!important;border:1px solid #d7e2f5!important;border-radius:10px!important;padding:11px 14px!important}
+.disclaimer{color:#63330d!important;background:#fff4e8!important;border:1px solid #f0c99f!important;border-left:5px solid #c66a18!important;border-radius:12px!important;padding:14px 16px!important;line-height:1.75!important}
+.article{color:#26364d!important}
+.article h2{color:#142b4a!important;background:#eaf3fc!important;border-left:5px solid #1769aa!important;border-radius:0 10px 10px 0!important;padding:10px 13px!important;border-bottom:0!important;font-size:clamp(18px,2.1vw,21px)!important;font-weight:850!important;line-height:1.45!important;margin:30px 0 12px!important}
+.article h3{color:#1769aa!important;font-size:16px!important}
+.article p,.article li{color:#26364d!important;font-size:15.5px!important;line-height:1.85!important}
+.article a{color:#075fa8!important}
+.faqitem .q{color:#2747e8!important}.faqitem .a{color:#5b6680!important}
+footer{width:100%!important;max-width:900px!important;margin:12px auto 0!important;padding:18px 16px 34px!important;border-top:1px dashed #dde3f0!important;text-align:center!important;color:#5b6680!important;font-size:13px!important;line-height:1.9!important;background:transparent!important}
+footer a{color:#5b6680!important;margin:0 8px!important}
+@media(max-width:760px){.wrap{width:100%!important;padding:14px 14px 26px!important}.sitenav-inner{flex-wrap:wrap!important;gap:8px!important}.sitenav .navlinks{flex-wrap:wrap!important;gap:6px 10px!important;white-space:normal!important}.sitenav .navlinks a{font-size:13px!important;line-height:1.5!important}.panel,.guide,.info{padding:16px!important}.fieldgrid,.resultgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}.actions button{flex:1 1 130px!important}}
+@media(max-width:480px){.wrap{padding-left:12px!important;padding-right:12px!important}.fieldgrid,.resultgrid{grid-template-columns:1fr!important}h1{font-size:21px!important}.desc{font-size:14px!important}.panel,.guide,.info{padding:14px!important}}
+
+</style>
+<style>.tablewrap{overflow-x:auto;margin:12px 0}.article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}.article th,.article td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;min-width:76px}.article li{line-height:1.85;margin:4px 0}</style>
+<link rel="stylesheet" href="readability.css">
+</head><body>
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html" class="brand" style="font-family:inherit!important">막막할땐</a>
+    <div class="navlinks"><a href="tools.html">전체 도구</a><a href="guides.html">해설 글</a><a href="about.html">소개</a><a href="contact.html">문의</a></div>
+  </div>
+</nav>
+<main class="wrap">
+<style>.article th,.article td{word-break:keep-all}.btns{display:flex;flex-wrap:wrap;gap:8px;margin:0}.btns button,.btns .lb{padding:11px 14px;min-height:44px}.btns .lb{position:relative;display:inline-flex;align-items:center;margin:0;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:9px;font-weight:800;font-size:15px;cursor:pointer}.lb input[type=file]{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.lb:focus-within{outline:3px solid #9db4ff}.sub2{background:#fff!important;color:var(--accent)!important;border:1px solid var(--accent)!important}.panel{gap:12px}.panel h2{margin:0;font-size:18px}.panel [hidden],main [hidden]{display:none!important}.msg{min-height:1.5em;font-weight:700;margin:0;font-size:15px}.small{font-size:14px;color:#56617a;margin:0;line-height:1.65}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fieldgrid>div{min-width:0}.fieldgrid .full{grid-column:1/-1}.panel textarea{min-height:74px}.msg:empty{min-height:0;margin-top:-12px}main{word-break:keep-all;overflow-wrap:anywhere}.chips{display:flex;flex-wrap:wrap;gap:7px}.chips label{position:relative;margin:0;cursor:pointer}.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chips span{display:flex;align-items:center;min-height:42px;padding:7px 13px;border:1px solid #c5cde0;border-radius:99px;background:#fff;font-size:15px;font-weight:600;color:#14213d}.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}.chips input:focus-visible+span{outline:3px solid #9db4ff}.x{white-space:nowrap;background:none!important;border:0!important;color:#56617a!important;min-height:44px;padding:6px 10px!important;font-weight:600!important;text-decoration:underline;font-size:14px}.empty{color:#56617a;border:1px dashed #c5cde0;border-radius:10px;padding:16px;text-align:center;font-size:15px;margin:0}.rowlist{list-style:none;margin:0;padding:0}.rowlist li{display:flex;gap:10px;align-items:center;border-bottom:1px solid #dde3f0;padding:9px 0}.rowlist li>div{flex:1;min-width:0;overflow-wrap:anywhere}.rowlist b{display:block}.dt{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.6}.dt th,.dt td{border:1px solid #cfd8ea;padding:8px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.dt th{background:#eef2fb}.dt .r{text-align:right;white-space:nowrap}.scroll{overflow-x:auto}@media(max-width:560px){.fieldgrid{grid-template-columns:1fr}.fieldgrid.k2{grid-template-columns:1fr 1fr}}.gap{background:#fff7e6;border:1px solid #ffd591;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7}.gap ul{margin:4px 0 0;padding-left:19px}.gap.ok{background:#e6f6ec;border-color:#a9dcbd}.tip{background:#eef2fb;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.7}.tip p{margin:0}.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px;line-height:1.65;margin:0 0 12px}.kv dt{font-weight:700;color:#4b5876}.kv dd{margin:0;overflow-wrap:anywhere}@media print{body{background:#fff!important}nav.sitenav,footer,main>*:not(#out),#out .btns,#out .noprint,#out .msg{display:none!important}#out{border:0!important;padding:0!important;box-shadow:none!important;display:block!important;color:#000}main.wrap{width:100%!important;max-width:none!important;padding:0!important}}</style>
+<style>.st{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}.st li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;border:1px solid #cfd8ea;border-radius:12px;padding:13px 14px;background:#fff}.st li.now{border:2px solid #b3261e}.st li.ok{background:#f1f7f3;border-color:#a9dcbd}.st input{width:24px!important;height:24px;min-height:0;margin:2px 0 0;accent-color:#0f6239}.st label{margin:0;font-size:16px;font-weight:800;color:#14213d;cursor:pointer;line-height:1.5}.st li>div{min-width:0}.st p{margin:4px 0 0;font-size:15px;line-height:1.7;color:#35405a}.tel{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.tel a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:9px;background:#b3261e;color:#fff;font-weight:800;text-decoration:none;font-size:15px}.tel a.g{background:#fff;color:#2747e8;border:1px solid #2747e8}.say{white-space:pre-wrap;background:#f6f8fc;border:1px solid #cfd8ea;border-radius:12px;padding:14px;font-size:16px;line-height:1.8;margin:0;color:#14213d}.bigno{font-size:26px;font-weight:800;color:#1f3bc4;margin:0;line-height:1.35}.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px}.boxes>div{border:1px solid #cfd8ea;border-radius:12px;padding:12px;background:#fff}.boxes span{display:block;font-size:14px;color:#56617a}.boxes b{font-size:18px}.warn{background:#fdecec;border:1px solid #efb4b0;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7;color:#5f1512;margin:0}.panel .tip p+p{margin-top:5px}.article ul{padding-left:20px}#rep .scroll .dt td:first-child{min-width:104px}.panel .warn .tel{margin-top:10px}@media print{.say{border:0;background:none;padding:0}}</style>
+<div class="titlebar" style="font-family:inherit!important"><a href="tools.html">전체 도구</a> / <a href="tools.html#cat-life">돈·직장</a></div>
+<h1>환불·해지 요청 글 만들기</h1><p class="desc">상황을 고르면 언제까지 말해야 하는지 알려 드리고, 업체에 보낼 글을 만들어 드립니다.</p>
+<style>.keep{border:1px solid #cfd8ea;border-radius:12px;background:#fff;color:#14213d}.keep summary{cursor:pointer;padding:11px 14px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;line-height:1.5;list-style:none}.keep summary::-webkit-details-marker{display:none}.keep summary::after{content:"관리 ▾";margin-left:auto;color:#2747e8;font-weight:700}.keep[open] summary::after{content:"닫기 ▴"}.kbadge{background:#e4eaff;color:#1f3bc4;border-radius:99px;padding:3px 11px;font-weight:800;white-space:nowrap}.keep.off .kbadge,.keep.none summary::after{content:"자세히 ▾"}.keep.none[open] summary::after{content:"닫기 ▴"}.keep.none .kbadge{background:#dff5e8;color:#0f6239}.kstate{color:#4b5876}.kin{padding:2px 14px 14px;font-size:14.5px;line-height:1.7}.kin ul{margin:0 0 10px;padding-left:19px}.kin .ksw{display:flex;gap:9px;align-items:center;font-size:15px;color:#14213d;margin:0 0 12px;min-height:44px}.kin .kbt{display:flex;flex-wrap:wrap;gap:8px}.kin .kbt button,.kin .kbt label{display:inline-flex;align-items:center;margin:0;min-height:44px;padding:9px 13px;border-radius:9px;border:1px solid #2747e8!important;background:#fff!important;color:#2747e8!important;font-size:14.5px;font-weight:700;cursor:pointer;position:relative}.kin .kbt .kdel{border-color:#b3261e!important;color:#b3261e!important}.kin .kbt input{position:absolute;inset:0;opacity:0;width:100%!important;height:100%;cursor:pointer}.kin .kbt label:focus-within{outline:3px solid #9db4ff}.kmsg{margin:8px 0 0;font-weight:700;min-height:1.5em}@media print{.keep{display:none!important}}</style><details class="keep off" id="keepBox" data-key="refundNote" data-name="환불 기록" data-sw="1" data-def="0"><summary><span class="kbadge" id="kpB">저장 안 함</span><span class="kstate" id="kpS">밖으로 보내지 않아요</span></summary><div class="kin"><ul><li><b>밖으로 보내지 않습니다.</b> 적은 내용은 운영자도 볼 수 없습니다.</li><li>저장을 켜면 <b>이 기기의 이 브라우저</b>에만 남습니다. 끄면 남아 있던 기록도 지워집니다.</li><li>여럿이 쓰는 컴퓨터라면 쓰고 나서 꼭 “모두 지우기”를 누르세요.</li><li>휴대폰을 바꾸거나 인터넷 기록을 지우면 사라집니다. 아이폰 사파리는 이 사이트를 오래 열지 않으면 저절로 지우기도 합니다. <b>오래 둘 기록은 파일로 보관하세요.</b></li><li>광고와 접속 기록은 <a href="privacy.html">개인정보처리방침</a>에서 볼 수 있습니다.</li></ul><label class="ksw"><input type="checkbox" id="kpT"> 이 기기에 저장하기</label><div class="kbt"><button type="button" id="kpO">파일로 보관</button><label>보관 파일 열기<input type="file" id="kpI" accept=".json,application/json"></label><button type="button" class="kdel" id="kpD">모두 지우기</button></div><p class="kmsg" id="kpM" role="status" aria-live="polite"></p></div></details><script src="keep-box.js"></script>
+<details class="guide"><summary>사용 방법 보기</summary><ol><li>어떤 환불인지 고르고 날짜와 금액을 적습니다.</li><li>남은 기한과 예상 금액을 확인합니다.</li><li>만들어진 글을 문자나 메일로 보냅니다.</li><li>업체 답변을 날짜와 함께 적어 둡니다.</li></ol><p class="note">카드 번호와 계좌번호 전체는 적지 마세요. 처음에는 저장이 꺼져 있습니다. 답을 기다리며 기록하려면 저장을 켜세요.</p></details>
+<section class="panel"><div><span class="lbl">어떤 환불인가요?</span><div class="chips" role="radiogroup"><label><input type="radio" name="ty" value="on" checked><span>온라인 구매, 마음이 바뀜</span></label><label><input type="radio" name="ty" value="bad"><span>물건이 다르거나 고장</span></label><label><input type="radio" name="ty" value="gym"><span>헬스장·회원권 해지</span></label><label><input type="radio" name="ty" value="inst"><span>카드 할부</span></label><label><input type="radio" name="ty" value="sub"><span>구독·온라인 강의</span></label><label><input type="radio" name="ty" value="door"><span>방문·전화로 권유받음</span></label><label><input type="radio" name="ty" value="etc"><span>그 밖</span></label></div></div></section>
+<section class="panel"><div class="fieldgrid"><div><label for="sh">업체 이름</label><input id="sh" type="text" maxlength="40"></div><div><label for="it">산 것</label><input id="it" type="text" maxlength="60" placeholder="예: 겨울 외투, 6개월 회원권"></div><div><label for="am">낸 돈 (원)</label><input id="am" data-amt="won" type="number" inputmode="numeric" min="0"></div><div><label for="d" id="dL">물건을 받은 날</label><input id="d" type="date"></div><div data-w="bad"><label for="kn">문제를 안 날</label><input id="kn" type="date"></div><div data-w="gym"><label for="ct">어떻게 계약했나요?</label><select id="ct"><option value="p">기간으로</option><option value="n">횟수로</option></select></div><div data-w="gym" data-c="p"><label for="ed">계약이 끝나는 날</label><input id="ed" type="date"></div><div data-w="gym" data-c="p"><label for="qd">그만두는 날</label><input id="qd" type="date"></div><div data-w="gym" data-c="n"><label for="tn">계약한 횟수</label><input id="tn" type="number" inputmode="numeric" min="1"></div><div data-w="gym" data-c="n"><label for="un">쓴 횟수</label><input id="un" type="number" inputmode="numeric" min="0"></div><div class="full"><label for="wy">환불받으려는 이유</label><textarea id="wy" maxlength="300" placeholder="예: 사진은 검은색인데 남색이 왔습니다"></textarea></div></div></section>
+<section class="panel"><h2>확인 결과</h2><div id="rs"></div></section>
+<section class="panel"><h2>업체에 보낼 글</h2><div class="fieldgrid"><div><label for="by">언제까지 답을 원하나요?</label><input id="by" type="date"></div></div><p class="say" id="say"></p><div class="btns"><button type="button" id="cs">글 복사</button></div><p class="msg" id="m1" role="status" aria-live="polite"></p><p class="small">전화로 말했다면 문자나 메일로 한 번 더 보내세요. 보낸 날짜가 남아야 합니다.</p></section>
+<section class="panel"><h2>연락 기록</h2><div class="fieldgrid"><div><label for="ld">날짜</label><input id="ld" type="date"></div><div><label for="lw">방법</label><select id="lw"><option>문자·채팅</option><option>메일</option><option>전화</option><option>내용증명</option><option>방문</option></select></div><div class="full"><label for="lt">주고받은 내용</label><textarea id="lt" maxlength="300" placeholder="예: 상담원이 다음 주까지 확인해 준다고 함. 상담원 이름도 적어 두세요"></textarea></div></div><div class="btns"><button type="button" id="add">넣기</button></div><p class="msg" id="msg" role="status" aria-live="polite"></p></section>
+<section class="panel" id="out"><h2>상담 때 보여 줄 정리</h2><div id="rep"></div><div class="btns"><button type="button" id="pr">인쇄 · PDF</button><button type="button" id="cp" class="sub2">글로 복사</button></div><p class="msg" id="msg2" role="status" aria-live="polite"></p></section>
+<section class="article"><h2>언제까지 말해야 하나요?</h2><div class="tablewrap"><table><thead><tr><th>상황</th><th>기한</th><th>근거</th></tr></thead><tbody><tr><td>온라인 구매, 마음이 바뀜</td><td>물건을 받은 날부터 7일</td><td><a href="https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률/제17조" target="_blank" rel="noopener">전자상거래법 제17조</a></td></tr><tr><td>광고나 계약과 다름</td><td>받은 날부터 3개월, 안 날부터 30일</td><td>같은 조</td></tr><tr><td>방문·전화 권유</td><td>계약서나 물건을 받은 날부터 14일</td><td><a href="https://www.law.go.kr/법령/방문판매등에관한법률/제8조" target="_blank" rel="noopener">방문판매법 제8조</a></td></tr><tr><td>할부 계약</td><td>계약서나 물건을 받은 날부터 7일</td><td><a href="https://www.law.go.kr/법령/할부거래에관한법률/제8조" target="_blank" rel="noopener">할부거래법 제8조</a></td></tr><tr><td>한 달 넘는 회원권</td><td>계약 기간 중 언제든지</td><td><a href="https://www.law.go.kr/법령/방문판매등에관한법률/제31조" target="_blank" rel="noopener">방문판매법 제31조</a></td></tr></tbody></table></div><h2>“환불 안 됩니다”라고 적혀 있다면</h2><p>온라인 쇼핑몰이 법보다 불리한 조건을 적어 두었다고 해서 무조건 따라야 하는 것은 아닙니다. 물건을 확인하려고 포장만 뜯은 경우도 마음이 바뀌었다는 이유로 돌려보낼 수 있습니다. 다만 써서 가치가 떨어졌거나, 포장을 뜯은 음반·프로그램처럼 베낄 수 있는 물건은 어려울 수 있습니다.</p><h2>카드로 나눠 내고 있다면</h2><p>2개월 이상, 3번 이상 나눠 내는 할부이고 금액이 20만 원 이상이면 카드사에 남은 할부금을 내지 않겠다고 알릴 수 있는 경우가 있습니다. 업체가 문을 닫아 물건이나 서비스를 받지 못했을 때가 대표적입니다. 카드사에 <b>글로</b> 알리고 접수한 날을 적어 두세요. 근거는 <a href="https://www.law.go.kr/법령/할부거래에관한법률/제16조" target="_blank" rel="noopener">할부거래법 제16조</a>입니다.</p><h2>업체가 답하지 않는다면</h2><p>소비자상담 1372에 전화하세요. 주고받은 내용과 결제 내역을 보여 주면 다음 방법을 안내받을 수 있습니다. 업체와 말이 맞지 않으면 한국소비자원에 피해구제를 신청할 수도 있습니다.</p><a class="cta" href="case-timeline.html" style="display:block;padding:15px 18px;border:1px solid var(--accent);border-radius:12px;font-weight:800;text-align:center;text-decoration:none">여러 번 다툰 일이라면 날짜순으로 정리하기 →</a></section>
+<section class="article"><h2>자주 묻는 질문</h2><div class="faqitem"><div class="q">Q. 헬스장 예상 금액은 어떻게 계산하나요?</div><div class="a">낸 돈에서 이용한 만큼과 낸 돈의 10%를 뺍니다. 기간으로 계약했다면 지난 날짜로, 횟수로 계약했다면 쓴 횟수로 나눕니다. 할인 가격이 아닌 정상 가격으로 빼겠다고 하거나 사은품 값을 빼겠다고 하면 계약서를 들고 1372에 물어보세요.</div></div><div class="faqitem"><div class="q">Q. 학원비도 같은 방법인가요?</div><div class="a">아닙니다. 학원은 지난 수업 시간에 따라 돌려주는 기준이 따로 있습니다. “그 밖”을 골라 글만 만들고, 금액은 학원이나 교육지원청에 확인하세요.</div></div><div class="faqitem"><div class="q">Q. 반품하면 돈은 언제 들어오나요?</div><div class="a">온라인으로 산 물건은 업체가 돌려받은 날부터 3영업일 안에 환불해야 합니다(<a href="https://www.law.go.kr/법령/전자상거래등에서의소비자보호에관한법률/제18조" target="_blank" rel="noopener">전자상거래법 제18조</a>). 카드 결제는 취소한 뒤 카드사에서 처리하는 시간이 더 걸릴 수 있습니다.</div></div><div class="faqitem"><div class="q">Q. 반품 배송비는 누가 내나요?</div><div class="a">마음이 바뀌었다면 사는 사람이 냅니다. 물건이 광고와 다르거나 고장이면 파는 사람이 냅니다.</div></div></section>
+<p class="disclaimer">안내: 법률 상담이 아니며 예상 금액은 참고용입니다. 주문 제작, 신선식품, 여행, 공연처럼 기준이 다른 경우가 있습니다.</p>
+<p class="meta">무료 · 회원가입 없음 · 최종 업데이트 2027-01-01</p>
+</main>
+<footer>
+  <div>막막할땐 · 모든 도구는 무료이며 입력값은 브라우저 안에서 처리됩니다</div>
+  <div style="margin-top:6px;">
+    <a href="index.html">전체 도구</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="contact.html">문의하기</a>
+  </div>
+</footer><script>
+(function(){const $=i=>document.getElementById(i),P2=n=>(n<10?'0':'')+n,WD='일월화수목금토',won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),ymd=d=>{d=d||new Date();return d.getFullYear()+'-'+P2(d.getMonth()+1)+'-'+P2(d.getDate())};
+const kd=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return y+'. '+m+'. '+d+'. ('+WD[new Date(y,m-1,d).getDay()]+')'};
+const pick=n=>{const e=document.querySelector('[name="'+n+'"]:checked');return e?e.value:''},setPick=(n,v)=>document.querySelectorAll('[name="'+n+'"]').forEach(e=>{e.checked=e.value===v});
+function down(name,data,type){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),20000)}
+function copy(t,m,ok){const old=()=>{const a=document.createElement('textarea');let r=false;a.value=t;document.body.appendChild(a);a.select();try{r=document.execCommand('copy')}catch(e){}a.remove();$(m).textContent=r?ok:'복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>{$(m).textContent=ok},old);else old()}
+const csv=R=>'\ufeff'+R.map(r=>r.map(v=>{v=String(v==null?'':v);if(/^[=+\-@]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
+const bizAdd=(s,n)=>{const [y,m,d]=s.split('-').map(Number),t=new Date(y,m-1,d);while(n>0){t.setDate(t.getDate()+1);if(t.getDay()%6)n--}return ymd(t)};
+const dayAdd=(s,n)=>{const [y,m,d]=s.split('-').map(Number);return ymd(new Date(y,m-1,d+n))},monAdd=(s,n)=>{const [y,m,d]=s.split('-').map(Number),e=new Date(y,m-1+n+1,0).getDate();return ymd(new Date(y,m-1+n,Math.min(d,e)))};
+const gap=(a,b)=>{const f=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((f(b)-f(a))/864e5)},left=s=>{const n=gap(ymd(),s);return n>0?n+'일 남음':n===0?'오늘까지':-n+'일 지남'};
+const idno=t=>/\d{6}\s*-?\s*[1-8]\d{6}/.test(t);
+let S=Keep.load();if(!S||!Array.isArray(S.L))S={ty:'on',ct:'p',L:[]};const F=['sh','it','am','d','kn','ct','ed','qd','tn','un','wy','by'],TY={on:'온라인 구매, 마음이 바뀜',bad:'물건이 다르거나 고장',gym:'헬스장·회원권 해지',inst:'카드 할부',sub:'구독·온라인 강의',door:'방문·전화로 권유받음',etc:'그 밖'},DL={on:'물건을 받은 날',bad:'물건을 받은 날',gym:'이용을 시작한 날',inst:'계약서나 물건을 받은 날',sub:'결제한 날',door:'계약서나 물건을 받은 날',etc:'계약한 날'};if(!TY[S.ty])S.ty='etc';
+const cnt=()=>S.sh||S.it||S.am||S.L.length?'환불 기록 적는 중':'',save=()=>Keep.save(S,cnt()),sorted=()=>S.L.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+function limit(){if(!S.d)return '';if(S.ty==='on'||S.ty==='inst'||S.ty==='sub')return dayAdd(S.d,7);if(S.ty==='door')return dayAdd(S.d,14);if(S.ty==='bad'){const a=monAdd(S.d,3),b=S.kn?dayAdd(S.kn,30):a;return a<b?a:b}return ''}
+function gym(){const m=+S.am;if(S.ty!=='gym'||!(m>0))return null;let r,w;if(S.ct==='n'){if(!(+S.tn>0))return null;const u=Math.max(0,+S.un||0);if(u>+S.tn)return{e:'쓴 횟수가 계약한 횟수보다 많습니다.'};r=u/+S.tn;w=S.tn+'번 중 '+u+'번'}else{if(!S.d||!S.ed)return null;if(S.ed<S.d)return{e:'끝나는 날이 시작한 날보다 앞입니다.'};const T=gap(S.d,S.ed)+1,q=S.qd||ymd(),n=Math.max(0,Math.min(T,gap(S.d,q)+1));r=n/T;w=T+'일 중 '+n+'일'}const use=Math.round(m*r),fee=Math.round(m*.1);return{w,use,fee,back:Math.max(0,m-use-fee)}}
+function result(){const l=limit(),H=[],late=l&&l<ymd();if(l)H.push('<p class="bigno">'+kd(l)+'까지</p><p class="small">'+left(l)+(late?"":" · 이날까지 환불하겠다는 글을 보내세요.")+'</p>');else if(/on|inst|sub|door|bad/.test(S.ty))H.push('<p class="small">'+DL[S.ty]+'을 적으면 기한이 나옵니다.</p>');
+ if(late)H.push('<div class="gap">기한이 지났을 수 있습니다. 업체가 더 긴 기간을 약속했는지 확인하고, 1372에 상담해 보세요.'+(S.ty==='on'?' 물건이 광고와 다르다면 위에서 “물건이 다르거나 고장”을 골라 보세요.':'')+'</div>');
+ if(S.ty==='gym'){const g=gym();if(!g)H.push('<p class="small">낸 돈과 '+(S.ct==='n'?'횟수를':'시작한 날, 끝나는 날을')+' 적으면 예상 금액이 나옵니다.</p>');else if(g.e)H.push('<div class="gap">'+g.e+'</div>');else H.push('<p class="bigno">약 '+won(g.back)+'</p><div class="boxes"><div><span>이용한 만큼 ('+g.w+')</span><b>- '+won(g.use)+'</b></div><div><span>위약금 10%</span><b>- '+won(g.fee)+'</b></div></div><p class="small">업체가 문을 닫거나 시설을 쓸 수 없게 되어 그만둔다면 위약금을 뺄 이유가 없다고 말해 볼 수 있습니다.</p>')}
+ const T={on:'물건을 쓰거나 망가뜨리면 환불이 어려울 수 있습니다. 상태를 사진으로 남기고 포장도 함께 두세요.',bad:'도착한 모습, 고장 난 부분, 판매 화면을 사진으로 남기세요. 배송비는 파는 사람이 냅니다.',gym:'계약이 한 달이 넘으면 기간 중 언제든지 그만두겠다고 말할 수 있습니다. 업체가 “환불 불가”라고 적었어도 상담받아 보세요.',inst:'할부가 20만 원 이상이면 카드사에도 글로 알리세요. 업체가 문을 닫았다면 남은 할부금을 내지 않겠다고 말할 수 있는 경우가 있습니다.',sub:'이미 본 강의나 내려받은 자료는 환불이 어려울 수 있습니다. 아직 보지 않은 부분은 돌려받을 수 있는 경우가 있으니 쓴 양을 확인하세요. 다음 결제일 전에 자동 결제부터 끊으세요.',door:'집이나 직장으로 찾아오거나 전화로 권유받은 계약입니다. 직접 가게에 가서 샀다면 이 기한이 적용되지 않을 수 있습니다.',etc:'계약서와 환불 조건을 먼저 확인하세요. 기한을 모르겠다면 1372에 물어보세요.'};H.push('<div class="tip"><p>'+T[S.ty]+'</p></div>');return H.join('')}
+function text(){const a='안녕하세요. ',it=S.it||'(산 것)',dt=S.d?kd(S.d).replace(/ \(.\)/,''):'('+DL[S.ty]+')',m=+S.am>0?won(+S.am):'(낸 돈)',why=S.wy?'\n이유: '+S.wy:'',b=S.by?kd(S.by):'(날짜)',l=limit(),inT=l&&l>=ymd(),g=gym(),end='\n\n'+b+'까지 처리 결과를 이 연락처로 답해 주세요. 답이 없으면 소비자상담 1372에 상담하고 피해구제를 신청하겠습니다.';
+ return a+{on:dt+'에 받은 '+it+'의 환불을 요청합니다.\n낸 돈: '+m+why+(inT?'\n물건을 받은 날부터 7일 안에 알립니다.':'')+'\n물건을 보낼 주소와 방법을 알려 주세요.',bad:dt+'에 받은 '+it+'이(가) 광고나 계약 내용과 달라 환불을 요청합니다.\n낸 돈: '+m+why+(S.kn?'\n문제를 안 날: '+kd(S.kn):'')+'\n사진을 함께 보냅니다. 반품 배송비는 판매하신 곳에서 내 주세요.',gym:it+' 계약을 그만두려고 합니다.\n낸 돈: '+m+(S.ct==='p'?'\n계약 기간: '+(S.d?kd(S.d):'(시작한 날)')+' ~ '+(S.ed?kd(S.ed):'(끝나는 날)')+'\n그만두는 날: '+kd(S.qd||ymd()):'')+(g&&!g.e?'\n이용: '+g.w:'')+why+'\n돌려받을 금액과 계산 방법을 글로 알려 주세요.'+(g&&!g.e?' 제가 계산한 금액은 약 '+won(g.back)+'입니다.':''),inst:dt+'에 받은 '+it+'의 할부 계약을 취소하려고 합니다.\n결제한 돈: '+m+why+'\n카드 결제를 취소해 주세요. 카드사에도 함께 알리겠습니다.',sub:it+' 이용을 그만두고 환불을 요청합니다.\n결제한 날: '+dt+'\n낸 돈: '+m+why+'\n다음 자동 결제를 멈춰 주시고, 쓰지 않은 만큼 돌려받을 금액을 알려 주세요.',door:dt+'에 받은 '+it+' 계약을 취소합니다.\n낸 돈: '+m+why+(inT?'\n계약서나 물건을 받은 날부터 14일 안에 알립니다.':'')+'\n물건을 가져갈 날짜와 환불할 날짜를 알려 주세요.',etc:it+'의 환불을 요청합니다.\n계약한 날: '+dt+'\n낸 돈: '+m+why+'\n환불할 수 있는 금액과 계산 방법을 글로 알려 주세요.'}[S.ty]+end}
+function show(){Keep.count(cnt());$('dL').textContent=DL[S.ty];document.querySelectorAll('[data-w]').forEach(e=>{e.hidden=e.dataset.w!==S.ty||(e.dataset.c&&e.dataset.c!==S.ct)});$('rs').innerHTML='<div style="display:flex;flex-direction:column;gap:10px">'+result()+'</div>';$('say').textContent=text();const L=sorted(),l=limit(),g=gym();
+ $('rep').innerHTML='<dl class="kv"><dt>종류</dt><dd>'+TY[S.ty]+'</dd><dt>업체</dt><dd>'+esc(S.sh||'-')+'</dd><dt>산 것</dt><dd>'+esc(S.it||'-')+'</dd><dt>낸 돈</dt><dd>'+(+S.am>0?won(+S.am):'-')+'</dd><dt>'+DL[S.ty]+'</dt><dd>'+(S.d?kd(S.d):'-')+'</dd>'+(l?'<dt>기한</dt><dd>'+kd(l)+'</dd>':'')+(g&&!g.e?'<dt>예상 환불</dt><dd>약 '+won(g.back)+'</dd>':'')+'<dt>이유</dt><dd>'+(esc(S.wy).replace(/\n/g,'<br>')||'-')+'</dd></dl>'+(L.length?'<div class="scroll"><table class="dt"><thead><tr><th>날짜</th><th>방법</th><th>내용</th><th class="noprint">관리</th></tr></thead><tbody>'+L.map(x=>'<tr><td>'+kd(x.d)+'</td><td>'+x.w+'</td><td>'+esc(x.t).replace(/\n/g,'<br>')+'</td><td class="noprint"><button type="button" class="x" data-d="'+x.id+'">지우기</button></td></tr>').join('')+'</tbody></table></div>':'<p class="small">아직 연락 기록이 없습니다. 글을 보낸 날부터 적어 두세요.</p>')}
+if(!S.by)S.by=dayAdd(ymd(),7);F.forEach(k=>{if(S[k])$(k).value=S[k];const f=function(){S[k]=this.value.trim();save();show()};$(k).addEventListener('input',f);$(k).addEventListener('change',f)});$('ld').value=ymd();
+setPick('ty',S.ty);document.querySelectorAll('[name=ty]').forEach(e=>e.onchange=()=>{S.ty=pick('ty');save();show()});
+$('add').onclick=()=>{const d=$('ld').value,t=$('lt').value.trim();if(!d||!t){$('msg').textContent='날짜와 주고받은 내용을 적어 주세요.';return}S.L.push({id:uid(),d,w:$('lw').value,t});$('lt').value='';save();show();$('msg').textContent='기록에 넣었습니다.'};
+$('rep').onclick=e=>{const x=S.L.find(y=>y.id===e.target.dataset.d);if(!x||!confirm('이 기록을 지울까요?\n'+x.t.slice(0,60)))return;S.L=S.L.filter(y=>y!==x);save();show()};
+$('cs').onclick=()=>{if(!S.it){$('m1').textContent='산 것을 먼저 적어 주세요.';return}copy(text(),'m1','복사했습니다. 괄호로 남은 곳이 없는지 보고 보내세요.')};
+$('pr').onclick=()=>{if(!S.it&&!S.sh){$('msg2').textContent='업체나 산 것을 먼저 적어 주세요.';return}window.print()};
+$('cp').onclick=()=>{if(!S.it&&!S.sh){$('msg2').textContent='업체나 산 것을 먼저 적어 주세요.';return}const g=gym(),l=limit();copy('[환불 요청 정리]\n종류: '+TY[S.ty]+'\n업체: '+(S.sh||'-')+'\n산 것: '+(S.it||'-')+'\n낸 돈: '+(+S.am>0?won(+S.am):'-')+'\n'+DL[S.ty]+': '+(S.d?kd(S.d):'-')+(l?'\n기한: '+kd(l):'')+(g&&!g.e?'\n예상 환불: 약 '+won(g.back):'')+'\n이유: '+(S.wy||'-')+(sorted().length?'\n\n연락 기록\n'+sorted().map(x=>'- '+kd(x.d)+' '+x.w+': '+x.t).join('\n'):''),'msg2','복사했습니다.')};
+show();
+})();
+</script><script src="amount-hint.js"></script>
+</body></html>

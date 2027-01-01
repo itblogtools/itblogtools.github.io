@@ -450,4 +450,5 @@ $('bPrint').onclick=()=>window.print();
 $('sDeath').max=$('sKnown').max=iso(today());
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){F.forEach((i,n)=>$(i).value=s.f[n]);C.forEach((i,n)=>$(i).checked=s.c[n]);done=s.done||{};who=s.who||{};touched=s.f[0]!==s.f[1];$('sKeep').checked=true}}catch(e){}
 render();
-</script></body></html>
+</script><script src="save-image.js" defer></script>
+</body></html>
