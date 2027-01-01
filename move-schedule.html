@@ -368,7 +368,7 @@ footer a{color:#5b6680!important;margin:0 8px!important}
     <a href="privacy.html">개인정보처리방침</a>
     <a href="contact.html">문의하기</a>
   </div>
-</footer><script>
+</footer><script src="my-todo.js"></script><script>
 const $=id=>document.getElementById(id),DAY=864e5,WD='일월화수목금토';
 let done={},items=[];
 const parse=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v);return m?Date.UTC(+m[1],m[2]-1,+m[3]):null};
@@ -433,16 +433,17 @@ function render(){
 <label class="ttl"><input type="checkbox" data-d="${x.id}" ${done[x.id]?'checked':''}> ${x.title}</label>
 ${wk?`<p class="wk">주말이므로 ${fmt(weekday(x.date))}까지 끝내세요.</p>`:''}${past&&x.k?`<p class="wk">${x.late}</p>`:''}
 <dl><dt>갈 곳</dt><dd>${x.where}</dd>${x.docs?`<dt>준비</dt><dd>${x.docs}</dd>`:''}</dl><p class="memo">${x.tip}</p></li>`}).join('');
- $('sList').querySelectorAll('[data-d]').forEach(c=>c.onchange=()=>{const id=c.dataset.d;done[id]=c.checked;if(id==='addr'&&c.checked)done.addrend=true;save();render();const n=$('sList').querySelector(`[data-d="${id}"]`);if(n)n.focus({preventScroll:true})});
+ $('sList').querySelectorAll('[data-d]').forEach(c=>c.onchange=()=>{const id=c.dataset.d;done[id]=c.checked;if(id==='addr'&&c.checked)done.addrend=true;save();render();todo();const n=$('sList').querySelector(`[data-d="${id}"]`);if(n)n.focus({preventScroll:true})});
  const nx=items.find(x=>x.k===2&&!done[x.id]&&x.date>=now);
  $('sNext').textContent=nx?left(nx.date):'남은 기한 없음';
  $('sNextSub').textContent=nx?`${nx.title} · ${fmt(nx.date)}`:'지난 기한이나 완료하지 않은 항목이 있는지 아래에서 확인하세요.';
 }
 const F=['mDay','mOut','mEnd','mIn','mSign','mPay'],B=['cApt','cGas','cLoan','cKid'],KEY='moveSchedule';
+function todo(){Todo.set(KEY,$('sKeep').checked?[{t:'이사하는 날',d:$('mDay').value,e:1}].concat(items.filter(x=>x.k===2&&!done[x.id]).map(x=>({t:x.title.replace(/ \(예상\)$/,''),d:iso(weekday(x.date)>=today()?weekday(x.date):x.date)}))):[])}
 function save(){try{if(!$('sKeep').checked){localStorage.removeItem(KEY);return}
  localStorage.setItem(KEY,JSON.stringify({f:F.map(i=>$(i).value),c:B.map(i=>$(i).checked),done}))}catch(e){}}
-[...F,...B].forEach(i=>$(i).onchange=()=>{$('sDone').textContent='';save();render()});
-$('sKeep').onchange=()=>{save();$('sDone').textContent=$('sKeep').checked?'이 기기에 저장했습니다.':'저장한 내용을 지웠습니다.'};
+[...F,...B].forEach(i=>$(i).onchange=()=>{$('sDone').textContent='';save();render();todo()});
+$('sKeep').onchange=()=>{save();todo();$('sDone').textContent=$('sKeep').checked?'이 기기에 저장했습니다. 첫 화면 “내 할 일”에 날짜가 나옵니다.':'저장한 내용을 지웠습니다.'};
 const icsEsc=s=>s.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
 function fold(l){const e=new TextEncoder();let out='',n=0;for(const ch of l){const b=e.encode(ch).length;if(n+b>73){out+='\r\n ';n=1}out+=ch;n+=b}return out}
 function ics(){const now=today(),st=new Date().toISOString().replace(/[-:]|\.\d+/g,''),c=t=>iso(t).replace(/-/g,'');
@@ -460,6 +461,6 @@ $('bCopy').onclick=async()=>{const t=text();let ok=false;try{await navigator.cli
  $('sDone').textContent=ok?'복사했습니다. 메모장이나 대화방에 붙여 넣으세요.':'복사하지 못했습니다. 인쇄를 이용해 주세요.'};
 $('bPrint').onclick=()=>window.print();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s){F.forEach((i,n)=>$(i).value=s.f[n]);B.forEach((i,n)=>$(i).checked=s.c[n]);done=s.done||{};$('sKeep').checked=true}}catch(e){}
-render();
+render();todo();
 </script><script src="save-image.js" defer></script>
 </body></html>

@@ -10,7 +10,8 @@
   var f=get(KEY+'_keep'),on=!SW||(f?f==='1':!OFFDEF),X=null;
   function size(n){return n<1024?n+'B':n<1048576?Math.round(n/1024)+'KB':(n/1048576).toFixed(1)+'MB'}
   function say(t){$('kpM').textContent=t}
-  async function show(){
+  function todo(){if(window.Todo&&window.KeepTodo)try{Todo.set(KEY,on&&get(KEY)?KeepTodo():[])}catch(e){}}
+  async function show(){todo();
     var raw=get(KEY),n=raw?raw.length*2:0;
     if(X&&X.size)try{n+=await X.size()}catch(e){}
     var has=!!raw&&(!SW||!!count);

@@ -333,7 +333,7 @@ footer a{color:#5b6680!important;margin:0 8px!important}
     <a href="privacy.html">개인정보처리방침</a>
     <a href="contact.html">문의하기</a>
   </div>
-</footer><script>
+</footer><script src="my-todo.js"></script><script>
 (function(){var $=function(i){return document.getElementById(i)},DAY=864e5,WD='일월화수목금토',P2=function(n){return (n<10?'0':'')+n};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
@@ -367,7 +367,7 @@ S=norm(S);
 function nm(x){return x.n||$('ty').querySelector('[value="'+x.t+'"]').textContent}
 function info(x){var k=T[x.t],e=P(x.e),d=k.day(e,x.b),lim=k.limit?k.limit(e):k.law?d:e,n=now(),past=lim<n,act=past?lim:Math.max(d,n);return {k:k,e:e,d:d,lim:lim,past:past,late:d<n&&!past,left:Math.round((lim-n)/DAY),to:Math.round((d-n)/DAY),act:act,w:typeof k.w==='function'?k.w(e):k.w}}
 function keep(){if(!save(KEY,S))$('msg').textContent='이 브라우저에는 저장할 수 없습니다. 사생활 보호 모드인지 확인하세요.'}
-function draw(){var L=S.map(function(x){return {x:x,i:info(x)}}).sort(function(a,b){return (a.x.ok-b.x.ok)||(a.i.past-b.i.past)||(a.i.d-b.i.d)});
+function draw(){Todo.set(KEY,S.filter(function(x){return !x.ok}).map(function(x){var i=info(x);return {t:i.k.t,d:iso(i.d),l:iso(i.lim)}}));var L=S.map(function(x){return {x:x,i:info(x)}}).sort(function(a,b){return (a.x.ok-b.x.ok)||(a.i.past-b.i.past)||(a.i.d-b.i.d)});
   $('list').innerHTML=L.length?L.map(function(o){var x=o.x,i=o.i,s=x.ok?'완료':i.past?'지났어요':i.late?'지금 하세요':i.to===0?'오늘':i.to+'일 남음';
   return '<div class="it'+(x.ok?' done':i.past?' past':i.late||i.to<=14?' soon':'')+'"><span class="l">'+s+'</span><div class="d">'+f(i.d)+'</div><p><b>'+esc(nm(x))+'</b> · '+i.k.t+'<br><span class="small">'+(i.k.law?'법에서 정한 기한':'권장일')+' · '+i.k.l+' '+f(i.e)+'</span></p><p>'+(i.past?i.k.late||'날짜가 지났습니다. 상태를 바로 확인하세요.':i.w)+'</p><div class="btns"><button type="button" data-a="ok" data-id="'+x.id+'">'+(x.ok?'완료 취소':'완료')+'</button>'+(i.k.year?'<button type="button" class="sub2" data-a="yr" data-id="'+x.id+'">1년 뒤로</button>':'')+(i.past||x.ok?'':'<button type="button" class="sub2" data-a="cal" data-id="'+x.id+'">달력에 저장</button>')+'<button type="button" class="sub2" data-a="del" data-id="'+x.id+'">지우기</button></div></div>'}).join(''):'<p class="small">아직 넣은 계약이 없습니다. 집 계약이나 자동차보험부터 넣어 보세요.</p>'}
 function kind(){var k=T[$('ty').value];$('endL').textContent=k.l;$('tip').textContent=k.tip;$('bfW').hidden=$('ty').value!=='etc'}
