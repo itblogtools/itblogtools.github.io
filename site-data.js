@@ -60,6 +60,7 @@ window.SITE = {
     {"id": "family-note", "name": "가족에게 남기는 한 장", "cat": "cat-event", "words": "엔딩노트 유언 보험 서류 장례 뜻 비상 연락", "date": "2026-12-31"},
     {"id": "gift-ledger", "name": "경조사비 장부", "cat": "cat-event", "words": "축의금 부의금 조의금 장부 답례 명단", "date": "2026-12-31"},
     {"id": "big-talk", "name": "큰 글씨 대화판", "cat": "cat-daily", "words": "난청 귀 어두운 부모님 글씨 크게 필담 전광판", "date": "2026-12-31"},
+    {"id": "one-line-plan", "name": "한 줄 할 일표", "cat": "cat-life", "words": "할일 일정 마감 순서 정리 퇴사 이사 장례 결혼 교통사고 환불 막막", "date": "2027-01-02"},
     {"id": "resign-schedule", "name": "퇴사 일정표", "cat": "cat-life", "words": "퇴직 할일 체크리스트 기한 달력 실업급여 건강보험 이직", "date": "2026-12-26"},
     {"id": "salary-tool", "name": "연봉 실수령액 계산기", "cat": "cat-life", "words": "월급 급여 세후 4대보험 연봉", "rec": 1},
     {"id": "wage-convert-tool", "name": "시급·월급·연봉 변환기", "cat": "cat-life", "words": "최저임금 시급 알바 월급 프리랜서 3.3% 2.2% 원천징수 종합소득세"},

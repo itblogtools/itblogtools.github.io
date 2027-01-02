@@ -2,7 +2,7 @@
    항목: {t:제목, d:'2027-01-05', l:마지막 날(선택), e:1(지나면 바로 빠지는 날)} */
 (function(){
   'use strict';
-  var K='itTodo',OFF='itTodoOff',DAY=864e5,P={moveSchedule:'move-schedule',resignSchedule:'resign-schedule',funeralSchedule:'funeral-schedule',contractDeadline:'deadline-tool',refundNote:'refund-letter',lendNote:'lend-note',careStart:'care-start',scamHelp:'scam-help'};
+  var K='itTodo',OFF='itTodoOff',DAY=864e5,P={moveSchedule:'move-schedule',resignSchedule:'resign-schedule',funeralSchedule:'funeral-schedule',contractDeadline:'deadline-tool',refundNote:'refund-letter',lendNote:'lend-note',careStart:'care-start',scamHelp:'scam-help',oneLinePlan:'one-line-plan'};
   function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
   function put(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
   function all(){try{var o=JSON.parse(get(K));return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch(e){return{}}}
